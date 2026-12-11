@@ -30,7 +30,13 @@ Static web app for Vercel + Supabase. The UI uses the existing V2 booking workfl
 The database schema is in `supabase/schema.sql`. It creates `bookings` and the Admin allow-list `admin_users`, enables RLS, restricts booking access to allow-listed Admin users and prevents overlapping bookings for the same room using a Postgres exclusion constraint.
 
 ## Existing V2 records
-The old standalone V2 app stores records in that browser's localStorage. This new website cannot read the old file's localStorage automatically. Export a JSON backup from the old V2 app (or prepare a JSON array with its records), then use **Import Rekod V2** after signing in. Export a backup from this app regularly.
+The old standalone V2 app stores records in that browser's localStorage. This new website cannot read the old file's localStorage automatically. To export the old records:
+1. Open the old V2 HTML app in the same browser profile that contains the bookings.
+2. Open Developer Tools (F12) → Console.
+3. Run: `copy(JSON.stringify(JSON.parse(localStorage.getItem('temuV5Bookings') || '[]'), null, 2))`
+4. Save the copied JSON as a file named `temu-roomstay-old-bookings.json`.
+5. Sign in to the new website and use **Import Rekod V2**.
+6. Check the records and totals carefully. Import skips invalid or overlapping records. Export a backup from the new app regularly.
 
 ## Notes
 - No public registration screen exists.
