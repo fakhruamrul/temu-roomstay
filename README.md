@@ -26,6 +26,9 @@ Static web app for Vercel + Supabase. The UI uses the existing V2 booking workfl
    ```
 5. Open the deployed website and log in with that Admin email/password.
 
+## Multiple rooms for one guest
+In the booking form, use **+ Tambah Bilik** to add as many room selections as needed for the same guest and dates. Each room is saved as its own row in `bookings`, so the existing per-room overlap constraint continues to prevent double bookings. When editing, edit each room row separately. Guest History deduplicates same-day check-ins so multiple rooms for one guest count as one stay.
+
 ## Database
 The database schema is in `supabase/schema.sql`. It creates `bookings` and the Admin allow-list `admin_users`, enables RLS, restricts booking access to allow-listed Admin users and prevents overlapping bookings for the same room using a Postgres exclusion constraint.
 
