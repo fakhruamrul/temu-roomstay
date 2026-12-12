@@ -22,7 +22,7 @@
 </section>
 <section id="appView" class="hidden">
  <div id="appMessage" class="message"></div>
- <div class="tabs"><button class="tab" data-tab="bookingPanel">Tempahan &amp; Kalendar</button><button class="tab" data-tab="roomSchedulePanel">Jadual Bilik</button><button class="tab" data-tab="historyPanel">Guest History</button><button class="tab active" data-tab="dashboardPanel">Dashboard Bulanan</button><button class="tab" data-tab="annualDashboardPanel">Dashboard Tahunan</button></div>
+ <div class="tabs"><button class="tab" data-tab="bookingPanel">Tempahan &amp; Kalendar</button><button class="tab" data-tab="roomSchedulePanel">Jadual Bilik</button><button class="tab" data-tab="historyPanel">Guest History</button><button class="tab active" data-tab="dashboardPanel">Dashboard Bulanan</button><button class="tab" data-tab="annualDashboardPanel">Dashboard Tahunan</button><button class="tab" data-tab="importHistoryPanel">Import &amp; Undo</button></div>
  <section id="bookingPanel" class="hidden">
   <div class="panel"><h2 id="formTitle">Rekod Tempahan</h2>
    <div class="grid-form">
@@ -49,6 +49,12 @@
   <div class="stats"><div class="stat"><span>JUMLAH GUEST</span><strong id="guestCount">0</strong></div><div class="stat"><span>REPEAT GUEST</span><strong id="repeatCount">0</strong></div><div class="stat"><span>JUMLAH STAY DIREKODKAN</span><strong id="stayCount">0</strong></div></div>
   <div class="toolbar"><p class="note" style="margin:0">Cari Guest ID untuk melihat semua rekod penginapan, termasuk tarikh dan bilik yang pernah ditempah.</p><input id="historySearch" placeholder="Masukkan Guest ID untuk mencari..." autocomplete="off"></div>
   <div class="table-wrap"><table class="data"><thead><tr><th>Guest ID</th><th>Nama Guest</th><th>Tarikh Check-in</th><th>Tarikh Check-out</th><th>Jenis Bilik</th><th>No. Bilik</th></tr></thead><tbody id="historyRows"></tbody></table></div>
+ </div></section>
+ <section id="importHistoryPanel" class="hidden"><div class="panel"><h2>Sejarah Import &amp; Undo</h2>
+  <div class="stats"><div class="stat"><span>JUMLAH KUMPULAN IMPORT</span><strong id="importBatchCount">0</strong></div><div class="stat"><span>KUMPULAN AKTIF</span><strong id="activeImportCount">0</strong></div><div class="stat"><span>FUNGSI UNDO</span><strong>ON</strong></div></div>
+  <div id="importBatchMessage" class="message"></div>
+  <p class="note">Setiap import direkodkan sebagai satu kumpulan. Tekan Undo Import untuk memadam rekod daripada kumpulan itu sahaja. Rekod tempahan lain tidak akan disentuh. Jika rekod dalam batch telah diedit selepas import, rekod itu tetap termasuk dalam Undo.</p>
+  <div class="table-wrap"><table class="data"><thead><tr><th>Nama Import / Fail</th><th>Tarikh Import</th><th>Bilangan Rekod Asal</th><th>Status</th><th>Tindakan</th></tr></thead><tbody id="importBatchRows"></tbody></table></div>
  </div></section>
  <section id="dashboardPanel">
   <div class="panel">
@@ -180,7 +186,7 @@ const pad = n => String(n).padStart(2,'0');
 const iso = d => d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const fmt = s => { if(!s)return '—'; const d=new Date(s+'T00:00:00'); return d.toLocaleDateString('en-GB',{day:'2-digit',month:'2-digit',year:'2-digit'}); };
 const safe = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let bookings=[], closures=[], editingId=null, closureEditingId=null, currentUser=null, viewDate=new Date(), scheduleDate=new Date(); viewDate.setDate(1); scheduleDate.setDate(1);
+let bookings=[], closures=[], importBatches=[], editingId=null, closureEditingId=null, currentUser=null, viewDate=new Date(), scheduleDate=new Date(); viewDate.setDate(1); scheduleDate.setDate(1);
 
 function message(id,text,type){const el=$(id);el.textContent=text;el.className='message show '+(type||'ok');}
 function clearMessage(id){const el=$(id);el.textContent='';el.className='message';}
@@ -210,14 +216,17 @@ function payloadFromForm(){return {guest_id:$('guestId').value.trim().toUpperCas
 function validate(p,rooms){if(!p.guest_id||!p.guest_name||!p.check_in||!p.check_out){throw new Error('Lengkapkan Guest ID, nama, check-in dan check-out.');}if(p.check_out<=p.check_in)throw new Error('Check-out mesti selepas check-in.');if(!p.sale_date)throw new Error('Masukkan tarikh jualan.');if(!rooms.length||rooms.some(r=>!r.room_number))throw new Error('Pilih jenis dan nombor untuk setiap bilik.');if(rooms.some(r=>r.sale_amount===''||!Number.isFinite(Number(r.sale_amount))||Number(r.sale_amount)<0))throw new Error('Masukkan nilai jualan yang sah bagi setiap bilik.');const selected=rooms.map(r=>r.room_number);if(new Set(selected).size!==selected.length)throw new Error('Nombor bilik yang sama dipilih lebih daripada sekali.');}
 async function ensureAdmin(user){const {data,error}=await supabase.from('admin_users').select('user_id').eq('user_id',user.id).maybeSingle();if(error)throw error;if(!data)throw new Error('Akaun ini belum diberikan akses Admin. Hubungi pemilik sistem.');}
 async function loadBookings(){
- const [bookingResult,closureResult]=await Promise.all([
+ const [bookingResult,closureResult,batchResult]=await Promise.all([
   supabase.from('bookings').select('*').order('check_in',{ascending:true}),
-  supabase.from('room_closures').select('*').order('start_date',{ascending:true})
+  supabase.from('room_closures').select('*').order('start_date',{ascending:true}),
+  supabase.from('booking_import_batches').select('*').order('created_at',{ascending:false})
  ]);
  if(bookingResult.error)throw bookingResult.error;
  if(closureResult.error)throw closureResult.error;
- bookings=(bookingResult.data||[]).map(x=>({id:x.id,guestId:x.guest_id,name:x.guest_name,in:x.check_in,out:x.check_out,type:x.room_type,room:x.room_number,notes:x.notes||'',saleAmount:x.sale_amount===null||x.sale_amount===undefined?null:Number(x.sale_amount),saleDate:x.sale_date||null}));
+ if(batchResult.error)throw batchResult.error;
+ bookings=(bookingResult.data||[]).map(x=>({id:x.id,guestId:x.guest_id,name:x.guest_name,in:x.check_in,out:x.check_out,type:x.room_type,room:x.room_number,notes:x.notes||'',saleAmount:x.sale_amount===null||x.sale_amount===undefined?null:Number(x.sale_amount),saleDate:x.sale_date||null,importBatchId:x.import_batch_id||null}));
  closures=(closureResult.data||[]).map(x=>({id:x.id,room:x.room_number,start:x.start_date,end:x.end_date,reason:x.reason,notes:x.notes||''}));
+ importBatches=(batchResult.data||[]).map(x=>({id:x.id,name:x.name,sourceFile:x.source_file||'',importedCount:Number(x.imported_count||0),status:x.status,createdAt:x.created_at,rolledBackAt:x.rolled_back_at,backupSnapshot:x.backup_snapshot||[]}));
  renderAll();
 }
 function friendlyError(err){
@@ -516,9 +525,55 @@ function renderHistory(){
  $('historyRows').innerHTML=filtered.length?filtered.map(x=>'<tr><td><b>'+safe(String(x.guestId||'').trim().toUpperCase())+'</b></td><td>'+safe(x.name||'—')+'</td><td><b>'+fmt(x.in)+'</b></td><td>'+fmt(x.out)+'</td><td>'+safe(x.type||'—')+'</td><td><b>'+safe(x.room||'—')+'</b></td></tr>').join(''):'<tr><td colspan="6" class="empty">'+(q?'Tiada rekod penginapan ditemui untuk carian tersebut.':'Belum ada rekod penginapan.')+'</td></tr>';
 }
 $('historySearch').addEventListener('input',renderHistory);
-function renderAll(){renderBookings();renderCalendar();renderHistory();renderClosures();renderRoomSchedule();renderDashboard();renderAnnualDashboard();updateGuestRecognition();}
-document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));t.classList.add('active');['bookingPanel','roomSchedulePanel','historyPanel','dashboardPanel','annualDashboardPanel'].forEach(id=>$(id).classList.toggle('hidden',t.dataset.tab!==id));if(t.dataset.tab==='roomSchedulePanel')renderRoomSchedule();if(t.dataset.tab==='dashboardPanel')renderDashboard();if(t.dataset.tab==='annualDashboardPanel')renderAnnualDashboard();});
+function renderImportBatches(){
+ const rows=[...importBatches].sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)));
+ $('importBatchCount').textContent=rows.length;
+ $('activeImportCount').textContent=rows.filter(x=>x.status==='completed').length;
+ $('importBatchRows').innerHTML=rows.length?rows.map(x=>{
+  const undone=x.status==='rolled_back';
+  const created=x.createdAt?new Date(x.createdAt).toLocaleString('ms-MY'):'—';
+  return '<tr><td><b>'+safe(x.name)+'</b><br><small>'+safe(x.sourceFile||'')+'</small></td><td>'+created+'</td><td><b>'+x.importedCount+'</b></td><td>'+(undone?'<span class="closure-status ended">Dibatalkan (Undo)</span>':'<span class="closure-status active">Aktif</span>')+'</td><td>'+(undone?'<span class="note">Telah di-undo</span>':x.importedCount?'<button class="btn danger" onclick="undoImportBatch(\''+safe(x.id)+'\')">Undo Import</button>':'<span class="note">Tiada rekod berjaya diimport</span>')+'</td></tr>';
+ }).join(''):'<tr><td colspan="5" class="empty">Belum ada sejarah import.</td></tr>';
+}
+window.undoImportBatch=async id=>{
+ const batch=importBatches.find(x=>x.id===id);
+ if(!batch||batch.status!=='completed'||!batch.importedCount)return;
+ const proceed=confirm('UNDO IMPORT: '+batch.name+'\n\nSemua rekod booking dalam kumpulan ini akan dipadam ('+batch.importedCount+' rekod asal). Rekod booking lain tidak akan disentuh. Rekod yang telah diedit selepas import tetapi masih dalam batch ini juga akan dipadam. Teruskan?');
+ if(!proceed)return;
+ try{
+  const {data,error}=await supabase.rpc('rollback_booking_import',{p_batch_id:id});
+  if(error)throw error;
+  await loadBookings();
+  const result=Array.isArray(data)?data[0]:data;
+  message('importBatchMessage','Undo selesai. '+Number(result?.deleted_count||0)+' rekod daripada '+batch.name+' telah dipadam. Rekod lain dikekalkan.','ok');
+ }catch(err){message('importBatchMessage',friendlyError(err),'error');}
+};
+function renderAll(){renderBookings();renderCalendar();renderHistory();renderClosures();renderRoomSchedule();renderDashboard();renderAnnualDashboard();renderImportBatches();updateGuestRecognition();}
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));t.classList.add('active');['bookingPanel','roomSchedulePanel','historyPanel','dashboardPanel','annualDashboardPanel','importHistoryPanel'].forEach(id=>$(id).classList.toggle('hidden',t.dataset.tab!==id));if(t.dataset.tab==='roomSchedulePanel')renderRoomSchedule();if(t.dataset.tab==='dashboardPanel')renderDashboard();if(t.dataset.tab==='annualDashboardPanel')renderAnnualDashboard();if(t.dataset.tab==='importHistoryPanel')renderImportBatches();});
 $('exportBtn').onclick=()=>{const rows=bookings.map(x=>({guestId:x.guestId,name:x.name,in:x.in,out:x.out,type:x.type,room:x.room,notes:x.notes,saleAmount:x.saleAmount,saleDate:x.saleDate}));const blob=new Blob([JSON.stringify(rows,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='temu-roomstay-booking-backup.json';a.click();URL.revokeObjectURL(url);};
-$('importFile').onchange=async e=>{const file=e.target.files?.[0];if(!file)return;try{const parsed=JSON.parse(await file.text());if(!Array.isArray(parsed))throw new Error('Fail JSON mesti mengandungi senarai rekod.');let ok=0,failed=0;for(const old of parsed){const p={guest_id:String(old.guestId||old.guest_id||'').trim().toUpperCase(),guest_name:String(old.name||old.guest_name||'').trim(),check_in:old.in||old.a||old.check_in,check_out:old.out||old.b||old.check_out,room_type:old.type||old.room_type||'King Bedroom',room_number:old.room||old.room_number||'',notes:old.notes||null,sale_amount:old.saleAmount??old.sale_amount??null,sale_date:old.saleDate||old.sale_date||null};try{if(!p.guest_id||!p.guest_name||!p.check_in||!p.check_out||p.check_out<=p.check_in||!ROOM_NUMBERS.includes(p.room_number))throw new Error('Data tidak sah');const {error}=await supabase.from('bookings').insert(p);if(error)throw error;ok++;}catch(_){failed++;}}await loadBookings();message('appMessage','Import selesai: '+ok+' berjaya, '+failed+' gagal/bertindih.','ok');}catch(err){message('appMessage',friendlyError(err),'error');}finally{e.target.value='';}};
+$('importFile').onchange=async e=>{
+ const file=e.target.files?.[0];if(!file)return;
+ let batchId=null;
+ try{
+  const parsed=JSON.parse(await file.text());
+  if(!Array.isArray(parsed)||!parsed.length)throw new Error('Fail JSON mesti mengandungi senarai rekod.');
+  const {data:batch,error:batchError}=await supabase.from('booking_import_batches').insert({name:'Import: '+file.name,source_file:file.name,imported_count:0,backup_snapshot:[]}).select('id').single();
+  if(batchError)throw batchError;
+  batchId=batch.id;
+  let ok=0,failed=0;
+  for(const old of parsed){
+   const p={guest_id:String(old.guestId||old.guest_id||'').trim().toUpperCase(),guest_name:String(old.name||old.guest_name||'').trim(),check_in:old.in||old.a||old.check_in,check_out:old.out||old.b||old.check_out,room_type:old.type||old.room_type||'King Bedroom',room_number:old.room||old.room_number||'',notes:old.notes||null,sale_amount:old.saleAmount??old.sale_amount??null,sale_date:old.saleDate||old.sale_date||null,import_batch_id:batchId};
+   try{
+    if(!p.guest_id||!p.guest_name||!p.check_in||!p.check_out||p.check_out<=p.check_in||!ROOM_NUMBERS.includes(p.room_number))throw new Error('Data tidak sah');
+    const {error}=await supabase.from('bookings').insert(p);if(error)throw error;ok++;
+   }catch(_){failed++;}
+  }
+  const {error:updateError}=await supabase.from('booking_import_batches').update({imported_count:ok,status:ok?'completed':'rolled_back',rolled_back_at:ok?null:new Date().toISOString()}).eq('id',batchId);
+  if(updateError)throw updateError;
+  await loadBookings();
+  message('appMessage','Import selesai: '+ok+' berjaya, '+failed+' gagal/bertindih. Kumpulan import boleh di-undo melalui tab Import & Undo.','ok');
+ }catch(err){message('appMessage',friendlyError(err),'error');if(batchId)await loadBookings().catch(()=>{});}
+ finally{e.target.value='';}
+};
 </script>
 </body></html>
