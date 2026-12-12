@@ -29,8 +29,11 @@ Static web app for Vercel + Supabase. The UI uses the existing V2 booking workfl
 ## Multiple rooms for one guest
 In the booking form, use **+ Tambah Bilik** to add as many room selections as needed for the same guest and dates. Each room is saved as its own row in `bookings`, so the existing per-room overlap constraint continues to prevent double bookings. When editing, edit each room row separately. Guest History deduplicates same-day check-ins so multiple rooms for one guest count as one stay.
 
+## Room blocking (tutup bilik)
+In the **Jadual Bilik** tab, use **Pengurusan Tutup Bilik** to choose one room, a start date, an end date (both dates inclusive), a reason, and optional notes. The available reasons are Maintenance, Kelengkapan tidak mencukupi, Pembersihan / Deep Cleaning, Kerosakan bilik, Kegunaan dalaman, and Lain-lain. Save the closure to show **TUTUP** in that room's daily schedule. Admins can edit or **Buka Semula** (remove) a closure. The database rejects bookings that overlap a closure and rejects closures that overlap an existing booking. Room closures are Admin-only and protected by RLS.
+
 ## Database
-The database schema is in `supabase/schema.sql`. It creates `bookings` and the Admin allow-list `admin_users`, enables RLS, restricts booking access to allow-listed Admin users and prevents overlapping bookings for the same room using a Postgres exclusion constraint.
+The database schema is in `supabase/schema.sql`. It creates `bookings`, `room_closures`, and the Admin allow-list `admin_users`; enables RLS; prevents overlapping bookings and overlapping closures for the same room; and blocks booking/closure date conflicts with database triggers.
 
 ## Existing V2 records
 The old standalone V2 app stores records in that browser's localStorage. This new website cannot read the old file's localStorage automatically. To export the old records:
