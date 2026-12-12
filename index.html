@@ -47,8 +47,8 @@
  </section>
  <section id="historyPanel" class="hidden"><div class="panel"><h2>Guest History</h2>
   <div class="stats"><div class="stat"><span>JUMLAH GUEST</span><strong id="guestCount">0</strong></div><div class="stat"><span>REPEAT GUEST</span><strong id="repeatCount">0</strong></div><div class="stat"><span>JUMLAH STAY DIREKODKAN</span><strong id="stayCount">0</strong></div></div>
-  <div class="toolbar"><p class="note" style="margin:0">Sejarah berdasarkan Guest ID. Tarikh check-in sehingga hari ini dikira sebagai stay.</p><input id="historySearch" placeholder="Cari Guest ID atau nama guest"></div>
-  <div class="table-wrap"><table class="data"><thead><tr><th>Guest ID</th><th>Guest</th><th>Total Stay</th><th>Tarikh Check-in</th></tr></thead><tbody id="historyRows"></tbody></table></div>
+  <div class="toolbar"><p class="note" style="margin:0">Cari Guest ID untuk melihat semua rekod penginapan, termasuk tarikh dan bilik yang pernah ditempah.</p><input id="historySearch" placeholder="Masukkan Guest ID untuk mencari..." autocomplete="off"></div>
+  <div class="table-wrap"><table class="data"><thead><tr><th>Guest ID</th><th>Nama Guest</th><th>Tarikh Check-in</th><th>Tarikh Check-out</th><th>Jenis Bilik</th><th>No. Bilik</th></tr></thead><tbody id="historyRows"></tbody></table></div>
  </div></section>
  <section id="dashboardPanel">
   <div class="panel">
@@ -489,7 +489,32 @@ $('saveClosureBtn').onclick=async()=>{
 $('resetClosureBtn').onclick=()=>{resetClosureForm();$('closureMessage').className='message';};
 $('schedulePrevMonth').onclick=()=>{scheduleDate.setMonth(scheduleDate.getMonth()-1);renderRoomSchedule();};
 $('scheduleNextMonth').onclick=()=>{scheduleDate.setMonth(scheduleDate.getMonth()+1);renderRoomSchedule();};
-function renderHistory(){const today=iso(new Date()),map={};bookings.forEach(x=>{const id=(x.guestId||'').trim().toUpperCase();if(!id||!x.in||x.in>today)return;if(!map[id])map[id]={guestId:id,name:x.name,dates:[]};map[id].dates.push(x.in);map[id].name=x.name||map[id].name;});const list=Object.values(map).map(g=>({...g,dates:[...new Set(g.dates)].sort()})).sort((a,b)=>a.name.localeCompare(b.name));const q=$('historySearch').value.toLowerCase(),filtered=list.filter(g=>(g.guestId+' '+g.name).toLowerCase().includes(q));$('guestCount').textContent=list.length;$('repeatCount').textContent=list.filter(g=>g.dates.length>1).length;$('stayCount').textContent=list.reduce((n,g)=>n+g.dates.length,0);$('historyRows').innerHTML=filtered.length?filtered.map(g=>'<tr><td><b>'+safe(g.guestId)+'</b></td><td>'+safe(g.name)+'</td><td><b>'+g.dates.length+'</b> kali</td><td><div class="dates">'+g.dates.map(d=>'<span class="date-pill">'+fmt(d)+'</span>').join('')+'</div></td></tr>').join(''):'<tr><td colspan="4" class="empty">Tiada rekod guest dijumpai.</td></tr>';}
+function renderHistory(){
+ const today=iso(new Date());
+ const records=bookings.filter(x=>{
+  const id=String(x.guestId||'').trim();
+  return id&&x.in&&x.in<=today;
+ });
+ const guestMap=new Map();
+ records.forEach(x=>{
+  const id=String(x.guestId||'').trim().toUpperCase();
+  if(!guestMap.has(id))guestMap.set(id,{name:x.name||'',dates:new Set()});
+  const guest=guestMap.get(id);
+  if(x.name)guest.name=x.name;
+  guest.dates.add(x.in);
+ });
+ const guests=[...guestMap.values()];
+ $('guestCount').textContent=guestMap.size;
+ $('repeatCount').textContent=guests.filter(g=>g.dates.size>1).length;
+ $('stayCount').textContent=guests.reduce((n,g)=>n+g.dates.size,0);
+ const q=String($('historySearch').value||'').trim().toUpperCase();
+ const filtered=records.filter(x=>{
+  const id=String(x.guestId||'').trim().toUpperCase();
+  const name=String(x.name||'').trim().toUpperCase();
+  return !q||id.includes(q)||name.includes(q);
+ }).sort((a,b)=>b.in.localeCompare(a.in)||String(a.guestId||'').localeCompare(String(b.guestId||''))||String(a.room||'').localeCompare(String(b.room||'')));
+ $('historyRows').innerHTML=filtered.length?filtered.map(x=>'<tr><td><b>'+safe(String(x.guestId||'').trim().toUpperCase())+'</b></td><td>'+safe(x.name||'—')+'</td><td><b>'+fmt(x.in)+'</b></td><td>'+fmt(x.out)+'</td><td>'+safe(x.type||'—')+'</td><td><b>'+safe(x.room||'—')+'</b></td></tr>').join(''):'<tr><td colspan="6" class="empty">'+(q?'Tiada rekod penginapan ditemui untuk carian tersebut.':'Belum ada rekod penginapan.')+'</td></tr>';
+}
 $('historySearch').addEventListener('input',renderHistory);
 function renderAll(){renderBookings();renderCalendar();renderHistory();renderClosures();renderRoomSchedule();renderDashboard();renderAnnualDashboard();updateGuestRecognition();}
 document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));t.classList.add('active');['bookingPanel','roomSchedulePanel','historyPanel','dashboardPanel','annualDashboardPanel'].forEach(id=>$(id).classList.toggle('hidden',t.dataset.tab!==id));if(t.dataset.tab==='roomSchedulePanel')renderRoomSchedule();if(t.dataset.tab==='dashboardPanel')renderDashboard();if(t.dataset.tab==='annualDashboardPanel')renderAnnualDashboard();});
