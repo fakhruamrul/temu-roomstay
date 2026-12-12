@@ -7,8 +7,8 @@
 <title>TEMU ROOMSTAY — Booking System</title>
 <style>
 :root{--green:#173f32;--green2:#245844;--cream:#f6f1e7;--gold:#c5a45b;--ink:#24332d;--muted:#718078;--line:#e4dfd3;--white:#fff;--red:#a63f38}
-*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:14px/1.5 Arial,sans-serif}header{background:var(--green);color:#fff;padding:23px clamp(16px,4vw,42px);border-bottom:4px solid var(--gold)}header h1{margin:0;font-size:25px;letter-spacing:2px}header p{margin:5px 0 0;color:#e7dfcf}main{max-width:1500px;margin:auto;padding:22px clamp(12px,3vw,30px) 42px}.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:18px;box-shadow:0 3px 12px #1c34200a}h2{margin:0 0 14px;color:var(--green);font-size:19px}.login-wrap{max-width:460px;margin:7vh auto}.login-wrap .panel{padding:26px}.grid-form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}label{display:block;font-size:12px;font-weight:bold;color:#52635a;margin-bottom:5px}input,select{width:100%;padding:11px;border:1px solid #d8d8cf;border-radius:8px;background:#fff;color:var(--ink);font:inherit;min-width:0}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.btn{border:0;border-radius:8px;padding:10px 15px;background:var(--green);color:#fff;font-weight:bold;cursor:pointer}.btn.gold{background:var(--gold);color:#182b22}.btn.light{background:#edf1ed;color:var(--green)}.btn.danger{background:var(--red)}.btn:disabled{opacity:.5;cursor:not-allowed}.note{font-size:12px;color:var(--muted);margin-top:8px}.message{padding:10px 12px;border-radius:8px;margin:12px 0;font-size:13px;display:none}.message.show{display:block}.message.error{background:#fae9e7;color:#842f2a}.message.ok{background:#e8f1eb;color:#194b35}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.tab{border:1px solid var(--green);background:transparent;color:var(--green);padding:10px 16px;border-radius:8px;font-weight:bold;cursor:pointer}.tab.active{background:var(--green);color:#fff}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}.stat{background:var(--cream);border:1px solid var(--line);border-radius:10px;padding:14px}.stat span{display:block;color:var(--muted);font-size:12px}.stat strong{font-size:24px;color:var(--green)}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}.toolbar h2{margin:0}.toolbar input{max-width:290px}.month-label{font-size:18px;font-weight:bold;color:var(--green)}.calendar-wrap,.table-wrap{overflow-x:auto}.calendar{min-width:850px;border-collapse:separate;border-spacing:3px;width:100%;table-layout:fixed}.calendar th{background:var(--green);color:#fff;padding:9px 4px;border-radius:5px;font-size:12px}.calendar td{background:#faf9f5;border:1px solid var(--line);height:85px;vertical-align:top;padding:5px;border-radius:6px}.calendar td.blank{background:transparent;border:0}.daynum{font-weight:bold;color:var(--green);font-size:13px}.booking-chip{display:block;margin-top:4px;padding:3px 4px;border-radius:4px;background:#e5eee8;color:#194b35;font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.booking-chip.single{background:#f5ebd4;color:#75551b}.room-list{display:flex;flex-direction:column;gap:3px;margin-top:3px}table.data{width:100%;border-collapse:collapse}table.data th,table.data td{padding:10px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}table.data th{background:#f4f1e9;color:var(--green);font-size:12px}.dates{display:flex;gap:5px;flex-wrap:wrap}.date-pill{display:inline-block;background:#edf1ed;color:var(--green);padding:4px 7px;border-radius:20px;font-size:11px;margin:2px}.empty{text-align:center;color:var(--muted);padding:25px}.hidden{display:none!important}.topline{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.topline .user{font-size:12px;color:#e7dfcf}.file-label{display:inline-flex;align-items:center;gap:6px}.file-label input{display:none}.room-entry-head,.room-entry{display:grid;grid-template-columns:minmax(150px,1fr) minmax(135px,1fr) minmax(125px,.85fr) auto;gap:10px;align-items:end}.room-entry-head{margin:14px 0 6px;color:var(--green);font-size:12px;font-weight:bold}.room-entry{padding:10px;background:#faf9f5;border:1px solid var(--line);border-radius:9px;margin-bottom:8px}.room-entry label{margin-bottom:5px}.remove-room{white-space:nowrap}@media(max-width:560px){.room-entry-head{display:none}.room-entry{grid-template-columns:1fr 1fr}.room-entry .remove-room{grid-column:1/-1;width:100%}}.room-schedule-wrap{overflow:auto;max-height:72vh}.room-schedule{min-width:1180px;width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed}.room-schedule th,.room-schedule td{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 8px;text-align:center}.room-schedule thead th{position:sticky;top:0;z-index:2;background:var(--green);color:#fff}.room-schedule th:first-child,.room-schedule td:first-child{width:112px}.room-schedule th:nth-child(2),.room-schedule td:nth-child(2){width:120px}.room-schedule tbody td{height:48px;background:#fff}.room-schedule tbody tr:nth-child(even) td{background:#faf9f5}.room-schedule td.date-cell{font-weight:bold;color:var(--green)}.room-schedule td.day-cell{font-size:12px;color:var(--muted)}.room-schedule td.guest-cell{font-weight:600;color:var(--green);overflow-wrap:anywhere}.room-schedule .schedule-guest{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;line-height:1.25;min-width:0}.room-schedule .schedule-guest-id{font-size:10px;font-weight:800;letter-spacing:.45px;color:#98762f;overflow-wrap:anywhere}.room-schedule .schedule-guest-name{font-size:12px;font-weight:700;color:var(--green);overflow-wrap:anywhere}.room-schedule thead th.room-kind-king{background:#173f32}.room-schedule thead th.room-kind-single{background:#c5a45b;color:#26332d}.room-schedule .room-kind-label{display:block;margin-top:4px;font-size:9px;line-height:1.2;font-weight:700;letter-spacing:.35px;opacity:.96}.room-schedule tbody td.room-kind-king{background:#edf4ee}.room-schedule tbody td.room-kind-single{background:#fbf3e2}.room-schedule tbody tr:nth-child(even) td.room-kind-king{background:#e7f0e9}.room-schedule tbody tr:nth-child(even) td.room-kind-single{background:#f7edd8}.room-schedule tbody tr.today-row td{background:#f6f0df}.room-schedule tbody tr.today-row td.room-kind-king{background:#e2eee5}.room-schedule tbody tr.today-row td.room-kind-single{background:#f4e7c9}.room-schedule tbody tr.today-row td.date-cell{box-shadow:inset 3px 0 var(--gold)}.room-blocking-card{background:#fbfaf6;border:1px solid var(--line);border-radius:11px;padding:16px;margin:18px 0}.block-tag{font-size:10px;font-weight:bold;letter-spacing:1px;color:#8a682a;background:#f5ebd4;padding:5px 8px;border-radius:20px}.closed-cell{background:#fae9e7!important;color:#922f2a!important;font-weight:bold;letter-spacing:.3px}.closure-status{display:inline-block;font-size:11px;font-weight:bold;padding:4px 7px;border-radius:20px;background:#edf1ed;color:#245844}.closure-status.active{background:#fae9e7;color:#922f2a}.closure-status.ended{background:#f0efed;color:#718078}.dashboard-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0}.dash-card{border:1px solid var(--line);background:#faf9f5;border-radius:12px;padding:16px;min-width:0}.dash-card.featured{background:var(--green);border-color:var(--green);color:#fff}.dash-label{font-size:11px;font-weight:bold;letter-spacing:.5px;color:var(--muted)}.dash-card.featured .dash-label{color:#e7dfcf}.dash-value{font-size:clamp(21px,2.3vw,29px);font-weight:800;color:var(--green);margin-top:7px;overflow-wrap:anywhere}.dash-card.featured .dash-value{color:#fff}.dash-sub{font-size:11px;color:var(--muted);margin-top:4px}.dash-card.featured .dash-sub{color:#e7dfcf}.dashboard-lower{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}.dashboard-lower .panel{margin-bottom:0}.progress-track{height:10px;border-radius:20px;background:#ece9e0;overflow:hidden}.progress-fill{height:100%;border-radius:20px;width:0}.progress-fill.king{background:#173f32}.progress-fill.single{background:#c5a45b}.dash-metric{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.dash-metric:last-child{border-bottom:0}.dashboard-month-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.dashboard-month-nav input{max-width:170px}.sales-cell{font-weight:700;color:var(--green);white-space:nowrap}
-@media(max-width:800px){.grid-form{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:1/-1}.dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-lower{grid-template-columns:1fr}}@media(max-width:480px){header h1{font-size:21px}.grid-form{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.panel{padding:13px}.toolbar .btn{padding:9px 11px}}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:14px/1.5 Arial,sans-serif}header{background:var(--green);color:#fff;padding:23px clamp(16px,4vw,42px);border-bottom:4px solid var(--gold)}header h1{margin:0;font-size:25px;letter-spacing:2px}header p{margin:5px 0 0;color:#e7dfcf}main{max-width:1500px;margin:auto;padding:22px clamp(12px,3vw,30px) 42px}.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:18px;box-shadow:0 3px 12px #1c34200a}h2{margin:0 0 14px;color:var(--green);font-size:19px}.login-wrap{max-width:460px;margin:7vh auto}.login-wrap .panel{padding:26px}.grid-form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}label{display:block;font-size:12px;font-weight:bold;color:#52635a;margin-bottom:5px}input,select{width:100%;padding:11px;border:1px solid #d8d8cf;border-radius:8px;background:#fff;color:var(--ink);font:inherit;min-width:0}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.btn{border:0;border-radius:8px;padding:10px 15px;background:var(--green);color:#fff;font-weight:bold;cursor:pointer}.btn.gold{background:var(--gold);color:#182b22}.btn.light{background:#edf1ed;color:var(--green)}.btn.danger{background:var(--red)}.btn:disabled{opacity:.5;cursor:not-allowed}.note{font-size:12px;color:var(--muted);margin-top:8px}.message{padding:10px 12px;border-radius:8px;margin:12px 0;font-size:13px;display:none}.message.show{display:block}.message.error{background:#fae9e7;color:#842f2a}.message.ok{background:#e8f1eb;color:#194b35}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.tab{border:1px solid var(--green);background:transparent;color:var(--green);padding:10px 16px;border-radius:8px;font-weight:bold;cursor:pointer}.tab.active{background:var(--green);color:#fff}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}.stat{background:var(--cream);border:1px solid var(--line);border-radius:10px;padding:14px}.stat span{display:block;color:var(--muted);font-size:12px}.stat strong{font-size:24px;color:var(--green)}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}.toolbar h2{margin:0}.toolbar input{max-width:290px}.month-label{font-size:18px;font-weight:bold;color:var(--green)}.calendar-wrap,.table-wrap{overflow-x:auto}.calendar{min-width:850px;border-collapse:separate;border-spacing:3px;width:100%;table-layout:fixed}.calendar th{background:var(--green);color:#fff;padding:9px 4px;border-radius:5px;font-size:12px}.calendar td{background:#faf9f5;border:1px solid var(--line);height:85px;vertical-align:top;padding:5px;border-radius:6px}.calendar td.blank{background:transparent;border:0}.daynum{font-weight:bold;color:var(--green);font-size:13px}.booking-chip{display:block;margin-top:4px;padding:3px 4px;border-radius:4px;background:#e5eee8;color:#194b35;font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.booking-chip.single{background:#f5ebd4;color:#75551b}.room-list{display:flex;flex-direction:column;gap:3px;margin-top:3px}table.data{width:100%;border-collapse:collapse}table.data th,table.data td{padding:10px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}table.data th{background:#f4f1e9;color:var(--green);font-size:12px}.dates{display:flex;gap:5px;flex-wrap:wrap}.date-pill{display:inline-block;background:#edf1ed;color:var(--green);padding:4px 7px;border-radius:20px;font-size:11px;margin:2px}.empty{text-align:center;color:var(--muted);padding:25px}.hidden{display:none!important}.topline{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.topline .user{font-size:12px;color:#e7dfcf}.file-label{display:inline-flex;align-items:center;gap:6px}.file-label input{display:none}.room-entry-head,.room-entry{display:grid;grid-template-columns:minmax(150px,1fr) minmax(135px,1fr) minmax(125px,.85fr) auto;gap:10px;align-items:end}.room-entry-head{margin:14px 0 6px;color:var(--green);font-size:12px;font-weight:bold}.room-entry{padding:10px;background:#faf9f5;border:1px solid var(--line);border-radius:9px;margin-bottom:8px}.room-entry label{margin-bottom:5px}.remove-room{white-space:nowrap}@media(max-width:560px){.room-entry-head{display:none}.room-entry{grid-template-columns:1fr 1fr}.room-entry .remove-room{grid-column:1/-1;width:100%}}.room-schedule-wrap{overflow:auto;max-height:72vh}.room-schedule{min-width:1180px;width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed}.room-schedule th,.room-schedule td{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 8px;text-align:center}.room-schedule thead th{position:sticky;top:0;z-index:2;background:var(--green);color:#fff}.room-schedule th:first-child,.room-schedule td:first-child{width:112px}.room-schedule th:nth-child(2),.room-schedule td:nth-child(2){width:120px}.room-schedule tbody td{height:48px;background:#fff}.room-schedule tbody tr:nth-child(even) td{background:#faf9f5}.room-schedule td.date-cell{font-weight:bold;color:var(--green)}.room-schedule td.day-cell{font-size:12px;color:var(--muted)}.room-schedule td.guest-cell{font-weight:600;color:var(--green);overflow-wrap:anywhere}.room-schedule .schedule-guest{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;line-height:1.25;min-width:0}.room-schedule .schedule-guest-id{font-size:10px;font-weight:800;letter-spacing:.45px;color:#98762f;overflow-wrap:anywhere}.room-schedule .schedule-guest-name{font-size:12px;font-weight:700;color:var(--green);overflow-wrap:anywhere}.room-schedule thead th.room-kind-king{background:#173f32}.room-schedule thead th.room-kind-single{background:#c5a45b;color:#26332d}.room-schedule .room-kind-label{display:block;margin-top:4px;font-size:9px;line-height:1.2;font-weight:700;letter-spacing:.35px;opacity:.96}.room-schedule tbody td.room-kind-king{background:#edf4ee}.room-schedule tbody td.room-kind-single{background:#fbf3e2}.room-schedule tbody tr:nth-child(even) td.room-kind-king{background:#e7f0e9}.room-schedule tbody tr:nth-child(even) td.room-kind-single{background:#f7edd8}.room-schedule tbody tr.today-row td{background:#f6f0df}.room-schedule tbody tr.today-row td.room-kind-king{background:#e2eee5}.room-schedule tbody tr.today-row td.room-kind-single{background:#f4e7c9}.room-schedule tbody tr.today-row td.date-cell{box-shadow:inset 3px 0 var(--gold)}.room-blocking-card{background:#fbfaf6;border:1px solid var(--line);border-radius:11px;padding:16px;margin:18px 0}.block-tag{font-size:10px;font-weight:bold;letter-spacing:1px;color:#8a682a;background:#f5ebd4;padding:5px 8px;border-radius:20px}.closed-cell{background:#fae9e7!important;color:#922f2a!important;font-weight:bold;letter-spacing:.3px}.closure-status{display:inline-block;font-size:11px;font-weight:bold;padding:4px 7px;border-radius:20px;background:#edf1ed;color:#245844}.closure-status.active{background:#fae9e7;color:#922f2a}.closure-status.ended{background:#f0efed;color:#718078}.dashboard-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}.guest-recognition{margin-top:6px;padding:8px 10px;border-radius:8px;font-size:11px;font-weight:700;line-height:1.4}.guest-recognition.new{background:#e8f1eb;color:#194b35}.guest-recognition.repeat{background:#f5ebd4;color:#75551b}.guest-recognition.same{background:#edf1ed;color:#52635a}.guest-recognition.warning{background:#fae9e7;color:#842f2a}.annual-kpi-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}.annual-chart{display:flex;align-items:flex-end;gap:7px;height:220px;padding:12px 4px 2px;overflow-x:auto}.annual-bar-column{flex:1;min-width:34px;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px}.annual-bar-value{font-size:9px;color:var(--muted);white-space:nowrap}.annual-bar-track{height:155px;width:100%;display:flex;align-items:flex-end;background:#f0eee7;border-radius:6px 6px 0 0;overflow:hidden}.annual-bar-fill{width:100%;min-height:0;background:var(--green);border-radius:5px 5px 0 0}.annual-month-label{font-size:10px;font-weight:700;color:var(--green)}.annual-donut-wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:12px 0}.annual-donut{width:150px;height:150px;flex:0 0 150px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#173f32 0deg,#c5a45b 0deg)}.annual-donut-hole{width:94px;height:94px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}.annual-donut-hole strong{font-size:16px;color:var(--green)}.annual-donut-hole span{font-size:9px;color:var(--muted)}.annual-legend{display:flex;flex-direction:column;gap:12px;min-width:150px;flex:1}.annual-legend-row{display:flex;align-items:center;gap:8px;font-size:12px}.annual-dot{width:11px;height:11px;border-radius:3px;flex:0 0 11px}.annual-trend-list{display:flex;flex-direction:column;gap:9px;padding:8px 0}.annual-trend-row{display:grid;grid-template-columns:36px minmax(0,1fr) 34px;align-items:center;gap:8px}.annual-trend-month{font-size:10px;font-weight:700;color:var(--green)}.annual-stack-track{height:13px;background:#f0eee7;border-radius:10px;overflow:hidden;display:flex}.annual-stack-new{height:100%;background:var(--green)}.annual-stack-repeat{height:100%;background:var(--gold)}.annual-pair-bars{display:flex;flex-direction:column;gap:3px}.annual-pair-track{height:6px;background:#f0eee7;border-radius:8px;overflow:hidden}.annual-pair-fill{height:100%;border-radius:8px}.annual-table{min-width:860px}.annual-table tfoot td{background:#f4f1e9;font-weight:800;color:var(--green)}.guest-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin:8px 0}.dash-card{border:1px solid var(--line);background:#faf9f5;border-radius:12px;padding:16px;min-width:0}.dash-card.featured{background:var(--green);border-color:var(--green);color:#fff}.dash-label{font-size:11px;font-weight:bold;letter-spacing:.5px;color:var(--muted)}.dash-card.featured .dash-label{color:#e7dfcf}.dash-value{font-size:clamp(21px,2.3vw,29px);font-weight:800;color:var(--green);margin-top:7px;overflow-wrap:anywhere}.dash-card.featured .dash-value{color:#fff}.dash-sub{font-size:11px;color:var(--muted);margin-top:4px}.dash-card.featured .dash-sub{color:#e7dfcf}.dashboard-lower{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}.dashboard-lower .panel{margin-bottom:0}.progress-track{height:10px;border-radius:20px;background:#ece9e0;overflow:hidden}.progress-fill{height:100%;border-radius:20px;width:0}.progress-fill.king{background:#173f32}.progress-fill.single{background:#c5a45b}.dash-metric{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.dash-metric:last-child{border-bottom:0}.dashboard-month-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.dashboard-month-nav input{max-width:170px}.sales-cell{font-weight:700;color:var(--green);white-space:nowrap}
+@media(max-width:800px){.grid-form{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:1/-1}.dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.annual-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-lower{grid-template-columns:1fr}}@media(max-width:480px){header h1{font-size:21px}.grid-form{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.panel{padding:13px}.toolbar .btn{padding:9px 11px}.annual-chart{gap:4px}.annual-bar-column{min-width:30px}.annual-bar-value{font-size:8px}.annual-donut{width:125px;height:125px;flex-basis:125px}.annual-donut-hole{width:78px;height:78px}}
 </style>
 </head>
 <body>
@@ -22,11 +22,11 @@
 </section>
 <section id="appView" class="hidden">
  <div id="appMessage" class="message"></div>
- <div class="tabs"><button class="tab" data-tab="bookingPanel">Tempahan &amp; Kalendar</button><button class="tab" data-tab="roomSchedulePanel">Jadual Bilik</button><button class="tab" data-tab="historyPanel">Guest History</button><button class="tab active" data-tab="dashboardPanel">Dashboard</button></div>
+ <div class="tabs"><button class="tab" data-tab="bookingPanel">Tempahan &amp; Kalendar</button><button class="tab" data-tab="roomSchedulePanel">Jadual Bilik</button><button class="tab" data-tab="historyPanel">Guest History</button><button class="tab active" data-tab="dashboardPanel">Dashboard Bulanan</button><button class="tab" data-tab="annualDashboardPanel">Dashboard Tahunan</button></div>
  <section id="bookingPanel" class="hidden">
   <div class="panel"><h2 id="formTitle">Rekod Tempahan</h2>
    <div class="grid-form">
-    <div><label for="guestId">GUEST ID</label><input id="guestId" placeholder="Contoh: G001" autocomplete="off"></div>
+    <div><label for="guestId">GUEST ID</label><input id="guestId" placeholder="Contoh: G001" autocomplete="off"><div id="guestRecognition" class="guest-recognition hidden"></div></div>
     <div><label for="name">NAMA GUEST</label><input id="name" placeholder="Nama guest"></div>
     <div><label for="in">CHECK-IN</label><input id="in" type="date"></div>
     <div><label for="out">CHECK-OUT</label><input id="out" type="date"></div>
@@ -59,7 +59,9 @@
    <div id="dashboardMessage" class="message"></div>
    <div class="dashboard-grid">
     <div class="dash-card featured"><div class="dash-label">JUMLAH JUALAN</div><div class="dash-value" id="dashboardSales">RM0.00</div><div class="dash-sub">Berdasarkan tarikh jualan</div></div>
-    <div class="dash-card"><div class="dash-label">JUMLAH GUEST</div><div class="dash-value" id="dashboardGuests">0</div><div class="dash-sub">Stay unik dalam bulan dipilih</div></div>
+    <div class="dash-card"><div class="dash-label">JUMLAH GUEST</div><div class="dash-value" id="dashboardGuests">0</div><div class="dash-sub">Guest unik dalam bulan dipilih</div></div>
+    <div class="dash-card"><div class="dash-label">GUEST REPEAT</div><div class="dash-value" id="dashboardGuestRepeat">0</div><div class="dash-sub">Pernah menginap sebelum / kembali</div></div>
+    <div class="dash-card"><div class="dash-label">GUEST BAHARU</div><div class="dash-value" id="dashboardGuestNew">0</div><div class="dash-sub">Tiada penginapan terdahulu</div></div>
     <div class="dash-card"><div class="dash-label">KING BEDROOM</div><div class="dash-value" id="dashboardKingCount">0</div><div class="dash-sub">Tempahan bilik yang menginap</div></div>
     <div class="dash-card"><div class="dash-label">SUPER SINGLE</div><div class="dash-value" id="dashboardSingleCount">0</div><div class="dash-sub">Tempahan bilik yang menginap</div></div>
    </div>
@@ -80,6 +82,64 @@
     <div class="dash-metric"><span>Rekod bilik belum ada jualan</span><b id="dashboardMissingSales">0</b></div>
     <div class="note">Rekod lama yang belum diisi nilai jualan tidak dimasukkan dalam jumlah jualan.</div>
    </div>
+  </div>
+ </section>
+ <section id="annualDashboardPanel" class="hidden">
+  <div class="panel">
+   <div class="toolbar">
+    <div><h2 style="margin:0">Dashboard Tahunan</h2><div class="note">Prestasi jualan, bilik dan guest untuk tahun yang dipilih.</div></div>
+    <div class="dashboard-month-nav"><button class="btn light" id="annualPrevYear" type="button">‹</button><input id="annualYear" type="number" min="2000" max="2100" step="1" aria-label="Pilih tahun laporan"><button class="btn light" id="annualNextYear" type="button">›</button></div>
+   </div>
+   <div id="annualDashboardMessage" class="message"></div>
+   <div class="annual-kpi-grid">
+    <div class="dash-card featured"><div class="dash-label">JUMLAH JUALAN TAHUNAN</div><div class="dash-value" id="annualSales">RM0.00</div><div class="dash-sub">Mengikut tarikh jualan</div></div>
+    <div class="dash-card"><div class="dash-label">JUMLAH GUEST</div><div class="dash-value" id="annualGuests">0</div><div class="dash-sub">Guest unik sepanjang tahun</div></div>
+    <div class="dash-card"><div class="dash-label">GUEST REPEAT</div><div class="dash-value" id="annualGuestRepeat">0</div><div class="dash-sub">Pernah menginap terdahulu / kembali</div></div>
+    <div class="dash-card"><div class="dash-label">GUEST BAHARU</div><div class="dash-value" id="annualGuestNew">0</div><div class="dash-sub">Penginapan pertama</div></div>
+    <div class="dash-card"><div class="dash-label">KING BEDROOM</div><div class="dash-value" id="annualKingCount">0</div><div class="dash-sub">Rekod bilik menginap</div></div>
+    <div class="dash-card"><div class="dash-label">SUPER SINGLE</div><div class="dash-value" id="annualSingleCount">0</div><div class="dash-sub">Rekod bilik menginap</div></div>
+   </div>
+  </div>
+  <div class="panel">
+   <h2>Graf Jualan Bulanan</h2>
+   <div class="note">Jumlah jualan berdasarkan tarikh jualan untuk setiap bulan.</div>
+   <div id="annualSalesChart" class="annual-chart"></div>
+  </div>
+  <div class="dashboard-lower">
+   <div class="panel">
+    <h2>Pecahan Jualan Mengikut Jenis Bilik</h2>
+    <div class="annual-donut-wrap">
+     <div id="annualSalesDonut" class="annual-donut"><div class="annual-donut-hole"><strong id="annualDonutTotal">RM0</strong><span>JUMLAH JUALAN</span></div></div>
+     <div class="annual-legend">
+      <div class="annual-legend-row"><i class="annual-dot" style="background:#173f32"></i><span>King Bedroom<br><b id="annualKingSales">RM0.00</b></span></div>
+      <div class="annual-legend-row"><i class="annual-dot" style="background:#c5a45b"></i><span>Super Single<br><b id="annualSingleSales">RM0.00</b></span></div>
+     </div>
+    </div>
+   </div>
+   <div class="panel">
+    <h2>Ringkasan Penginapan Tahunan</h2>
+    <div class="dash-metric"><span>Jumlah bilik ditempah</span><b id="annualRoomCount">0</b></div>
+    <div class="dash-metric"><span>Jumlah malam bilik</span><b id="annualRoomNights">0</b></div>
+    <div class="dash-metric"><span>Rekod bilik belum ada jualan</span><b id="annualMissingSales">0</b></div>
+    <div class="note">Bilik dikira jika tempohnya bertindih dengan tahun dipilih.</div>
+   </div>
+  </div>
+  <div class="dashboard-lower">
+   <div class="panel">
+    <h2>Trend Guest Baharu vs Repeat</h2>
+    <div class="guest-legend"><span>● Guest Baharu</span><span style="color:#a37c2b">● Guest Repeat</span></div>
+    <div id="annualGuestTrend" class="annual-trend-list"></div>
+   </div>
+   <div class="panel">
+    <h2>Trend Tempahan Mengikut Jenis Bilik</h2>
+    <div class="guest-legend"><span>● King Bedroom</span><span style="color:#a37c2b">● Super Single</span></div>
+    <div id="annualRoomTrend" class="annual-trend-list"></div>
+   </div>
+  </div>
+  <div class="panel">
+   <h2>Jadual Prestasi Januari – Disember</h2>
+   <div class="table-wrap"><table class="data annual-table"><thead><tr><th>BULAN</th><th>JUALAN</th><th>KING</th><th>SUPER SINGLE</th><th>JUMLAH GUEST</th><th>BAHARU</th><th>REPEAT</th></tr></thead><tbody id="annualMonthRows"></tbody></table></div>
+   <div class="note">Jumlah guest tahunan ialah bilangan ID unik. Nilai guest bulanan tidak dijumlahkan kerana orang yang sama boleh menginap pada beberapa bulan.</div>
   </div>
  </section>
  <section id="roomSchedulePanel" class="hidden">
@@ -145,7 +205,7 @@ function updateRoomControls(){
  $('addRoomBtn').disabled=Boolean(editingId);$('addRoomBtn').classList.toggle('hidden',Boolean(editingId));
 }
 function getRoomEntries(){return [...$('roomEntries').querySelectorAll('.room-entry')].map(row=>({room_type:row.querySelector('.room-type').value,room_number:row.querySelector('.room-number').value,sale_amount:row.querySelector('.room-sale').value.trim()}));}
-function resetForm(){editingId=null;['guestId','name','in','out','notes','saleDate'].forEach(x=>$(x).value='');$('saleDate').dataset.manual='false';setRoomEntries([{type:'King Bedroom',room:'',saleAmount:null}]);$('saveBtn').textContent='Simpan Tempahan';$('formTitle').textContent='Rekod Tempahan';updateRoomControls();}
+function resetForm(){editingId=null;['guestId','name','in','out','notes','saleDate'].forEach(x=>$(x).value='');$('saleDate').dataset.manual='false';setRoomEntries([{type:'King Bedroom',room:'',saleAmount:null}]);$('saveBtn').textContent='Simpan Tempahan';$('formTitle').textContent='Rekod Tempahan';updateRoomControls();updateGuestRecognition();}
 function payloadFromForm(){return {guest_id:$('guestId').value.trim().toUpperCase(),guest_name:$('name').value.trim(),check_in:$('in').value,check_out:$('out').value,sale_date:$('saleDate').value,notes:$('notes').value.trim()||null};}
 function validate(p,rooms){if(!p.guest_id||!p.guest_name||!p.check_in||!p.check_out){throw new Error('Lengkapkan Guest ID, nama, check-in dan check-out.');}if(p.check_out<=p.check_in)throw new Error('Check-out mesti selepas check-in.');if(!p.sale_date)throw new Error('Masukkan tarikh jualan.');if(!rooms.length||rooms.some(r=>!r.room_number))throw new Error('Pilih jenis dan nombor untuk setiap bilik.');if(rooms.some(r=>r.sale_amount===''||!Number.isFinite(Number(r.sale_amount))||Number(r.sale_amount)<0))throw new Error('Masukkan nilai jualan yang sah bagi setiap bilik.');const selected=rooms.map(r=>r.room_number);if(new Set(selected).size!==selected.length)throw new Error('Nombor bilik yang sama dipilih lebih daripada sekali.');}
 async function ensureAdmin(user){const {data,error}=await supabase.from('admin_users').select('user_id').eq('user_id',user.id).maybeSingle();if(error)throw error;if(!data)throw new Error('Akaun ini belum diberikan akses Admin. Hubungi pemilik sistem.');}
@@ -183,7 +243,7 @@ supabase.auth.onAuthStateChange((event)=>{if(event==='SIGNED_OUT'){currentUser=n
 $('addRoomBtn').onclick=()=>{if(!editingId)addRoomRow();};
 $('saveBtn').onclick=async()=>{try{const p=payloadFromForm(),rooms=getRoomEntries();validate(p,rooms);$('saveBtn').disabled=true;if(editingId){const room=rooms[0];const {error}=await supabase.from('bookings').update({...p,...room,sale_amount:Number(room.sale_amount)}).eq('id',editingId);if(error)throw error;}else{const rows=rooms.map(room=>({...p,...room,sale_amount:Number(room.sale_amount)}));const {error}=await supabase.from('bookings').insert(rows);if(error)throw error;}await loadBookings();resetForm();message('appMessage',rooms.length>1?'Tempahan berjaya disimpan untuk '+rooms.length+' bilik.':'Tempahan berjaya disimpan.','ok');}catch(err){message('appMessage',friendlyError(err),'error');}finally{$('saveBtn').disabled=false;}};
 $('resetBtn').onclick=resetForm;
-window.editBooking=id=>{const x=bookings.find(b=>b.id===id);if(!x)return;editingId=id;$('guestId').value=x.guestId;$('name').value=x.name;$('in').value=x.in;$('out').value=x.out;$('saleDate').value=x.saleDate||x.in;$('saleDate').dataset.manual=x.saleDate?'true':'false';setRoomEntries([{type:x.type,room:x.room,saleAmount:x.saleAmount}]);if(x.saleAmount===null){const oldSaleInput=$('roomEntries').querySelector('.room-sale');oldSaleInput.value='';oldSaleInput.dataset.auto='false';}$('notes').value=x.notes;$('saveBtn').textContent='Simpan Perubahan';$('formTitle').textContent='Edit Tempahan (Satu Bilik)';updateRoomControls();window.scrollTo({top:0,behavior:'smooth'});};
+window.editBooking=id=>{const x=bookings.find(b=>b.id===id);if(!x)return;editingId=id;$('guestId').value=x.guestId;$('name').value=x.name;$('in').value=x.in;$('out').value=x.out;$('saleDate').value=x.saleDate||x.in;$('saleDate').dataset.manual=x.saleDate?'true':'false';setRoomEntries([{type:x.type,room:x.room,saleAmount:x.saleAmount}]);if(x.saleAmount===null){const oldSaleInput=$('roomEntries').querySelector('.room-sale');oldSaleInput.value='';oldSaleInput.dataset.auto='false';}$('notes').value=x.notes;$('saveBtn').textContent='Simpan Perubahan';$('formTitle').textContent='Edit Tempahan (Satu Bilik)';updateRoomControls();updateGuestRecognition();window.scrollTo({top:0,behavior:'smooth'});};
 window.deleteBooking=async id=>{if(!confirm('Padam rekod tempahan ini?'))return;try{const {error}=await supabase.from('bookings').delete().eq('id',id);if(error)throw error;await loadBookings();if(editingId===id)resetForm();message('appMessage','Rekod tempahan dipadam.','ok');}catch(err){message('appMessage',friendlyError(err),'error');}};
 function renderBookings(){const q=$('bookingSearch').value.toLowerCase();const rows=bookings.filter(x=>[x.guestId,x.name,x.room].join(' ').toLowerCase().includes(q));$('bookingRows').innerHTML=rows.length?rows.map(x=>'<tr><td>'+safe(x.guestId)+'</td><td><b>'+safe(x.name)+'</b></td><td>'+fmt(x.in)+'</td><td>'+fmt(x.out)+'</td><td>'+safe(x.type)+'<br>'+safe(x.room)+'</td><td class="sales-cell">'+(x.saleAmount===null?'Belum diisi':'RM'+x.saleAmount.toFixed(2))+'<br><small>'+fmt(x.saleDate)+'</small></td><td>'+safe(x.notes||'—')+'</td><td><button class="btn light" onclick="editBooking(\''+safe(x.id)+'\')">Edit</button> <button class="btn danger" onclick="deleteBooking(\''+safe(x.id)+'\')">Padam</button></td></tr>').join(''):'<tr><td colspan="8" class="empty">Tiada rekod tempahan.</td></tr>';}
 $('bookingSearch').addEventListener('input',renderBookings);$('bookingSearch').addEventListener('input',renderBookings);
@@ -192,6 +252,46 @@ $('prevMonth').onclick=()=>{viewDate.setMonth(viewDate.getMonth()-1);renderCalen
 
 let dashboardDate=new Date();dashboardDate.setDate(1);
 const money=value=>'RM'+Number(value||0).toLocaleString('en-MY',{minimumFractionDigits:2,maximumFractionDigits:2});
+
+function guestIdentity(booking){const id=String(booking.guestId||'').trim().toUpperCase();return id?'ID:'+id:'ROW:'+(booking.id||booking.in+'|'+booking.name);}
+function guestStatsForRange(start,end){
+ const periodRows=bookings.filter(b=>b.in<end&&b.out>start);
+ const guestMap=new Map();
+ periodRows.forEach(b=>{const key=guestIdentity(b);if(!guestMap.has(key))guestMap.set(key,{dates:new Set()});guestMap.get(key).dates.add(b.in);});
+ let repeat=0;
+ guestMap.forEach((v,key)=>{
+  const allDates=new Set(bookings.filter(b=>guestIdentity(b)===key&&b.in<end).map(b=>b.in));
+  if(allDates.size>1)repeat++;
+ });
+ const total=guestMap.size;
+ return {total,repeat,new:Math.max(0,total-repeat),periodRows};
+}
+function updateGuestRecognition(){
+ const el=$('guestRecognition');
+ if(!el)return;
+ const id=String($('guestId').value||'').trim().toUpperCase();
+ if(!id){el.className='guest-recognition hidden';el.textContent='';return;}
+ const current=editingId?bookings.find(b=>b.id===editingId):null;
+ const target=$('in').value||iso(new Date());
+ const records=bookings.filter(b=>String(b.guestId||'').trim().toUpperCase()===id&&!(current&&String(current.guestId||'').trim().toUpperCase()===id&&b.in===current.in));
+ const previous=new Set(records.filter(b=>b.in<target).map(b=>b.in));
+ const sameDate=records.some(b=>b.in===target);
+ const name=String($('name').value||'').trim().toLowerCase().replace(/\s+/g,' ');
+ const names=[...new Set(records.map(b=>String(b.name||'').trim()).filter(Boolean))];
+ const mismatch=name&&names.length&&names.some(n=>n.toLowerCase().replace(/\s+/g,' ')!==name);
+ let state='',label='',description='',className='';
+ if(previous.size){state='repeat';label='REPEAT GUEST';description=previous.size+' tarikh penginapan terdahulu ditemui.';className='repeat';}
+ else if(sameDate){state='same';label='GUEST SUDAH DIREKODKAN';description='Guest ID ini sudah mempunyai rekod pada tarikh check-in yang sama.';className='same';}
+ else if(current&&String(current.guestId||'').trim().toUpperCase()===id&&current.in===target){state='same';label='REKOD SEDANG DIKEMAS KINI';description='Maklumat tempahan sedia ada sedang diedit.';className='same';}
+ else{state='new';label='GUEST BAHARU';description='Tiada penginapan terdahulu ditemui sebelum tarikh check-in.';className='new';}
+ let warning=mismatch?' Nama guest berbeza daripada rekod terdahulu; sila semak Guest ID.':'';
+ el.className='guest-recognition '+className+(mismatch?' warning':'');
+ el.textContent=label+' · '+description+warning;
+}
+$('guestId').addEventListener('input',updateGuestRecognition);
+$('name').addEventListener('input',updateGuestRecognition);
+$('in').addEventListener('change',updateGuestRecognition);
+
 function renderDashboard(){
  const value=$('dashboardMonth').value||iso(dashboardDate).slice(0,7);
  const [year,month]=value.split('-').map(Number);
@@ -199,18 +299,20 @@ function renderDashboard(){
  const start=year+'-'+pad(month)+'-01';
  const nextStart=iso(new Date(year,month,1));
  const stayRows=bookings.filter(b=>b.in<nextStart&&b.out>start);
+ const guestStats=guestStatsForRange(start,nextStart);
  const salesRows=bookings.filter(b=>b.saleDate&&b.saleDate>=start&&b.saleDate<nextStart&&b.saleAmount!==null);
  const kingRows=stayRows.filter(b=>b.type==='King Bedroom');
  const singleRows=stayRows.filter(b=>b.type==='Super Single Bedroom');
  const totalSales=salesRows.reduce((sum,b)=>sum+Number(b.saleAmount||0),0);
  const kingSales=salesRows.filter(b=>b.type==='King Bedroom').reduce((sum,b)=>sum+Number(b.saleAmount||0),0);
  const singleSales=salesRows.filter(b=>b.type==='Super Single Bedroom').reduce((sum,b)=>sum+Number(b.saleAmount||0),0);
- const guests=new Set(stayRows.map(b=>(b.guestId||b.name||'').trim().toUpperCase()+'|'+b.in));
  const roomNights=stayRows.reduce((sum,b)=>{const from=b.in>start?b.in:start;const to=b.out<nextStart?b.out:nextStart;return sum+Math.max(0,Math.round((new Date(to+'T00:00:00')-new Date(from+'T00:00:00'))/86400000));},0);
  const missing=stayRows.filter(b=>b.saleAmount===null||!b.saleDate).length;
  $('dashboardMonth').value=value;
  $('dashboardSales').textContent=money(totalSales);
- $('dashboardGuests').textContent=guests.size.toLocaleString('en-MY');
+ $('dashboardGuests').textContent=guestStats.total.toLocaleString('en-MY');
+ $('dashboardGuestRepeat').textContent=guestStats.repeat.toLocaleString('en-MY');
+ $('dashboardGuestNew').textContent=guestStats.new.toLocaleString('en-MY');
  $('dashboardKingCount').textContent=kingRows.length.toLocaleString('en-MY');
  $('dashboardSingleCount').textContent=singleRows.length.toLocaleString('en-MY');
  $('dashboardKingSales').textContent=money(kingSales);
@@ -223,12 +325,78 @@ function renderDashboard(){
  $('dashboardMissingSales').textContent=missing.toLocaleString('en-MY');
  if(missing)message('dashboardMessage',missing+' rekod bilik yang menginap dalam bulan ini belum mempunyai nilai jualan atau tarikh jualan. Rekod ini tidak dimasukkan dalam jumlah jualan.','error');
  else clearMessage('dashboardMessage');
-}
-function shiftDashboardMonth(delta){const d=new Date(dashboardDate.getFullYear(),dashboardDate.getMonth()+delta,1);dashboardDate=d;$('dashboardMonth').value=iso(d).slice(0,7);renderDashboard();}
+}function shiftDashboardMonth(delta){const d=new Date(dashboardDate.getFullYear(),dashboardDate.getMonth()+delta,1);dashboardDate=d;$('dashboardMonth').value=iso(d).slice(0,7);renderDashboard();}
 $('dashboardMonth').value=iso(dashboardDate).slice(0,7);
 $('dashboardMonth').addEventListener('change',()=>{const [y,m]=$('dashboardMonth').value.split('-').map(Number);if(y&&m){dashboardDate=new Date(y,m-1,1);renderDashboard();}});
 $('dashboardPrevMonth').onclick=()=>shiftDashboardMonth(-1);
 $('dashboardNextMonth').onclick=()=>shiftDashboardMonth(1);
+
+
+const monthNamesMs=['JAN','FEB','MAC','APR','MEI','JUN','JUL','OGO','SEP','OKT','NOV','DIS'];
+function monthRange(year,monthIndex){const start=year+'-'+pad(monthIndex+1)+'-01';return {start,end:iso(new Date(year,monthIndex+1,1))};}
+function annualMonthMetrics(year,monthIndex){
+ const {start,end}=monthRange(year,monthIndex);
+ const rows=bookings.filter(b=>b.in<end&&b.out>start);
+ const guest=guestStatsForRange(start,end);
+ const sales=bookings.filter(b=>b.saleDate&&b.saleDate>=start&&b.saleDate<end&&b.saleAmount!==null);
+ const totalSales=sales.reduce((sum,b)=>sum+Number(b.saleAmount||0),0);
+ const kingSales=sales.filter(b=>b.type==='King Bedroom').reduce((sum,b)=>sum+Number(b.saleAmount||0),0);
+ const singleSales=sales.filter(b=>b.type==='Super Single Bedroom').reduce((sum,b)=>sum+Number(b.saleAmount||0),0);
+ return {month:monthNamesMs[monthIndex],start,end,rows,guest,sales,totalSales,kingSales,singleSales,king:rows.filter(b=>b.type==='King Bedroom').length,single:rows.filter(b=>b.type==='Super Single Bedroom').length,rooms:rows.length};
+}
+function renderAnnualDashboard(){
+ const year=Number($('annualYear').value)||new Date().getFullYear();
+ $('annualYear').value=year;
+ const yearStart=year+'-01-01',yearEnd=(year+1)+'-01-01';
+ const yearRows=bookings.filter(b=>b.in<yearEnd&&b.out>yearStart);
+ const guest=guestStatsForRange(yearStart,yearEnd);
+ const salesRows=bookings.filter(b=>b.saleDate&&b.saleDate>=yearStart&&b.saleDate<yearEnd&&b.saleAmount!==null);
+ const totalSales=salesRows.reduce((sum,b)=>sum+Number(b.saleAmount||0),0);
+ const kingSales=salesRows.filter(b=>b.type==='King Bedroom').reduce((sum,b)=>sum+Number(b.saleAmount||0),0);
+ const singleSales=salesRows.filter(b=>b.type==='Super Single Bedroom').reduce((sum,b)=>sum+Number(b.saleAmount||0),0);
+ const kingRows=yearRows.filter(b=>b.type==='King Bedroom');
+ const singleRows=yearRows.filter(b=>b.type==='Super Single Bedroom');
+ const roomNights=yearRows.reduce((sum,b)=>{const from=b.in>yearStart?b.in:yearStart;const to=b.out<yearEnd?b.out:yearEnd;return sum+Math.max(0,Math.round((new Date(to+'T00:00:00')-new Date(from+'T00:00:00'))/86400000));},0);
+ const missing=yearRows.filter(b=>b.saleAmount===null||!b.saleDate).length;
+ const months=Array.from({length:12},(_,i)=>annualMonthMetrics(year,i));
+ $('annualSales').textContent=money(totalSales);
+ $('annualGuests').textContent=guest.total.toLocaleString('en-MY');
+ $('annualGuestRepeat').textContent=guest.repeat.toLocaleString('en-MY');
+ $('annualGuestNew').textContent=guest.new.toLocaleString('en-MY');
+ $('annualKingCount').textContent=kingRows.length.toLocaleString('en-MY');
+ $('annualSingleCount').textContent=singleRows.length.toLocaleString('en-MY');
+ $('annualKingSales').textContent=money(kingSales);
+ $('annualSingleSales').textContent=money(singleSales);
+ $('annualDonutTotal').textContent=money(totalSales);
+ const kingPercent=totalSales?kingSales/totalSales*100:0;
+ $('annualSalesDonut').style.background='conic-gradient(#173f32 0% '+kingPercent+'%, #c5a45b '+kingPercent+'% 100%)';
+ $('annualRoomCount').textContent=yearRows.length.toLocaleString('en-MY');
+ $('annualRoomNights').textContent=roomNights.toLocaleString('en-MY');
+ $('annualMissingSales').textContent=missing.toLocaleString('en-MY');
+ const maxSales=Math.max(1,...months.map(x=>x.totalSales));
+ $('annualSalesChart').innerHTML=months.map(x=>{
+  const height=x.totalSales?Math.max(2,x.totalSales/maxSales*100):0;
+  const label=x.totalSales>=1000?'RM'+(x.totalSales/1000).toFixed(1)+'k':money(x.totalSales);
+  return '<div class="annual-bar-column" title="'+x.month+' · '+money(x.totalSales)+'"><span class="annual-bar-value">'+label+'</span><div class="annual-bar-track"><div class="annual-bar-fill" style="height:'+height+'%"></div></div><span class="annual-month-label">'+x.month+'</span></div>';
+ }).join('');
+ const maxGuests=Math.max(1,...months.map(x=>x.guest.total));
+ $('annualGuestTrend').innerHTML=months.map(x=>{
+  const overall=x.guest.total/maxGuests*100;
+  const newPart=x.guest.total?x.guest.new/x.guest.total*100:0;
+  const repeatPart=x.guest.total?x.guest.repeat/x.guest.total*100:0;
+  return '<div class="annual-trend-row"><span class="annual-trend-month">'+x.month+'</span><div class="annual-stack-track" style="width:'+overall+'%"><div class="annual-stack-new" style="width:'+newPart+'%"></div><div class="annual-stack-repeat" style="width:'+repeatPart+'%"></div></div><b>'+x.guest.total+'</b></div>';
+ }).join('');
+ const maxRooms=Math.max(1,...months.map(x=>Math.max(x.king,x.single)));
+ $('annualRoomTrend').innerHTML=months.map(x=>'<div class="annual-trend-row"><span class="annual-trend-month">'+x.month+'</span><div class="annual-pair-bars"><div class="annual-pair-track"><div class="annual-pair-fill" style="background:#173f32;width:'+(x.king/maxRooms*100)+'%"></div></div><div class="annual-pair-track"><div class="annual-pair-fill" style="background:#c5a45b;width:'+(x.single/maxRooms*100)+'%"></div></div></div><b>'+x.rooms+'</b></div>').join('');
+ $('annualMonthRows').innerHTML=months.map(x=>'<tr><td><b>'+x.month+'</b></td><td>'+money(x.totalSales)+'</td><td>'+x.king+'</td><td>'+x.single+'</td><td>'+x.guest.total+'</td><td>'+x.guest.new+'</td><td>'+x.guest.repeat+'</td></tr>').join('');
+ if(missing)message('annualDashboardMessage',missing+' rekod bilik yang menginap dalam tahun '+year+' belum mempunyai nilai jualan atau tarikh jualan. Rekod ini tidak dimasukkan dalam jumlah jualan.','error');
+ else clearMessage('annualDashboardMessage');
+}
+function shiftAnnualYear(delta){$('annualYear').value=Number($('annualYear').value||new Date().getFullYear())+delta;renderAnnualDashboard();}
+$('annualYear').value=new Date().getFullYear();
+$('annualYear').addEventListener('change',renderAnnualDashboard);
+$('annualPrevYear').onclick=()=>shiftAnnualYear(-1);
+$('annualNextYear').onclick=()=>shiftAnnualYear(1);
 
 function renderRoomSchedule(){
  const y=scheduleDate.getFullYear(),m=scheduleDate.getMonth(),days=new Date(y,m+1,0).getDate();
@@ -312,8 +480,8 @@ $('schedulePrevMonth').onclick=()=>{scheduleDate.setMonth(scheduleDate.getMonth(
 $('scheduleNextMonth').onclick=()=>{scheduleDate.setMonth(scheduleDate.getMonth()+1);renderRoomSchedule();};
 function renderHistory(){const today=iso(new Date()),map={};bookings.forEach(x=>{const id=(x.guestId||'').trim().toUpperCase();if(!id||!x.in||x.in>today)return;if(!map[id])map[id]={guestId:id,name:x.name,dates:[]};map[id].dates.push(x.in);map[id].name=x.name||map[id].name;});const list=Object.values(map).map(g=>({...g,dates:[...new Set(g.dates)].sort()})).sort((a,b)=>a.name.localeCompare(b.name));const q=$('historySearch').value.toLowerCase(),filtered=list.filter(g=>(g.guestId+' '+g.name).toLowerCase().includes(q));$('guestCount').textContent=list.length;$('repeatCount').textContent=list.filter(g=>g.dates.length>1).length;$('stayCount').textContent=list.reduce((n,g)=>n+g.dates.length,0);$('historyRows').innerHTML=filtered.length?filtered.map(g=>'<tr><td><b>'+safe(g.guestId)+'</b></td><td>'+safe(g.name)+'</td><td><b>'+g.dates.length+'</b> kali</td><td><div class="dates">'+g.dates.map(d=>'<span class="date-pill">'+fmt(d)+'</span>').join('')+'</div></td></tr>').join(''):'<tr><td colspan="4" class="empty">Tiada rekod guest dijumpai.</td></tr>';}
 $('historySearch').addEventListener('input',renderHistory);
-function renderAll(){renderBookings();renderCalendar();renderHistory();renderClosures();renderRoomSchedule();renderDashboard();}
-document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));t.classList.add('active');['bookingPanel','roomSchedulePanel','historyPanel','dashboardPanel'].forEach(id=>$(id).classList.toggle('hidden',t.dataset.tab!==id));if(t.dataset.tab==='roomSchedulePanel')renderRoomSchedule();if(t.dataset.tab==='dashboardPanel')renderDashboard();});
+function renderAll(){renderBookings();renderCalendar();renderHistory();renderClosures();renderRoomSchedule();renderDashboard();renderAnnualDashboard();updateGuestRecognition();}
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));t.classList.add('active');['bookingPanel','roomSchedulePanel','historyPanel','dashboardPanel','annualDashboardPanel'].forEach(id=>$(id).classList.toggle('hidden',t.dataset.tab!==id));if(t.dataset.tab==='roomSchedulePanel')renderRoomSchedule();if(t.dataset.tab==='dashboardPanel')renderDashboard();if(t.dataset.tab==='annualDashboardPanel')renderAnnualDashboard();});
 $('exportBtn').onclick=()=>{const rows=bookings.map(x=>({guestId:x.guestId,name:x.name,in:x.in,out:x.out,type:x.type,room:x.room,notes:x.notes,saleAmount:x.saleAmount,saleDate:x.saleDate}));const blob=new Blob([JSON.stringify(rows,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='temu-roomstay-booking-backup.json';a.click();URL.revokeObjectURL(url);};
 $('importFile').onchange=async e=>{const file=e.target.files?.[0];if(!file)return;try{const parsed=JSON.parse(await file.text());if(!Array.isArray(parsed))throw new Error('Fail JSON mesti mengandungi senarai rekod.');let ok=0,failed=0;for(const old of parsed){const p={guest_id:String(old.guestId||old.guest_id||'').trim().toUpperCase(),guest_name:String(old.name||old.guest_name||'').trim(),check_in:old.in||old.a||old.check_in,check_out:old.out||old.b||old.check_out,room_type:old.type||old.room_type||'King Bedroom',room_number:old.room||old.room_number||'',notes:old.notes||null,sale_amount:old.saleAmount??old.sale_amount??null,sale_date:old.saleDate||old.sale_date||null};try{if(!p.guest_id||!p.guest_name||!p.check_in||!p.check_out||p.check_out<=p.check_in||!ROOM_NUMBERS.includes(p.room_number))throw new Error('Data tidak sah');const {error}=await supabase.from('bookings').insert(p);if(error)throw error;ok++;}catch(_){failed++;}}await loadBookings();message('appMessage','Import selesai: '+ok+' berjaya, '+failed+' gagal/bertindih.','ok');}catch(err){message('appMessage',friendlyError(err),'error');}finally{e.target.value='';}};
 </script>
