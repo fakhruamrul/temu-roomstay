@@ -60,7 +60,7 @@
   <div class="panel">
    <div class="toolbar">
     <div><h2 style="margin:0">Dashboard TEMU ROOMSTAY</h2><div class="note">Sales are summarised by sales date; rooms and guests are based on stay dates.</div></div>
-    <div class="dashboard-month-nav"><button class="btn light" id="dashboardPrevMonth" type="button">‹</button><input id="dashboardMonth" type="month" aria-label="Pilih bulan dashboard"><button class="btn light" id="dashboardNextMonth" type="button">›</button></div>
+    <div class="dashboard-month-nav"><button class="btn light" id="dashboardPrevMonth" type="button">‹</button><input id="dashboardMonth" type="month" aria-label="Select dashboard month"><button class="btn light" id="dashboardNextMonth" type="button">›</button></div>
    </div>
    <div id="dashboardMessage" class="message"></div>
    <div class="dashboard-grid">
@@ -74,7 +74,7 @@
   </div>
   <div class="dashboard-lower">
    <div class="panel">
-    <h2>Pecahan Jualan Mengikut Room Type</h2>
+    <h2>Sales Breakdown by Room Type</h2>
     <div class="dash-metric"><span>King Bedroom</span><b id="dashboardKingSales">RM0.00</b></div>
     <div class="progress-track"><div class="progress-fill king" id="dashboardKingBar"></div></div>
     <div class="dash-metric"><span>Super Single Bedroom</span><b id="dashboardSingleSales">RM0.00</b></div>
@@ -113,7 +113,7 @@
   </div>
   <div class="dashboard-lower">
    <div class="panel">
-    <h2>Pecahan Jualan Mengikut Room Type</h2>
+    <h2>Sales Breakdown by Room Type</h2>
     <div class="annual-donut-wrap">
      <div id="annualSalesDonut" class="annual-donut"><div class="annual-donut-hole"><strong id="annualDonutTotal">RM0</strong><span>TOTAL SALES</span></div></div>
      <div class="annual-legend">
@@ -151,7 +151,7 @@
  <section id="roomSchedulePanel" class="hidden">
   <div class="panel">
    <div class="toolbar">
-    <div><h2 style="margin:0">Room Schedule Bulanan</h2><div class="note">Guest name dipaparkan mengikut bilik dan tempoh penginapan (check-in termasuk, checkout tidak termasuk).</div></div>
+    <div><h2 style="margin:0">Monthly Room Schedule</h2><div class="note">Guest names are displayed by room and stay period (check-in included, check-out excluded).</div></div>
     <div class="actions" style="margin:0;align-items:center"><button class="btn light" id="schedulePrevMonth">‹ Previous Month</button><span class="month-label" id="scheduleMonthLabel"></span><button class="btn light" id="scheduleNextMonth">Next Month ›</button></div>
    </div>
    <div class="room-blocking-card">
@@ -167,7 +167,7 @@
     <div class="actions"><button class="btn" id="saveClosureBtn">Save Closure</button><button class="btn light" id="resetClosureBtn" type="button">Clear Form</button></div>
     <div class="note">Both the start and end dates are counted as closure days. The system will reject a closure if the room is booked during the selected dates.</div>
     <div class="toolbar" style="margin-top:20px"><h2 style="font-size:16px;margin:0">Room Closure List</h2></div>
-    <div class="table-wrap"><table class="data"><thead><tr><th>Bilik</th><th>Period</th><th>Reason</th><th>Notes</th><th>Status</th><th>Actions</th></tr></thead><tbody id="closureRows"></tbody></table></div>
+    <div class="table-wrap"><table class="data"><thead><tr><th>Room</th><th>Period</th><th>Reason</th><th>Notes</th><th>Status</th><th>Actions</th></tr></thead><tbody id="closureRows"></tbody></table></div>
    </div>
    <div class="room-type-legend" style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:0 0 12px;font-size:12px;font-weight:bold"><span style="display:inline-flex;align-items:center;gap:6px"><i style="width:13px;height:13px;border-radius:3px;background:#173f32;display:inline-block"></i> KING BEDROOM</span><span style="display:inline-flex;align-items:center;gap:6px"><i style="width:13px;height:13px;border-radius:3px;background:#c5a45b;display:inline-block"></i> SUPER SINGLE BEDROOM</span><span style="color:#922f2a">CLOSED = Room unavailable</span></div><div class="room-schedule-wrap"><table class="room-schedule"><thead><tr><th>DATE</th><th>DAY</th><th class="room-kind-king">ROOM 1<span class="room-kind-label">KING BEDROOM</span></th><th class="room-kind-king">ROOM 2<span class="room-kind-label">KING BEDROOM</span></th><th class="room-kind-king">ROOM 3<span class="room-kind-label">KING BEDROOM</span></th><th class="room-kind-king">ROOM 4<span class="room-kind-label">KING BEDROOM</span></th><th class="room-kind-single">ROOM 5<span class="room-kind-label">SUPER SINGLE</span></th><th class="room-kind-single">ROOM 6<span class="room-kind-label">SUPER SINGLE</span></th><th class="room-kind-single">ROOM 7<span class="room-kind-label">SUPER SINGLE</span></th><th class="room-kind-king">ROOM 8<span class="room-kind-label">KING BEDROOM</span></th></tr></thead><tbody id="roomScheduleRows"></tbody></table></div>
    <div class="note">This schedule syncs directly with booking records. Cell colours indicate room type; CLOSED appears in red when a room is unavailable.</div>
@@ -196,7 +196,7 @@ const ROOM_NUMBERS=Array.from({length:8},(_,i)=>'BILIK '+(i+1));
 function roomLabel(value){return String(value||'').replace(/^BILIK\\s+/i,'ROOM ');}
 function addRoomRow(type='King Bedroom',room='',saleAmount=null){
  const row=document.createElement('div');row.className='room-entry';
- row.innerHTML='<div><label>ROOM TYPE</label><select class="room-type"><option value="King Bedroom">King Bedroom</option><option value="Super Single Bedroom">Super Single Bedroom</option></select></div><div><label>ROOM NUMBER</label><select class="room-number"><option value="">Select room</option>'+ROOM_NUMBERS.map(n=>'<option value="'+n+'">'+n+'</option>').join('')+'</select></div><div><label>SALE (RM)</label><input class="room-sale" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></div><button class="btn danger remove-room" type="button">Remove</button>';
+ row.innerHTML='<div><label>ROOM TYPE</label><select class="room-type"><option value="King Bedroom">King Bedroom</option><option value="Super Single Bedroom">Super Single Bedroom</option></select></div><div><label>ROOM NUMBER</label><select class="room-number"><option value="">Select room</option>'+ROOM_NUMBERS.map(n=>'<option value="'+n+'">'+roomLabel(n)+'</option>').join('')+'</select></div><div><label>SALE (RM)</label><input class="room-sale" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></div><button class="btn danger remove-room" type="button">Remove</button>';
  row.querySelector('.room-type').value=type;
  row.querySelector('.room-number').value=room;
  const saleInput=row.querySelector('.room-sale');saleInput.value=saleAmount===null||saleAmount===undefined?'':Number(saleAmount).toFixed(2);saleInput.dataset.auto=saleAmount===null||saleAmount===undefined?'true':'false';
@@ -436,7 +436,7 @@ function renderRoomSchedule(){
    const kindClass=roomTypes[room]==='King Bedroom'?'room-kind-king':'room-kind-single';
    const closure=closures.find(c=>c.room===room && c.start<=date && date<=c.end);
    const guests=bookings.filter(b=>b.room===room && b.in<=date && date<b.out);
-   if(closure)return '<td class="guest-cell '+kindClass+' closed-cell" title="'+safe(closureReasonLabel(closure.reason))+(closure.notes?' · '+safe(closure.notes):'')+'">TUTUP</td>';
+   if(closure)return '<td class="guest-cell '+kindClass+' closed-cell" title="'+safe(closureReasonLabel(closure.reason))+(closure.notes?' · '+safe(closure.notes):'')+'">CLOSED</td>';
    return '<td class="guest-cell '+kindClass+'">'+(guests.length?guests.map(b=>'<div class="schedule-guest"><span class="schedule-guest-id">'+safe(b.guestId||'NO ID')+'</span><strong class="schedule-guest-name">'+safe(b.name||'—')+'</strong></div>').join(''):'')+'</td>';
   }).join('');
   html+='<tr'+(date===today?' class="today-row"':'')+'><td class="date-cell">'+fmt(date)+'</td><td class="day-cell">'+weekday+'</td>'+cells+'</tr>';
@@ -464,7 +464,7 @@ function renderClosures(){
  const today=iso(new Date());
  const sorted=[...closures].sort((a,b)=>b.start.localeCompare(a.start));
  $('closureRows').innerHTML=sorted.length?sorted.map(c=>{
-  const status=today<c.start?'<span class="closure-status">Akan Datang</span>':today<=c.end?'<span class="closure-status active">Ditutup</span>':'<span class="closure-status ended">Tamat</span>';
+  const status=today<c.start?'<span class="closure-status">Upcoming</span>':today<=c.end?'<span class="closure-status active">Closed</span>':'<span class="closure-status ended">Ended</span>';
   return '<tr><td><b>'+roomLabel(c.room)+'</b></td><td>'+fmt(c.start)+' – '+fmt(c.end)+'</td><td>'+safe(closureReasonLabel(c.reason))+'</td><td>'+safe(c.notes||'—')+'</td><td>'+status+'</td><td><button class="btn light" onclick="editClosure(\''+safe(c.id)+'\')">Edit</button> <button class="btn danger" onclick="reopenRoom(\''+safe(c.id)+'\')">Buka Semula</button></td></tr>';
  }).join(''):'<tr><td colspan="6" class="empty">Belum ada bilik yang ditutup.</td></tr>';
 }
@@ -534,9 +534,9 @@ function renderImportBatches(){
  $('activeImportCount').textContent=rows.filter(x=>x.status==='completed').length;
  $('importBatchRows').innerHTML=rows.length?rows.map(x=>{
   const undone=x.status==='rolled_back';
-  const created=x.createdAt?new Date(x.createdAt).toLocaleString('ms-MY'):'—';
-  return '<tr><td><b>'+safe(x.name)+'</b><br><small>'+safe(x.sourceFile||'')+'</small></td><td>'+created+'</td><td><b>'+x.importedCount+'</b></td><td>'+(undone?'<span class="closure-status ended">Dibatalkan (Undo)</span>':'<span class="closure-status active">Aktif</span>')+'</td><td>'+(undone?'<span class="note">Telah di-undo</span>':x.importedCount?'<button class="btn danger" onclick="undoImportBatch(\''+safe(x.id)+'\')">Undo Import</button>':'<span class="note">Tiada rekod berjaya diimport</span>')+'</td></tr>';
- }).join(''):'<tr><td colspan="5" class="empty">Belum ada sejarah import.</td></tr>';
+  const created=x.createdAt?new Date(x.createdAt).toLocaleString('en-MY'):'—';
+  return '<tr><td><b>'+safe(x.name)+'</b><br><small>'+safe(x.sourceFile||'')+'</small></td><td>'+created+'</td><td><b>'+x.importedCount+'</b></td><td>'+(undone?'<span class="closure-status ended">Undone</span>':'<span class="closure-status active">Active</span>')+'</td><td>'+(undone?'<span class="note">Already undone</span>':x.importedCount?'<button class="btn danger" onclick="undoImportBatch(\''+safe(x.id)+'\')">Undo Import</button>':'<span class="note">No records were imported</span>')+'</td></tr>';
+ }).join(''):'<tr><td colspan="5" class="empty">No import history yet.</td></tr>';
 }
 window.undoImportBatch=async id=>{
  const batch=importBatches.find(x=>x.id===id);
