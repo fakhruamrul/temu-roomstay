@@ -212,14 +212,15 @@ window.reopenRoom=async id=>{
  }catch(err){message('closureMessage',friendlyError(err),'error');}
 };
 $('saveClosureBtn').onclick=async()=>{
+ const isEditing=Boolean(closureEditingId);
  try{
   const p=closurePayload();validateClosure(p);$('saveClosureBtn').disabled=true;
-  const result=closureEditingId
+  const result=isEditing
    ?await supabase.from('room_closures').update(p).eq('id',closureEditingId)
    :await supabase.from('room_closures').insert(p);
   if(result.error)throw result.error;
   await loadBookings();resetClosureForm();
-  message('closureMessage',closureEditingId?'Maklumat penutupan berjaya dikemas kini.':'Bilik berjaya ditutup untuk tempoh yang dipilih.','ok');
+  message('closureMessage',isEditing?'Maklumat penutupan berjaya dikemas kini.':'Bilik berjaya ditutup untuk tempoh yang dipilih.','ok');
  }catch(err){message('closureMessage',friendlyError(err),'error');}
  finally{$('saveClosureBtn').disabled=false;}
 };
