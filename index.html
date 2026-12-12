@@ -62,8 +62,8 @@
     <div class="dash-card"><div class="dash-label">JUMLAH GUEST</div><div class="dash-value" id="dashboardGuests">0</div><div class="dash-sub">Guest unik dalam bulan dipilih</div></div>
     <div class="dash-card"><div class="dash-label">GUEST REPEAT</div><div class="dash-value" id="dashboardGuestRepeat">0</div><div class="dash-sub">Pernah menginap sebelum / kembali</div></div>
     <div class="dash-card"><div class="dash-label">GUEST BAHARU</div><div class="dash-value" id="dashboardGuestNew">0</div><div class="dash-sub">Tiada penginapan terdahulu</div></div>
-    <div class="dash-card"><div class="dash-label">KING BEDROOM</div><div class="dash-value" id="dashboardKingCount">0</div><div class="dash-sub">Tempahan bilik yang menginap</div></div>
-    <div class="dash-card"><div class="dash-label">SUPER SINGLE</div><div class="dash-value" id="dashboardSingleCount">0</div><div class="dash-sub">Tempahan bilik yang menginap</div></div>
+    <div class="dash-card"><div class="dash-label">KING BEDROOM</div><div class="dash-value" id="dashboardKingCount">0</div><div class="dash-sub">Malam bilik (room-nights)</div></div>
+    <div class="dash-card"><div class="dash-label">SUPER SINGLE</div><div class="dash-value" id="dashboardSingleCount">0</div><div class="dash-sub">Malam bilik (room-nights)</div></div>
    </div>
   </div>
   <div class="dashboard-lower">
@@ -77,8 +77,8 @@
    </div>
    <div class="panel">
     <h2>Ringkasan Penginapan</h2>
-    <div class="dash-metric"><span>Jumlah bilik ditempah</span><b id="dashboardRoomCount">0</b></div>
-    <div class="dash-metric"><span>Jumlah malam bilik</span><b id="dashboardRoomNights">0</b></div>
+    <div class="dash-metric"><span>Jumlah malam bilik (keseluruhan)</span><b id="dashboardRoomCount">0</b></div>
+    <div class="dash-metric"><span>Rekod tempahan bilik</span><b id="dashboardRoomNights">0</b></div>
     <div class="dash-metric"><span>Rekod bilik belum ada jualan</span><b id="dashboardMissingSales">0</b></div>
     <div class="note">Rekod lama yang belum diisi nilai jualan tidak dimasukkan dalam jumlah jualan.</div>
    </div>
@@ -96,8 +96,8 @@
     <div class="dash-card"><div class="dash-label">JUMLAH GUEST</div><div class="dash-value" id="annualGuests">0</div><div class="dash-sub">Guest unik sepanjang tahun</div></div>
     <div class="dash-card"><div class="dash-label">GUEST REPEAT</div><div class="dash-value" id="annualGuestRepeat">0</div><div class="dash-sub">Pernah menginap terdahulu / kembali</div></div>
     <div class="dash-card"><div class="dash-label">GUEST BAHARU</div><div class="dash-value" id="annualGuestNew">0</div><div class="dash-sub">Penginapan pertama</div></div>
-    <div class="dash-card"><div class="dash-label">KING BEDROOM</div><div class="dash-value" id="annualKingCount">0</div><div class="dash-sub">Rekod bilik menginap</div></div>
-    <div class="dash-card"><div class="dash-label">SUPER SINGLE</div><div class="dash-value" id="annualSingleCount">0</div><div class="dash-sub">Rekod bilik menginap</div></div>
+    <div class="dash-card"><div class="dash-label">KING BEDROOM</div><div class="dash-value" id="annualKingCount">0</div><div class="dash-sub">Malam bilik (room-nights)</div></div>
+    <div class="dash-card"><div class="dash-label">SUPER SINGLE</div><div class="dash-value" id="annualSingleCount">0</div><div class="dash-sub">Malam bilik (room-nights)</div></div>
    </div>
   </div>
   <div class="panel">
@@ -118,8 +118,8 @@
    </div>
    <div class="panel">
     <h2>Ringkasan Penginapan Tahunan</h2>
-    <div class="dash-metric"><span>Jumlah bilik ditempah</span><b id="annualRoomCount">0</b></div>
-    <div class="dash-metric"><span>Jumlah malam bilik</span><b id="annualRoomNights">0</b></div>
+    <div class="dash-metric"><span>Jumlah malam bilik (keseluruhan)</span><b id="annualRoomCount">0</b></div>
+    <div class="dash-metric"><span>Rekod tempahan bilik</span><b id="annualRoomNights">0</b></div>
     <div class="dash-metric"><span>Rekod bilik belum ada jualan</span><b id="annualMissingSales">0</b></div>
     <div class="note">Bilik dikira jika tempohnya bertindih dengan tahun dipilih.</div>
    </div>
@@ -131,14 +131,14 @@
     <div id="annualGuestTrend" class="annual-trend-list"></div>
    </div>
    <div class="panel">
-    <h2>Trend Tempahan Mengikut Jenis Bilik</h2>
+    <h2>Trend Malam Bilik Mengikut Jenis</h2>
     <div class="guest-legend"><span>● King Bedroom</span><span style="color:#a37c2b">● Super Single</span></div>
     <div id="annualRoomTrend" class="annual-trend-list"></div>
    </div>
   </div>
   <div class="panel">
    <h2>Jadual Prestasi Januari – Disember</h2>
-   <div class="table-wrap"><table class="data annual-table"><thead><tr><th>BULAN</th><th>JUALAN</th><th>KING</th><th>SUPER SINGLE</th><th>JUMLAH GUEST</th><th>BAHARU</th><th>REPEAT</th></tr></thead><tbody id="annualMonthRows"></tbody></table></div>
+   <div class="table-wrap"><table class="data annual-table"><thead><tr><th>BULAN</th><th>JUALAN</th><th>KING (MALAM)</th><th>SUPER SINGLE (MALAM)</th><th>JUMLAH GUEST</th><th>BAHARU</th><th>REPEAT</th></tr></thead><tbody id="annualMonthRows"></tbody></table></div>
    <div class="note">Jumlah guest tahunan ialah bilangan ID unik. Nilai guest bulanan tidak dijumlahkan kerana orang yang sama boleh menginap pada beberapa bulan.</div>
   </div>
  </section>
@@ -254,6 +254,15 @@ let dashboardDate=new Date();dashboardDate.setDate(1);
 const money=value=>'RM'+Number(value||0).toLocaleString('en-MY',{minimumFractionDigits:2,maximumFractionDigits:2});
 
 function guestIdentity(booking){const id=String(booking.guestId||'').trim().toUpperCase();return id?'ID:'+id:'ROW:'+(booking.id||booking.in+'|'+booking.name);}
+function roomNightsForPeriod(rows,start,end,type=null){
+ return rows.reduce((sum,b)=>{
+  if(type&&b.type!==type)return sum;
+  const from=b.in>start?b.in:start;
+  const to=b.out<end?b.out:end;
+  const nights=Math.max(0,Math.round((new Date(to+'T00:00:00')-new Date(from+'T00:00:00'))/86400000));
+  return sum+nights;
+ },0);
+}
 function guestStatsForRange(start,end){
  const periodRows=bookings.filter(b=>b.in<end&&b.out>start);
  const guestMap=new Map();
@@ -301,27 +310,27 @@ function renderDashboard(){
  const stayRows=bookings.filter(b=>b.in<nextStart&&b.out>start);
  const guestStats=guestStatsForRange(start,nextStart);
  const salesRows=bookings.filter(b=>b.saleDate&&b.saleDate>=start&&b.saleDate<nextStart&&b.saleAmount!==null);
- const kingRows=stayRows.filter(b=>b.type==='King Bedroom');
- const singleRows=stayRows.filter(b=>b.type==='Super Single Bedroom');
+ const kingNights=roomNightsForPeriod(stayRows,start,nextStart,'King Bedroom');
+ const singleNights=roomNightsForPeriod(stayRows,start,nextStart,'Super Single Bedroom');
  const totalSales=salesRows.reduce((sum,b)=>sum+Number(b.saleAmount||0),0);
  const kingSales=salesRows.filter(b=>b.type==='King Bedroom').reduce((sum,b)=>sum+Number(b.saleAmount||0),0);
  const singleSales=salesRows.filter(b=>b.type==='Super Single Bedroom').reduce((sum,b)=>sum+Number(b.saleAmount||0),0);
- const roomNights=stayRows.reduce((sum,b)=>{const from=b.in>start?b.in:start;const to=b.out<nextStart?b.out:nextStart;return sum+Math.max(0,Math.round((new Date(to+'T00:00:00')-new Date(from+'T00:00:00'))/86400000));},0);
+ const roomNights=kingNights+singleNights;
  const missing=stayRows.filter(b=>b.saleAmount===null||!b.saleDate).length;
  $('dashboardMonth').value=value;
  $('dashboardSales').textContent=money(totalSales);
  $('dashboardGuests').textContent=guestStats.total.toLocaleString('en-MY');
  $('dashboardGuestRepeat').textContent=guestStats.repeat.toLocaleString('en-MY');
  $('dashboardGuestNew').textContent=guestStats.new.toLocaleString('en-MY');
- $('dashboardKingCount').textContent=kingRows.length.toLocaleString('en-MY');
- $('dashboardSingleCount').textContent=singleRows.length.toLocaleString('en-MY');
+ $('dashboardKingCount').textContent=kingNights.toLocaleString('en-MY');
+ $('dashboardSingleCount').textContent=singleNights.toLocaleString('en-MY');
  $('dashboardKingSales').textContent=money(kingSales);
  $('dashboardSingleSales').textContent=money(singleSales);
  $('dashboardKingBar').style.width=(totalSales?Math.max(0,Math.min(100,kingSales/totalSales*100)):0)+'%';
  $('dashboardSingleBar').style.width=(totalSales?Math.max(0,Math.min(100,singleSales/totalSales*100)):0)+'%';
  $('dashboardSalesMixNote').textContent='Jualan berdasarkan tarikh jualan bagi '+new Date(year,month-1,1).toLocaleDateString('ms-MY',{month:'long',year:'numeric'})+'.';
- $('dashboardRoomCount').textContent=stayRows.length.toLocaleString('en-MY');
- $('dashboardRoomNights').textContent=roomNights.toLocaleString('en-MY');
+ $('dashboardRoomCount').textContent=roomNights.toLocaleString('en-MY');
+ $('dashboardRoomNights').textContent=stayRows.length.toLocaleString('en-MY');
  $('dashboardMissingSales').textContent=missing.toLocaleString('en-MY');
  if(missing)message('dashboardMessage',missing+' rekod bilik yang menginap dalam bulan ini belum mempunyai nilai jualan atau tarikh jualan. Rekod ini tidak dimasukkan dalam jumlah jualan.','error');
  else clearMessage('dashboardMessage');
@@ -342,7 +351,9 @@ function annualMonthMetrics(year,monthIndex){
  const totalSales=sales.reduce((sum,b)=>sum+Number(b.saleAmount||0),0);
  const kingSales=sales.filter(b=>b.type==='King Bedroom').reduce((sum,b)=>sum+Number(b.saleAmount||0),0);
  const singleSales=sales.filter(b=>b.type==='Super Single Bedroom').reduce((sum,b)=>sum+Number(b.saleAmount||0),0);
- return {month:monthNamesMs[monthIndex],start,end,rows,guest,sales,totalSales,kingSales,singleSales,king:rows.filter(b=>b.type==='King Bedroom').length,single:rows.filter(b=>b.type==='Super Single Bedroom').length,rooms:rows.length};
+ const king=roomNightsForPeriod(rows,start,end,'King Bedroom');
+ const single=roomNightsForPeriod(rows,start,end,'Super Single Bedroom');
+ return {month:monthNamesMs[monthIndex],start,end,rows,guest,sales,totalSales,kingSales,singleSales,king,single,rooms:king+single,bookingRows:rows.length};
 }
 function renderAnnualDashboard(){
  const year=Number($('annualYear').value)||new Date().getFullYear();
@@ -354,24 +365,24 @@ function renderAnnualDashboard(){
  const totalSales=salesRows.reduce((sum,b)=>sum+Number(b.saleAmount||0),0);
  const kingSales=salesRows.filter(b=>b.type==='King Bedroom').reduce((sum,b)=>sum+Number(b.saleAmount||0),0);
  const singleSales=salesRows.filter(b=>b.type==='Super Single Bedroom').reduce((sum,b)=>sum+Number(b.saleAmount||0),0);
- const kingRows=yearRows.filter(b=>b.type==='King Bedroom');
- const singleRows=yearRows.filter(b=>b.type==='Super Single Bedroom');
- const roomNights=yearRows.reduce((sum,b)=>{const from=b.in>yearStart?b.in:yearStart;const to=b.out<yearEnd?b.out:yearEnd;return sum+Math.max(0,Math.round((new Date(to+'T00:00:00')-new Date(from+'T00:00:00'))/86400000));},0);
+ const kingNights=roomNightsForPeriod(yearRows,yearStart,yearEnd,'King Bedroom');
+ const singleNights=roomNightsForPeriod(yearRows,yearStart,yearEnd,'Super Single Bedroom');
+ const roomNights=kingNights+singleNights;
  const missing=yearRows.filter(b=>b.saleAmount===null||!b.saleDate).length;
  const months=Array.from({length:12},(_,i)=>annualMonthMetrics(year,i));
  $('annualSales').textContent=money(totalSales);
  $('annualGuests').textContent=guest.total.toLocaleString('en-MY');
  $('annualGuestRepeat').textContent=guest.repeat.toLocaleString('en-MY');
  $('annualGuestNew').textContent=guest.new.toLocaleString('en-MY');
- $('annualKingCount').textContent=kingRows.length.toLocaleString('en-MY');
- $('annualSingleCount').textContent=singleRows.length.toLocaleString('en-MY');
+ $('annualKingCount').textContent=kingNights.toLocaleString('en-MY');
+ $('annualSingleCount').textContent=singleNights.toLocaleString('en-MY');
  $('annualKingSales').textContent=money(kingSales);
  $('annualSingleSales').textContent=money(singleSales);
  $('annualDonutTotal').textContent=money(totalSales);
  const kingPercent=totalSales?kingSales/totalSales*100:0;
  $('annualSalesDonut').style.background='conic-gradient(#173f32 0% '+kingPercent+'%, #c5a45b '+kingPercent+'% 100%)';
- $('annualRoomCount').textContent=yearRows.length.toLocaleString('en-MY');
- $('annualRoomNights').textContent=roomNights.toLocaleString('en-MY');
+ $('annualRoomCount').textContent=roomNights.toLocaleString('en-MY');
+ $('annualRoomNights').textContent=yearRows.length.toLocaleString('en-MY');
  $('annualMissingSales').textContent=missing.toLocaleString('en-MY');
  const maxSales=Math.max(1,...months.map(x=>x.totalSales));
  $('annualSalesChart').innerHTML=months.map(x=>{
