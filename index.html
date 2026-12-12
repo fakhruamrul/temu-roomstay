@@ -17,7 +17,7 @@
 <section id="loginView" class="login-wrap">
  <div class="panel"><h2>Admin Sign In</h2><p class="note">Sign in using your TEMU ROOMSTAY admin account.</p>
  <div id="loginMessage" class="message"></div>
- <form id="loginForm"><div style="margin-bottom:12px"><label for="email">EMAIL ADMIN</label><input id="email" type="email" autocomplete="username" required placeholder="admin@email.com"></div><div><label for="password">PASSWORD</label><input id="password" type="password" autocomplete="current-password" required placeholder="Password"></div><div class="actions"><button class="btn" id="loginBtn" type="submit">Sign In</button></div></form>
+ <form id="loginForm"><div style="margin-bottom:12px"><label for="email">ADMIN EMAIL</label><input id="email" type="email" autocomplete="username" required placeholder="admin@email.com"></div><div><label for="password">PASSWORD</label><input id="password" type="password" autocomplete="current-password" required placeholder="Password"></div><div class="actions"><button class="btn" id="loginBtn" type="submit">Sign In</button></div></form>
  <p class="note">Public registration is disabled. Admin accounts must be created through the Supabase Dashboard.</p></div>
 </section>
 <section id="appView" class="hidden">
@@ -66,7 +66,7 @@
    <div class="dashboard-grid">
     <div class="dash-card featured"><div class="dash-label">TOTAL SALES</div><div class="dash-value" id="dashboardSales">RM0.00</div><div class="dash-sub">Based on sales date</div></div>
     <div class="dash-card"><div class="dash-label">TOTAL GUESTS</div><div class="dash-value" id="dashboardGuests">0</div><div class="dash-sub">Unique guests in the selected month</div></div>
-    <div class="dash-card"><div class="dash-label">GUEST REPEAT</div><div class="dash-value" id="dashboardGuestRepeat">0</div><div class="dash-sub">Pernah menginap sebelum / kembali</div></div>
+    <div class="dash-card"><div class="dash-label">GUEST REPEAT</div><div class="dash-value" id="dashboardGuestRepeat">0</div><div class="dash-sub">Returning guests with previous stays</div></div>
     <div class="dash-card"><div class="dash-label">NEW GUESTS</div><div class="dash-value" id="dashboardGuestNew">0</div><div class="dash-sub">No previous stays</div></div>
     <div class="dash-card"><div class="dash-label">KING BEDROOM</div><div class="dash-value" id="dashboardKingCount">0</div><div class="dash-sub">Room nights</div></div>
     <div class="dash-card"><div class="dash-label">SUPER SINGLE</div><div class="dash-value" id="dashboardSingleCount">0</div><div class="dash-sub">Room nights</div></div>
@@ -98,9 +98,9 @@
    </div>
    <div id="annualDashboardMessage" class="message"></div>
    <div class="annual-kpi-grid">
-    <div class="dash-card featured"><div class="dash-label">TOTAL SALES TAHUNAN</div><div class="dash-value" id="annualSales">RM0.00</div><div class="dash-sub">By sales date</div></div>
+    <div class="dash-card featured"><div class="dash-label">ANNUAL TOTAL SALES</div><div class="dash-value" id="annualSales">RM0.00</div><div class="dash-sub">By sales date</div></div>
     <div class="dash-card"><div class="dash-label">TOTAL GUESTS</div><div class="dash-value" id="annualGuests">0</div><div class="dash-sub">Unique guests throughout the year</div></div>
-    <div class="dash-card"><div class="dash-label">GUEST REPEAT</div><div class="dash-value" id="annualGuestRepeat">0</div><div class="dash-sub">Pernah menginap terdahulu / kembali</div></div>
+    <div class="dash-card"><div class="dash-label">GUEST REPEAT</div><div class="dash-value" id="annualGuestRepeat">0</div><div class="dash-sub">Returning guests with previous stays</div></div>
     <div class="dash-card"><div class="dash-label">NEW GUESTS</div><div class="dash-value" id="annualGuestNew">0</div><div class="dash-sub">First-time stays</div></div>
     <div class="dash-card"><div class="dash-label">KING BEDROOM</div><div class="dash-value" id="annualKingCount">0</div><div class="dash-sub">Room nights</div></div>
     <div class="dash-card"><div class="dash-label">SUPER SINGLE</div><div class="dash-value" id="annualSingleCount">0</div><div class="dash-sub">Room nights</div></div>
@@ -123,7 +123,7 @@
     </div>
    </div>
    <div class="panel">
-    <h2>Stay Summary Tahunan</h2>
+    <h2>Annual Stay Summary</h2>
     <div class="dash-metric"><span>Total room nights</span><b id="annualRoomCount">0</b></div>
     <div class="dash-metric"><span>Room booking records</span><b id="annualRoomNights">0</b></div>
     <div class="dash-metric"><span>Rooms with no sales amount</span><b id="annualMissingSales">0</b></div>
@@ -306,7 +306,7 @@ function updateGuestRecognition(){
  if(previous.size){state='repeat';label='REPEAT GUESTS';description=previous.size+' previous stay date(s) found.';className='repeat';}
  else if(sameDate){state='same';label='GUEST ALREADY RECORDED';description='This Guest ID already has a booking on the same check-in date.';className='same';}
  else if(current&&String(current.guestId||'').trim().toUpperCase()===id&&current.in===target){state='same';label='BOOKING CURRENTLY BEING UPDATED';description='An existing booking is being edited.';className='same';}
- else{state='new';label='NEW GUESTS';description='No previous stays ditemui sebelum tarikh check-in.';className='new';}
+ else{state='new';label='NEW GUESTS';description='No previous stays were found before the check-in date.';className='new';}
  let warning=mismatch?' Guest name differs from a previous record; please verify the Guest ID.':'';
  el.className='guest-recognition '+className+(mismatch?' warning':'');
  el.textContent=label+' · '+description+warning;
