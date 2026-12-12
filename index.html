@@ -7,7 +7,7 @@
 <title>TEMU ROOMSTAY — Booking System</title>
 <style>
 :root{--green:#173f32;--green2:#245844;--cream:#f6f1e7;--gold:#c5a45b;--ink:#24332d;--muted:#718078;--line:#e4dfd3;--white:#fff;--red:#a63f38}
-*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:14px/1.5 Arial,sans-serif}header{background:var(--green);color:#fff;padding:23px clamp(16px,4vw,42px);border-bottom:4px solid var(--gold)}header h1{margin:0;font-size:25px;letter-spacing:2px}header p{margin:5px 0 0;color:#e7dfcf}main{max-width:1500px;margin:auto;padding:22px clamp(12px,3vw,30px) 42px}.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:18px;box-shadow:0 3px 12px #1c34200a}h2{margin:0 0 14px;color:var(--green);font-size:19px}.login-wrap{max-width:460px;margin:7vh auto}.login-wrap .panel{padding:26px}.grid-form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}label{display:block;font-size:12px;font-weight:bold;color:#52635a;margin-bottom:5px}input,select{width:100%;padding:11px;border:1px solid #d8d8cf;border-radius:8px;background:#fff;color:var(--ink);font:inherit;min-width:0}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.btn{border:0;border-radius:8px;padding:10px 15px;background:var(--green);color:#fff;font-weight:bold;cursor:pointer}.btn.gold{background:var(--gold);color:#182b22}.btn.light{background:#edf1ed;color:var(--green)}.btn.danger{background:var(--red)}.btn:disabled{opacity:.5;cursor:not-allowed}.note{font-size:12px;color:var(--muted);margin-top:8px}.message{padding:10px 12px;border-radius:8px;margin:12px 0;font-size:13px;display:none}.message.show{display:block}.message.error{background:#fae9e7;color:#842f2a}.message.ok{background:#e8f1eb;color:#194b35}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.tab{border:1px solid var(--green);background:transparent;color:var(--green);padding:10px 16px;border-radius:8px;font-weight:bold;cursor:pointer}.tab.active{background:var(--green);color:#fff}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}.stat{background:var(--cream);border:1px solid var(--line);border-radius:10px;padding:14px}.stat span{display:block;color:var(--muted);font-size:12px}.stat strong{font-size:24px;color:var(--green)}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}.toolbar h2{margin:0}.toolbar input{max-width:290px}.month-label{font-size:18px;font-weight:bold;color:var(--green)}.calendar-wrap,.table-wrap{overflow-x:auto}.calendar{min-width:850px;border-collapse:separate;border-spacing:3px;width:100%;table-layout:fixed}.calendar th{background:var(--green);color:#fff;padding:9px 4px;border-radius:5px;font-size:12px}.calendar td{background:#faf9f5;border:1px solid var(--line);height:85px;vertical-align:top;padding:5px;border-radius:6px}.calendar td.blank{background:transparent;border:0}.daynum{font-weight:bold;color:var(--green);font-size:13px}.booking-chip{display:block;margin-top:4px;padding:3px 4px;border-radius:4px;background:#e5eee8;color:#194b35;font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.booking-chip.single{background:#f5ebd4;color:#75551b}.room-list{display:flex;flex-direction:column;gap:3px;margin-top:3px}table.data{width:100%;border-collapse:collapse}table.data th,table.data td{padding:10px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}table.data th{background:#f4f1e9;color:var(--green);font-size:12px}.dates{display:flex;gap:5px;flex-wrap:wrap}.date-pill{display:inline-block;background:#edf1ed;color:var(--green);padding:4px 7px;border-radius:20px;font-size:11px;margin:2px}.empty{text-align:center;color:var(--muted);padding:25px}.hidden{display:none!important}.topline{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.topline .user{font-size:12px;color:#e7dfcf}.file-label{display:inline-flex;align-items:center;gap:6px}.file-label input{display:none}.room-entry-head,.room-entry{display:grid;grid-template-columns:minmax(180px,1fr) minmax(160px,1fr) auto;gap:10px;align-items:end}.room-entry-head{margin:14px 0 6px;color:var(--green);font-size:12px;font-weight:bold}.room-entry{padding:10px;background:#faf9f5;border:1px solid var(--line);border-radius:9px;margin-bottom:8px}.room-entry label{margin-bottom:5px}.remove-room{white-space:nowrap}@media(max-width:560px){.room-entry-head{display:none}.room-entry{grid-template-columns:1fr 1fr}.room-entry .remove-room{grid-column:1/-1;width:100%}}.room-schedule-wrap{overflow:auto;max-height:72vh}.room-schedule{min-width:1180px;width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed}.room-schedule th,.room-schedule td{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 8px;text-align:center}.room-schedule thead th{position:sticky;top:0;z-index:2;background:var(--green);color:#fff}.room-schedule th:first-child,.room-schedule td:first-child{width:112px}.room-schedule th:nth-child(2),.room-schedule td:nth-child(2){width:120px}.room-schedule tbody td{height:48px;background:#fff}.room-schedule tbody tr:nth-child(even) td{background:#faf9f5}.room-schedule td.date-cell{font-weight:bold;color:var(--green)}.room-schedule td.day-cell{font-size:12px;color:var(--muted)}.room-schedule td.guest-cell{font-weight:600;color:var(--green);overflow-wrap:anywhere}.room-schedule tbody tr.today-row td{background:#f6f0df}.room-schedule tbody tr.today-row td.date-cell{box-shadow:inset 3px 0 var(--gold)}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:14px/1.5 Arial,sans-serif}header{background:var(--green);color:#fff;padding:23px clamp(16px,4vw,42px);border-bottom:4px solid var(--gold)}header h1{margin:0;font-size:25px;letter-spacing:2px}header p{margin:5px 0 0;color:#e7dfcf}main{max-width:1500px;margin:auto;padding:22px clamp(12px,3vw,30px) 42px}.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:18px;box-shadow:0 3px 12px #1c34200a}h2{margin:0 0 14px;color:var(--green);font-size:19px}.login-wrap{max-width:460px;margin:7vh auto}.login-wrap .panel{padding:26px}.grid-form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}label{display:block;font-size:12px;font-weight:bold;color:#52635a;margin-bottom:5px}input,select{width:100%;padding:11px;border:1px solid #d8d8cf;border-radius:8px;background:#fff;color:var(--ink);font:inherit;min-width:0}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.btn{border:0;border-radius:8px;padding:10px 15px;background:var(--green);color:#fff;font-weight:bold;cursor:pointer}.btn.gold{background:var(--gold);color:#182b22}.btn.light{background:#edf1ed;color:var(--green)}.btn.danger{background:var(--red)}.btn:disabled{opacity:.5;cursor:not-allowed}.note{font-size:12px;color:var(--muted);margin-top:8px}.message{padding:10px 12px;border-radius:8px;margin:12px 0;font-size:13px;display:none}.message.show{display:block}.message.error{background:#fae9e7;color:#842f2a}.message.ok{background:#e8f1eb;color:#194b35}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.tab{border:1px solid var(--green);background:transparent;color:var(--green);padding:10px 16px;border-radius:8px;font-weight:bold;cursor:pointer}.tab.active{background:var(--green);color:#fff}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}.stat{background:var(--cream);border:1px solid var(--line);border-radius:10px;padding:14px}.stat span{display:block;color:var(--muted);font-size:12px}.stat strong{font-size:24px;color:var(--green)}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}.toolbar h2{margin:0}.toolbar input{max-width:290px}.month-label{font-size:18px;font-weight:bold;color:var(--green)}.calendar-wrap,.table-wrap{overflow-x:auto}.calendar{min-width:850px;border-collapse:separate;border-spacing:3px;width:100%;table-layout:fixed}.calendar th{background:var(--green);color:#fff;padding:9px 4px;border-radius:5px;font-size:12px}.calendar td{background:#faf9f5;border:1px solid var(--line);height:85px;vertical-align:top;padding:5px;border-radius:6px}.calendar td.blank{background:transparent;border:0}.daynum{font-weight:bold;color:var(--green);font-size:13px}.booking-chip{display:block;margin-top:4px;padding:3px 4px;border-radius:4px;background:#e5eee8;color:#194b35;font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.booking-chip.single{background:#f5ebd4;color:#75551b}.room-list{display:flex;flex-direction:column;gap:3px;margin-top:3px}table.data{width:100%;border-collapse:collapse}table.data th,table.data td{padding:10px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}table.data th{background:#f4f1e9;color:var(--green);font-size:12px}.dates{display:flex;gap:5px;flex-wrap:wrap}.date-pill{display:inline-block;background:#edf1ed;color:var(--green);padding:4px 7px;border-radius:20px;font-size:11px;margin:2px}.empty{text-align:center;color:var(--muted);padding:25px}.hidden{display:none!important}.topline{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.topline .user{font-size:12px;color:#e7dfcf}.file-label{display:inline-flex;align-items:center;gap:6px}.file-label input{display:none}.room-entry-head,.room-entry{display:grid;grid-template-columns:minmax(180px,1fr) minmax(160px,1fr) auto;gap:10px;align-items:end}.room-entry-head{margin:14px 0 6px;color:var(--green);font-size:12px;font-weight:bold}.room-entry{padding:10px;background:#faf9f5;border:1px solid var(--line);border-radius:9px;margin-bottom:8px}.room-entry label{margin-bottom:5px}.remove-room{white-space:nowrap}@media(max-width:560px){.room-entry-head{display:none}.room-entry{grid-template-columns:1fr 1fr}.room-entry .remove-room{grid-column:1/-1;width:100%}}.room-schedule-wrap{overflow:auto;max-height:72vh}.room-schedule{min-width:1180px;width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed}.room-schedule th,.room-schedule td{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 8px;text-align:center}.room-schedule thead th{position:sticky;top:0;z-index:2;background:var(--green);color:#fff}.room-schedule th:first-child,.room-schedule td:first-child{width:112px}.room-schedule th:nth-child(2),.room-schedule td:nth-child(2){width:120px}.room-schedule tbody td{height:48px;background:#fff}.room-schedule tbody tr:nth-child(even) td{background:#faf9f5}.room-schedule td.date-cell{font-weight:bold;color:var(--green)}.room-schedule td.day-cell{font-size:12px;color:var(--muted)}.room-schedule td.guest-cell{font-weight:600;color:var(--green);overflow-wrap:anywhere}.room-schedule tbody tr.today-row td{background:#f6f0df}.room-schedule tbody tr.today-row td.date-cell{box-shadow:inset 3px 0 var(--gold)}.room-blocking-card{background:#fbfaf6;border:1px solid var(--line);border-radius:11px;padding:16px;margin:18px 0}.block-tag{font-size:10px;font-weight:bold;letter-spacing:1px;color:#8a682a;background:#f5ebd4;padding:5px 8px;border-radius:20px}.closed-cell{background:#fae9e7!important;color:#922f2a!important;font-weight:bold;letter-spacing:.3px}.closure-status{display:inline-block;font-size:11px;font-weight:bold;padding:4px 7px;border-radius:20px;background:#edf1ed;color:#245844}.closure-status.active{background:#fae9e7;color:#922f2a}.closure-status.ended{background:#f0efed;color:#718078}
 @media(max-width:800px){.grid-form{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:1/-1}}@media(max-width:480px){header h1{font-size:21px}.grid-form{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.panel{padding:13px}.toolbar .btn{padding:9px 11px}}
 </style>
 </head>
@@ -56,6 +56,21 @@
     <div><h2 style="margin:0">Jadual Bilik Bulanan</h2><div class="note">Nama guest dipaparkan mengikut bilik dan tempoh penginapan (check-in termasuk, checkout tidak termasuk).</div></div>
     <div class="actions" style="margin:0;align-items:center"><button class="btn light" id="schedulePrevMonth">‹ Bulan lepas</button><span class="month-label" id="scheduleMonthLabel"></span><button class="btn light" id="scheduleNextMonth">Bulan depan ›</button></div>
    </div>
+   <div class="room-blocking-card">
+    <div class="toolbar"><div><h2 style="margin:0">Pengurusan Tutup Bilik</h2><div class="note">Tutup bilik untuk maintenance, kelengkapan tidak mencukupi atau kegunaan dalaman.</div></div><span class="block-tag">ROOM BLOCKING</span></div>
+    <div id="closureMessage" class="message"></div>
+    <div class="grid-form">
+     <div><label for="closureRoom">BILIK</label><select id="closureRoom"><option value="">Pilih bilik</option><option>BILIK 1</option><option>BILIK 2</option><option>BILIK 3</option><option>BILIK 4</option><option>BILIK 5</option><option>BILIK 6</option><option>BILIK 7</option><option>BILIK 8</option></select></div>
+     <div><label for="closureStart">TARIKH MULA TUTUP</label><input id="closureStart" type="date"></div>
+     <div><label for="closureEnd">TARIKH AKHIR TUTUP</label><input id="closureEnd" type="date"></div>
+     <div><label for="closureReason">SEBAB PENUTUPAN</label><select id="closureReason"><option value="Maintenance">Maintenance</option><option value="Kelengkapan tidak mencukupi">Kelengkapan tidak mencukupi</option><option value="Pembersihan / Deep Cleaning">Pembersihan / Deep Cleaning</option><option value="Kerosakan bilik">Kerosakan bilik</option><option value="Kegunaan dalaman">Kegunaan dalaman</option><option value="Lain-lain">Lain-lain</option></select></div>
+     <div style="grid-column:1/-1"><label for="closureNotes">CATATAN TAMBAHAN</label><input id="closureNotes" placeholder="Contoh: Aircond rosak, menunggu alat ganti"></div>
+    </div>
+    <div class="actions"><button class="btn" id="saveClosureBtn">Simpan Penutupan</button><button class="btn light" id="resetClosureBtn" type="button">Kosongkan</button></div>
+    <div class="note">Tarikh mula dan akhir kedua-duanya dikira sebagai hari tutup. Sistem akan menolak penutupan jika terdapat tempahan pada bilik dan tarikh berkenaan.</div>
+    <div class="toolbar" style="margin-top:20px"><h2 style="font-size:16px;margin:0">Senarai Penutupan Bilik</h2></div>
+    <div class="table-wrap"><table class="data"><thead><tr><th>Bilik</th><th>Tempoh</th><th>Sebab</th><th>Catatan</th><th>Status</th><th>Tindakan</th></tr></thead><tbody id="closureRows"></tbody></table></div>
+   </div>
    <div class="room-schedule-wrap"><table class="room-schedule"><thead><tr><th>TARIKH</th><th>HARI</th><th>BILIK 1</th><th>BILIK 2</th><th>BILIK 3</th><th>BILIK 4</th><th>BILIK 5</th><th>BILIK 6</th><th>BILIK 7</th><th>BILIK 8</th></tr></thead><tbody id="roomScheduleRows"></tbody></table></div>
    <div class="note">Jadual ini disegerakkan terus dengan rekod tempahan. Setiap petak hanya memaparkan nama guest.</div>
   </div>
@@ -73,7 +88,7 @@ const pad = n => String(n).padStart(2,'0');
 const iso = d => d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const fmt = s => { if(!s)return '—'; const d=new Date(s+'T00:00:00'); return d.toLocaleDateString('en-GB',{day:'2-digit',month:'2-digit',year:'2-digit'}); };
 const safe = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let bookings=[], editingId=null, currentUser=null, viewDate=new Date(), scheduleDate=new Date(); viewDate.setDate(1); scheduleDate.setDate(1);
+let bookings=[], closures=[], editingId=null, closureEditingId=null, currentUser=null, viewDate=new Date(), scheduleDate=new Date(); viewDate.setDate(1); scheduleDate.setDate(1);
 
 function message(id,text,type){const el=$(id);el.textContent=text;el.className='message show '+(type||'ok');}
 function clearMessage(id){const el=$(id);el.textContent='';el.className='message';}
@@ -99,8 +114,25 @@ function resetForm(){editingId=null;['guestId','name','in','out','notes'].forEac
 function payloadFromForm(){return {guest_id:$('guestId').value.trim().toUpperCase(),guest_name:$('name').value.trim(),check_in:$('in').value,check_out:$('out').value,notes:$('notes').value.trim()||null};}
 function validate(p,rooms){if(!p.guest_id||!p.guest_name||!p.check_in||!p.check_out){throw new Error('Lengkapkan Guest ID, nama, check-in dan check-out.');}if(p.check_out<=p.check_in)throw new Error('Check-out mesti selepas check-in.');if(!rooms.length||rooms.some(r=>!r.room_number))throw new Error('Pilih jenis dan nombor untuk setiap bilik.');const selected=rooms.map(r=>r.room_number);if(new Set(selected).size!==selected.length)throw new Error('Nombor bilik yang sama dipilih lebih daripada sekali.');}
 async function ensureAdmin(user){const {data,error}=await supabase.from('admin_users').select('user_id').eq('user_id',user.id).maybeSingle();if(error)throw error;if(!data)throw new Error('Akaun ini belum diberikan akses Admin. Hubungi pemilik sistem.');}
-async function loadBookings(){const {data,error}=await supabase.from('bookings').select('*').order('check_in',{ascending:true});if(error)throw error;bookings=(data||[]).map(x=>({id:x.id,guestId:x.guest_id,name:x.guest_name,in:x.check_in,out:x.check_out,type:x.room_type,room:x.room_number,notes:x.notes||''}));renderAll();}
-function friendlyError(err){if(err?.code==='23P01')return 'Tempahan bertindih: bilik ini sudah ditempah untuk tarikh tersebut.';if(err?.code==='23505')return 'Rekod dengan ID yang sama telah wujud.';return err?.message||'Operasi tidak berjaya. Cuba sekali lagi.';}
+async function loadBookings(){
+ const [bookingResult,closureResult]=await Promise.all([
+  supabase.from('bookings').select('*').order('check_in',{ascending:true}),
+  supabase.from('room_closures').select('*').order('start_date',{ascending:true})
+ ]);
+ if(bookingResult.error)throw bookingResult.error;
+ if(closureResult.error)throw closureResult.error;
+ bookings=(bookingResult.data||[]).map(x=>({id:x.id,guestId:x.guest_id,name:x.guest_name,in:x.check_in,out:x.check_out,type:x.room_type,room:x.room_number,notes:x.notes||''}));
+ closures=(closureResult.data||[]).map(x=>({id:x.id,room:x.room_number,start:x.start_date,end:x.end_date,reason:x.reason,notes:x.notes||''}));
+ renderAll();
+}
+function friendlyError(err){
+ if(err?.message?.includes('ROOM_CLOSED'))return 'Bilik ini sedang ditutup untuk sebahagian atau semua tarikh yang dipilih.';
+ if(err?.message?.includes('BOOKING_EXISTS'))return 'Tidak boleh tutup bilik kerana terdapat tempahan pada tarikh yang dipilih.';
+ if(err?.code==='23P01'&&err?.message?.includes('room_closures_no_overlap'))return 'Penutupan bilik ini bertindih dengan penutupan sedia ada.';
+ if(err?.code==='23P01')return 'Tempahan bertindih: bilik ini sudah ditempah untuk tarikh tersebut.';
+ if(err?.code==='23505')return 'Rekod dengan ID yang sama telah wujud.';
+ return err?.message||'Operasi tidak berjaya. Cuba sekali lagi.';
+}
 setRoomEntries([{type:'King Bedroom',room:''}]);
 
 $('loginForm').addEventListener('submit',async e=>{e.preventDefault();clearMessage('loginMessage');const btn=$('loginBtn');btn.disabled=true;btn.textContent='Sedang log masuk…';try{const {data,error}=await supabase.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error)throw error;currentUser=data.user;await ensureAdmin(currentUser);showApp();await loadBookings();}catch(err){await supabase.auth.signOut();currentUser=null;showLogin();message('loginMessage',friendlyError(err),'error');}finally{btn.disabled=false;btn.textContent='Log Masuk';}});
@@ -129,18 +161,74 @@ function renderRoomSchedule(){
   const d=new Date(y,m,day,12);
   const weekday=weekdays[d.getDay()];
   const cells=rooms.map(room=>{
+   const closure=closures.find(c=>c.room===room && c.start<=date && date<=c.end);
    const names=bookings.filter(b=>b.room===room && b.in<=date && date<b.out).map(b=>safe(b.name));
+   if(closure)return '<td class="guest-cell closed-cell" title="'+safe(closure.reason)+(closure.notes?' · '+safe(closure.notes):'')+'">TUTUP</td>';
    return '<td class="guest-cell">'+(names.length?names.join('<br>'):'')+'</td>';
   }).join('');
   html+='<tr'+(date===today?' class="today-row"':'')+'><td class="date-cell">'+fmt(date)+'</td><td class="day-cell">'+weekday+'</td>'+cells+'</tr>';
  }
  $('roomScheduleRows').innerHTML=html;
 }
+function resetClosureForm(){
+ closureEditingId=null;
+ $('closureRoom').value='';
+ $('closureStart').value='';
+ $('closureEnd').value='';
+ $('closureReason').value='Maintenance';
+ $('closureNotes').value='';
+ $('saveClosureBtn').textContent='Simpan Penutupan';
+}
+function validateClosure(p){
+ if(!p.room_number||!p.start_date||!p.end_date||!p.reason)throw new Error('Lengkapkan bilik, tarikh mula, tarikh akhir dan sebab penutupan.');
+ if(p.end_date<p.start_date)throw new Error('Tarikh akhir tutup mesti sama atau selepas tarikh mula.');
+}
+function closurePayload(){
+ return {room_number:$('closureRoom').value,start_date:$('closureStart').value,end_date:$('closureEnd').value,reason:$('closureReason').value,notes:$('closureNotes').value.trim()||null};
+}
+function renderClosures(){
+ const today=iso(new Date());
+ const sorted=[...closures].sort((a,b)=>b.start.localeCompare(a.start));
+ $('closureRows').innerHTML=sorted.length?sorted.map(c=>{
+  const status=today<c.start?'<span class="closure-status">Akan Datang</span>':today<=c.end?'<span class="closure-status active">Ditutup</span>':'<span class="closure-status ended">Tamat</span>';
+  return '<tr><td><b>'+safe(c.room)+'</b></td><td>'+fmt(c.start)+' – '+fmt(c.end)+'</td><td>'+safe(c.reason)+'</td><td>'+safe(c.notes||'—')+'</td><td>'+status+'</td><td><button class="btn light" onclick="editClosure(\''+safe(c.id)+'\')">Edit</button> <button class="btn danger" onclick="reopenRoom(\''+safe(c.id)+'\')">Buka Semula</button></td></tr>';
+ }).join(''):'<tr><td colspan="6" class="empty">Belum ada bilik yang ditutup.</td></tr>';
+}
+window.editClosure=id=>{
+ const c=closures.find(x=>x.id===id);if(!c)return;
+ closureEditingId=id;
+ $('closureRoom').value=c.room;$('closureStart').value=c.start;$('closureEnd').value=c.end;
+ $('closureReason').value=c.reason;$('closureNotes').value=c.notes;
+ $('saveClosureBtn').textContent='Simpan Perubahan';
+ $('closureMessage').className='message';$('closureMessage').textContent='';
+};
+window.reopenRoom=async id=>{
+ const c=closures.find(x=>x.id===id);if(!c)return;
+ if(!confirm('Buka semula '+c.room+' untuk tempoh '+fmt(c.start)+' hingga '+fmt(c.end)+'?'))return;
+ try{
+  const {error}=await supabase.from('room_closures').delete().eq('id',id);if(error)throw error;
+  await loadBookings();resetClosureForm();$('closureMessage').className='message';
+  message('appMessage','Bilik berjaya dibuka semula.','ok');
+ }catch(err){message('closureMessage',friendlyError(err),'error');}
+};
+$('saveClosureBtn').onclick=async()=>{
+ try{
+  const p=closurePayload();validateClosure(p);$('saveClosureBtn').disabled=true;
+  const result=closureEditingId
+   ?await supabase.from('room_closures').update(p).eq('id',closureEditingId)
+   :await supabase.from('room_closures').insert(p);
+  if(result.error)throw result.error;
+  await loadBookings();resetClosureForm();
+  message('closureMessage',closureEditingId?'Maklumat penutupan berjaya dikemas kini.':'Bilik berjaya ditutup untuk tempoh yang dipilih.','ok');
+ }catch(err){message('closureMessage',friendlyError(err),'error');}
+ finally{$('saveClosureBtn').disabled=false;}
+};
+$('resetClosureBtn').onclick=()=>{resetClosureForm();$('closureMessage').className='message';};
 $('schedulePrevMonth').onclick=()=>{scheduleDate.setMonth(scheduleDate.getMonth()-1);renderRoomSchedule();};
 $('scheduleNextMonth').onclick=()=>{scheduleDate.setMonth(scheduleDate.getMonth()+1);renderRoomSchedule();};
 function renderHistory(){const today=iso(new Date()),map={};bookings.forEach(x=>{const id=(x.guestId||'').trim().toUpperCase();if(!id||!x.in||x.in>today)return;if(!map[id])map[id]={guestId:id,name:x.name,dates:[]};map[id].dates.push(x.in);map[id].name=x.name||map[id].name;});const list=Object.values(map).map(g=>({...g,dates:[...new Set(g.dates)].sort()})).sort((a,b)=>a.name.localeCompare(b.name));const q=$('historySearch').value.toLowerCase(),filtered=list.filter(g=>(g.guestId+' '+g.name).toLowerCase().includes(q));$('guestCount').textContent=list.length;$('repeatCount').textContent=list.filter(g=>g.dates.length>1).length;$('stayCount').textContent=list.reduce((n,g)=>n+g.dates.length,0);$('historyRows').innerHTML=filtered.length?filtered.map(g=>'<tr><td><b>'+safe(g.guestId)+'</b></td><td>'+safe(g.name)+'</td><td><b>'+g.dates.length+'</b> kali</td><td><div class="dates">'+g.dates.map(d=>'<span class="date-pill">'+fmt(d)+'</span>').join('')+'</div></td></tr>').join(''):'<tr><td colspan="4" class="empty">Tiada rekod guest dijumpai.</td></tr>';}
 $('historySearch').addEventListener('input',renderHistory);
-function renderAll(){renderBookings();renderCalendar();renderHistory();renderRoomSchedule();}
+function renderAll(){renderBookings();renderCalendar();renderHistory();renderClosures();renderRoomSchedule();}
 document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));t.classList.add('active');['bookingPanel','roomSchedulePanel','historyPanel'].forEach(id=>$(id).classList.toggle('hidden',t.dataset.tab!==id));if(t.dataset.tab==='roomSchedulePanel')renderRoomSchedule();});
 $('exportBtn').onclick=()=>{const rows=bookings.map(x=>({guestId:x.guestId,name:x.name,in:x.in,out:x.out,type:x.type,room:x.room,notes:x.notes}));const blob=new Blob([JSON.stringify(rows,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='temu-roomstay-booking-backup.json';a.click();URL.revokeObjectURL(url);};
 $('importFile').onchange=async e=>{const file=e.target.files?.[0];if(!file)return;try{const parsed=JSON.parse(await file.text());if(!Array.isArray(parsed))throw new Error('Fail JSON mesti mengandungi senarai rekod.');let ok=0,failed=0;for(const old of parsed){const p={guest_id:String(old.guestId||old.guest_id||'').trim().toUpperCase(),guest_name:String(old.name||old.guest_name||'').trim(),check_in:old.in||old.a||old.check_in,check_out:old.out||old.b||old.check_out,room_type:old.type||old.room_type||'King Bedroom',room_number:old.room||old.room_number||'',notes:old.notes||null};try{validate(p);const {error}=await supabase.from('bookings').insert(p);if(error)throw error;ok++;}catch(_){failed++;}}await loadBookings();message('appMessage','Import selesai: '+ok+' berjaya, '+failed+' gagal/bertindih.','ok');}catch(err){message('appMessage',friendlyError(err),'error');}finally{e.target.value='';}};
