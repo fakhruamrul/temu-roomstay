@@ -27,6 +27,13 @@
 .today-status-note{margin-top:15px}
 @media(max-width:700px){.today-arrivals-grid{grid-template-columns:1fr}}
 @media(max-width:560px){.today-summary{grid-template-columns:1fr 1fr}.today-summary .stat:last-child{grid-column:1/-1}.today-room-line{align-items:flex-start}}
+
+.history-status{display:inline-block;padding:4px 8px;border-radius:20px;font-size:10px;font-weight:800;letter-spacing:.25px;white-space:nowrap}
+.history-status.upcoming{background:#f5ebd4;color:#75551b}
+.history-status.today{background:#e8f1eb;color:#194b35}
+.history-status.previous{background:#edf1ed;color:#52635a}
+#historyStatusFilter{min-width:185px}
+@media(max-width:600px){#historyStatusFilter{max-width:none!important;width:100%}}
 </style>
 </head>
 <body>
@@ -108,9 +115,9 @@
   </div>
  </section>
  <section id="historyPanel" class="hidden"><div class="panel"><h2>Guest History</h2>
-  <div class="stats"><div class="stat"><span>JUMLAH GUEST</span><strong id="guestCount">0</strong></div><div class="stat"><span>REPEAT GUEST</span><strong id="repeatCount">0</strong></div><div class="stat"><span>JUMLAH STAY DIREKODKAN</span><strong id="stayCount">0</strong></div><div class="stat"><span>JUMLAH MALAM PENGINAPAN</span><strong id="historyNightCount">0</strong></div></div>
-  <div class="toolbar"><p class="note" style="margin:0">Cari Guest ID untuk melihat semua rekod penginapan, termasuk tarikh dan bilik yang pernah ditempah.</p><input id="historySearch" placeholder="Masukkan Guest ID untuk mencari..." autocomplete="off"></div>
-  <div class="table-wrap"><table class="data"><thead><tr><th>Guest ID</th><th>Nama Guest</th><th>Tarikh Check-in</th><th>Tarikh Check-out</th><th>Jumlah Malam</th><th>Jenis Bilik</th><th>No. Bilik</th></tr></thead><tbody id="historyRows"></tbody></table></div>
+  <div class="stats"><div class="stat"><span>JUMLAH GUEST</span><strong id="guestCount">0</strong></div><div class="stat"><span>REPEAT GUEST</span><strong id="repeatCount">0</strong></div><div class="stat"><span>JUMLAH STAY DIREKODKAN</span><strong id="stayCount">0</strong></div><div class="stat"><span>JUMLAH MALAM PENGINAPAN</span><strong id="historyNightCount">0</strong></div><div class="stat"><span>GUEST AKAN DATANG</span><strong id="upcomingGuestCount">0</strong></div><div class="stat"><span>BILIK AKAN DATANG</span><strong id="upcomingRoomCount">0</strong></div></div>
+  <div class="toolbar"><p class="note" style="margin:0">Cari Guest ID atau nama untuk melihat rekod lepas dan tempahan akan datang.</p><div class="actions" style="margin:0;align-items:center"><select id="historyStatusFilter" aria-label="Tapis status Guest History" style="max-width:230px"><option value="all">Semua Rekod</option><option value="upcoming">Akan Datang</option><option value="current">Check-in Hari Ini / Lepas</option></select><input id="historySearch" placeholder="Cari Guest ID / nama..." autocomplete="off"></div></div>
+  <div class="table-wrap"><table class="data"><thead><tr><th>Guest ID</th><th>Nama Guest</th><th>Status Tarikh</th><th>Tarikh Check-in</th><th>Tarikh Check-out</th><th>Jumlah Malam</th><th>Jenis Bilik</th><th>No. Bilik</th></tr></thead><tbody id="historyRows"></tbody></table></div><div class="note">Status dipaparkan berdasarkan tarikh tempahan sahaja, bukan pengesahan bahawa guest telah tiba secara fizikal.</div>
  </div></section>
  <section id="importHistoryPanel" class="hidden"><div class="panel"><h2>Sejarah Import &amp; Undo</h2>
   <div class="stats"><div class="stat"><span>JUMLAH KUMPULAN IMPORT</span><strong id="importBatchCount">0</strong></div><div class="stat"><span>KUMPULAN AKTIF</span><strong id="activeImportCount">0</strong></div><div class="stat"><span>FUNGSI UNDO</span><strong>ON</strong></div></div>
@@ -570,37 +577,54 @@ $('resetClosureBtn').onclick=()=>{resetClosureForm();$('closureMessage').classNa
 $('schedulePrevMonth').onclick=()=>{scheduleDate.setMonth(scheduleDate.getMonth()-1);renderRoomSchedule();};
 $('scheduleNextMonth').onclick=()=>{scheduleDate.setMonth(scheduleDate.getMonth()+1);renderRoomSchedule();};
 function renderHistory(){
- const today=iso(new Date());
- const records=bookings.filter(x=>{
-  const id=String(x.guestId||'').trim();
-  return id&&x.in&&x.in<=today;
- });
- const guestMap=new Map();
- records.forEach(x=>{
+ const today=malaysiaTodayISO();
+ const records=bookings.filter(x=>String(x.guestId||'').trim()&&x.in);
+ const historicalRecords=records.filter(x=>x.in<=today);
+ const upcomingRecords=records.filter(x=>x.in>today);
+ const historicalGuestMap=new Map();
+ historicalRecords.forEach(x=>{
   const id=String(x.guestId||'').trim().toUpperCase();
-  if(!guestMap.has(id))guestMap.set(id,{name:x.name||'',dates:new Set()});
-  const guest=guestMap.get(id);
+  if(!historicalGuestMap.has(id))historicalGuestMap.set(id,{name:x.name||'',dates:new Set()});
+  const guest=historicalGuestMap.get(id);
   if(x.name)guest.name=x.name;
   guest.dates.add(x.in);
  });
- const guests=[...guestMap.values()];
- $('guestCount').textContent=guestMap.size;
- $('repeatCount').textContent=guests.filter(g=>g.dates.size>1).length;
- $('stayCount').textContent=guests.reduce((n,g)=>n+g.dates.size,0);
+ const historicalGuests=[...historicalGuestMap.values()];
+ const upcomingGuestIds=new Set(upcomingRecords.map(x=>String(x.guestId||'').trim().toUpperCase()));
+ $('guestCount').textContent=historicalGuestMap.size;
+ $('repeatCount').textContent=historicalGuests.filter(g=>g.dates.size>1).length;
+ $('stayCount').textContent=historicalGuests.reduce((n,g)=>n+g.dates.size,0);
+ $('upcomingGuestCount').textContent=upcomingGuestIds.size;
+ $('upcomingRoomCount').textContent=upcomingRecords.length;
  const q=String($('historySearch').value||'').trim().toUpperCase();
- const filtered=records.filter(x=>{
+ const searched=records.filter(x=>{
   const id=String(x.guestId||'').trim().toUpperCase();
   const name=String(x.name||'').trim().toUpperCase();
   return !q||id.includes(q)||name.includes(q);
- }).sort((a,b)=>b.in.localeCompare(a.in)||String(a.guestId||'').localeCompare(String(b.guestId||''))||String(a.room||'').localeCompare(String(b.room||'')));
+ });
+ const filter=$('historyStatusFilter').value;
+ const filtered=searched.filter(x=>filter==='upcoming'?x.in>today:filter==='current'?x.in<=today:true);
+ filtered.sort((a,b)=>{
+  const aUpcoming=a.in>today,bUpcoming=b.in>today;
+  if(a.in===today&&b.in!==today)return -1;
+  if(b.in===today&&a.in!==today)return 1;
+  if(aUpcoming&&bUpcoming)return a.in.localeCompare(b.in)||String(a.guestId||'').localeCompare(String(b.guestId||''))||String(a.room||'').localeCompare(String(b.room||''));
+  if(aUpcoming!==bUpcoming)return aUpcoming?-1:1;
+  return b.in.localeCompare(a.in)||String(a.guestId||'').localeCompare(String(b.guestId||''))||String(a.room||'').localeCompare(String(b.room||''));
+ });
  const nightsBetween=(start,end)=>{const a=Date.parse(String(start||'')+'T00:00:00Z'),b=Date.parse(String(end||'')+'T00:00:00Z');return Number.isFinite(a)&&Number.isFinite(b)&&b>a?Math.round((b-a)/86400000):0;};
+ const historicalSearch=searched.filter(x=>x.in<=today);
  const stayPeriods=new Map();
- filtered.forEach(x=>{const guestId=String(x.guestId||'').trim().toUpperCase();const periodKey=x.bookingGroupId?'group:'+x.bookingGroupId:'dates:'+x.in+'|'+x.out;const key=guestId+'|'+periodKey;if(!stayPeriods.has(key))stayPeriods.set(key,{in:x.in,out:x.out});});
+ historicalSearch.forEach(x=>{const guestId=String(x.guestId||'').trim().toUpperCase();const periodKey=x.bookingGroupId?'group:'+x.bookingGroupId:'dates:'+x.in+'|'+x.out;const key=guestId+'|'+periodKey;if(!stayPeriods.has(key))stayPeriods.set(key,{in:x.in,out:x.out});});
  const totalNights=[...stayPeriods.values()].reduce((sum,stay)=>sum+nightsBetween(stay.in,stay.out),0);
  $('historyNightCount').textContent=totalNights;
- $('historyRows').innerHTML=filtered.length?filtered.map(x=>'<tr><td><b>'+safe(String(x.guestId||'').trim().toUpperCase())+'</b></td><td>'+safe(x.name||'—')+'</td><td><b>'+fmt(x.in)+'</b></td><td>'+fmt(x.out)+'</td><td><b>'+nightsBetween(x.in,x.out)+'</b></td><td>'+safe(x.type||'—')+'</td><td><b>'+safe(x.room||'—')+'</b></td></tr>').join(''):'<tr><td colspan="7" class="empty">'+(q?'Tiada rekod penginapan ditemui untuk carian tersebut.':'Belum ada rekod penginapan.')+'</td></tr>';
+ $('historyRows').innerHTML=filtered.length?filtered.map(x=>{
+  const status=x.in>today?'<span class="history-status upcoming">AKAN DATANG</span>':x.in===today?'<span class="history-status today">CHECK-IN HARI INI</span>':'<span class="history-status previous">TARIKH LEPAS</span>';
+  return '<tr><td><b>'+safe(String(x.guestId||'').trim().toUpperCase())+'</b></td><td>'+safe(x.name||'—')+'</td><td>'+status+'</td><td><b>'+fmt(x.in)+'</b></td><td>'+fmt(x.out)+'</td><td><b>'+nightsBetween(x.in,x.out)+'</b></td><td>'+safe(x.type||'—')+'</td><td><b>'+safe(x.room||'—')+'</b></td></tr>';
+ }).join(''):'<tr><td colspan="8" class="empty">'+(q?'Tiada rekod ditemui untuk carian tersebut.':'Tiada rekod untuk tapisan ini.')+'</td></tr>';
 }
 $('historySearch').addEventListener('input',renderHistory);
+$('historyStatusFilter').addEventListener('change',renderHistory);
 function renderImportBatches(){
  const rows=[...importBatches].sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)));
  $('importBatchCount').textContent=rows.length;
