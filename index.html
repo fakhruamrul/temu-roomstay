@@ -25,9 +25,6 @@
 .today-room-checkout{font-size:10px;color:var(--muted);text-align:right;white-space:nowrap}
 .today-arrival-tag{display:inline-block;margin-top:9px;padding:4px 8px;border-radius:20px;background:#f5ebd4;color:#75551b;font-size:10px;font-weight:800;letter-spacing:.3px}
 .today-status-note{margin-top:15px}
-.today-payment-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.today-payment-btn{font-size:11px;padding:9px 12px;white-space:normal;text-align:left;line-height:1.35}
-@media(max-width:560px){.today-payment-actions{flex-direction:column}.today-payment-btn{width:100%;text-align:center}}
 @media(max-width:700px){.today-arrivals-grid{grid-template-columns:1fr}}
 @media(max-width:560px){.today-summary{grid-template-columns:1fr 1fr}.today-summary .stat:last-child{grid-column:1/-1}.today-room-line{align-items:flex-start}}
 
@@ -1189,15 +1186,10 @@ function renderTodayStatus(){
   return guestList.length?guestList.map(guest=>{
    const rooms=[...guest.rooms].sort((a,b)=>String(a.room||'').localeCompare(String(b.room||'')));
    const roomHtml=rooms.map(room=>'<div class="today-room-line"><div><span class="today-room-name">'+safe(room.room||'—')+'</span><span class="today-room-type">'+safe(room.type||'—')+'</span></div><span class="today-room-checkout">'+dateLabelText+'<br><b>'+fmt(room[dateField])+'</b></span></div>').join('');
-   const paymentGroups=new Map();
-   rooms.forEach(room=>{const key=room.bookingGroupId||room.id;if(!paymentGroups.has(key))paymentGroups.set(key,[]);paymentGroups.get(key).push(room);});
-   const paymentActions=tagClass==='arrival'?[...paymentGroups.entries()].map(([key,groupRows])=>'<button class="btn gold today-payment-btn" type="button" data-today-payment-key="'+safe(String(key))+'">REKOD BAYARAN · '+safe(groupRows.map(r=>r.room||'—').join(', '))+'</button>').join(''):'';
-   const paymentActionHtml=paymentActions?'<div class="today-payment-actions">'+paymentActions+'</div>':'';
-   return '<article class="today-guest-card"><div class="today-guest-head"><div class="today-guest-name">'+safe(guest.name||'—')+'</div><div class="today-guest-id">'+safe(guest.guestId||'TIADA ID')+'</div></div><div class="today-room-list">'+roomHtml+'</div><span class="today-arrival-tag '+tagClass+'">'+rooms.length+' BILIK · '+tagText+'</span>'+paymentActionHtml+'</article>';
+   return '<article class="today-guest-card"><div class="today-guest-head"><div class="today-guest-name">'+safe(guest.name||'—')+'</div><div class="today-guest-id">'+safe(guest.guestId||'TIADA ID')+'</div></div><div class="today-room-list">'+roomHtml+'</div><span class="today-arrival-tag '+tagClass+'">'+rooms.length+' BILIK · '+tagText+'</span></article>';
   }).join(''):'<div class="empty" style="grid-column:1/-1">'+emptyText+'</div>';
  };
  $('todayArrivals').innerHTML=renderGuestCards(arrivalGuests,'Tiada tempahan dengan tarikh check-in hari ini.','out','Check-out','arrival','CHECK-IN HARI INI');
- $('todayArrivals').querySelectorAll('[data-today-payment-key]').forEach(button=>button.addEventListener('click',()=>openPaymentModal(button.dataset.todayPaymentKey)));
  $('todayDepartures').innerHTML=renderGuestCards(departureGuests,'Tiada tempahan dengan tarikh check-out hari ini.','in','Check-in','checkout','CHECK-OUT HARI INI');
 }
 function renderAvailability(){
