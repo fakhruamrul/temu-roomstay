@@ -699,6 +699,13 @@ $('closePaymentModal').addEventListener('click',closePaymentModal);
 $('paymentModal').addEventListener('click',e=>{if(e.target===$('paymentModal'))closePaymentModal();});
 $('showPaymentHistoryBtn').addEventListener('click',()=>{if(currentPaymentKey)openPaymentModal(currentPaymentKey,'history');});
 $('recordAnotherPaymentBtn').addEventListener('click',()=>{if(currentPaymentKey)openPaymentModal(currentPaymentKey,'record');});
+$('paymentType').addEventListener('change',()=>{
+ if($('paymentType').value!=='balance'||!currentPaymentKey)return;
+ const group=groupBookingRows(bookings).find(g=>g.key===currentPaymentKey);
+ if(!group)return;
+ const summary=paymentSummaryForBooking(group);
+ if(summary.balance!==null)$('paymentAmount').value=summary.balance>0?Number(summary.balance).toFixed(2):'0.00';
+});
 $('paymentForm').addEventListener('submit',async e=>{
  e.preventDefault();
  if(!currentPaymentKey)return;
