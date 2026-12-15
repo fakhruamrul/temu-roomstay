@@ -255,6 +255,7 @@ input,select{max-width:100%}
 .payment-status.partial{background:#f5ebd4;color:#75551b}
 .payment-status.paid{background:#e8f1eb;color:#194b35}
 .payment-status.incomplete{background:#edf1ed;color:#52635a}
+.payment-status.overpaid{background:#fae9e7;color:#842f2a}
 .payment-history-table{min-width:620px}
 .payment-voided{color:var(--muted);text-decoration:line-through}
 @media(max-width:560px){.payment-dialog{padding:14px}.payment-summary-grid{grid-template-columns:1fr 1fr}.payment-summary-grid .payment-summary-card:last-child{grid-column:1/-1}}
@@ -626,7 +627,7 @@ supabase.auth.onAuthStateChange((event)=>{if(event==='SIGNED_OUT'){currentUser=n
 (async()=>{const {data}=await supabase.auth.getSession();if(data.session?.user){currentUser=data.session.user;try{await ensureAdmin(currentUser);showApp();await loadBookings();}catch(err){message('loginMessage',friendlyError(err),'error');await supabase.auth.signOut();}}else showLogin();})();
 
 $('addRoomBtn').onclick=()=>{if(!editingId)addRoomRow();};
-$('saveBtn').onclick=async()=>{try{const p=payloadFromForm(),rooms=getRoomEntries(),discount=Number($('discountAmount').value||0);validate(p,rooms,discount);$('saveBtn').disabled=true;const existingRows=editingId?bookings.filter(b=>(b.bookingGroupId||b.id)===editingId).sort((a,b)=>String(a.room).localeCompare(String(b.room))):[];if(editingId&&!existingRows.length)throw new Error('Rekod tempahan untuk diedit tidak ditemui.');const groupId=existingRows[0]?.bookingGroupId||crypto.randomUUID();if(editingId){for(let i=0;i<rooms.length;i++){const room=rooms[i];const rowPayload={...p,...room,sale_amount:Number(room.sale_amount),booking_group_id:groupId,discount_amount:discount};if(existingRows[i]){const {error}=await supabase.from('bookings').update(rowPayload).eq('id',existingRows[i].id);if(error)throw error;}else{const {error}=await supabase.from('bookings').insert(rowPayload);if(error)throw error;}}if(existingRows.length>rooms.length){const extraIds=existingRows.slice(rooms.length).map(x=>x.id);const {error}=await supabase.from('bookings').delete().in('id',extraIds);if(error)throw error;}}else{const rows=rooms.map(room=>({...p,...room,sale_amount:Number(room.sale_amount),booking_group_id:groupId,discount_amount:discount}));const {error}=await supabase.from('bookings').insert(rows);if(error)throw error;}await loadBookings();resetForm();message('appMessage',rooms.length>1?'Tempahan berjaya disimpan untuk '+rooms.length+' bilik. Diskaun dikenakan sekali untuk keseluruhan tempahan.':'Tempahan berjaya disimpan.','ok');}catch(err){message('appMessage',friendlyError(err),'error');}finally{$('saveBtn').disabled=false;}};
+$('saveBtn').onclick=async()=>{try{const p=payloadFromForm(),rooms=getRoomEntries(),discount=Number($('discountAmount').value||0);validate(p,rooms,discount);$('saveBtn').disabled=true;const existingRows=editingId?bookings.filter(b=>(b.bookingGroupId||b.id)===editingId).sort((a,b)=>String(a.room).localeCompare(String(b.room))):[];if(editingId&&!existingRows.length)throw new Error('Rekod tempahan untuk diedit tidak ditemui.');const groupId=existingRows[0]?.bookingGroupId||(editingId&&existingRows[0]?existingRows[0].id:crypto.randomUUID());if(editingId){for(let i=0;i<rooms.length;i++){const room=rooms[i];const rowPayload={...p,...room,sale_amount:Number(room.sale_amount),booking_group_id:groupId,discount_amount:discount};if(existingRows[i]){const {error}=await supabase.from('bookings').update(rowPayload).eq('id',existingRows[i].id);if(error)throw error;}else{const {error}=await supabase.from('bookings').insert(rowPayload);if(error)throw error;}}if(existingRows.length>rooms.length){const extraIds=existingRows.slice(rooms.length).map(x=>x.id);const {error}=await supabase.from('bookings').delete().in('id',extraIds);if(error)throw error;}}else{const rows=rooms.map(room=>({...p,...room,sale_amount:Number(room.sale_amount),booking_group_id:groupId,discount_amount:discount}));const {error}=await supabase.from('bookings').insert(rows);if(error)throw error;}await loadBookings();resetForm();message('appMessage',rooms.length>1?'Tempahan berjaya disimpan untuk '+rooms.length+' bilik. Diskaun dikenakan sekali untuk keseluruhan tempahan.':'Tempahan berjaya disimpan.','ok');}catch(err){message('appMessage',friendlyError(err),'error');}finally{$('saveBtn').disabled=false;}};
 $('availabilityCheckin').value=iso(new Date());
 const availabilityTomorrow=new Date();availabilityTomorrow.setDate(availabilityTomorrow.getDate()+1);
 $('availabilityCheckout').value=iso(availabilityTomorrow);
@@ -646,7 +647,7 @@ function paymentSummaryForBooking(group){
  const due=group.hasMissing?null:Math.max(0,Number(group.net||0));
  const balance=due===null?null:Math.max(0,due-paid);
  const overpaid=due===null?0:Math.max(0,paid-due);
- const status=due===null?'incomplete':balance<=0.005?'paid':paid>0?'partial':'unpaid';
+ const status=due===null?'incomplete':paid-due>0.005?'overpaid':balance<=0.005?'paid':paid>0?'partial':'unpaid';
  return {transactions,active,paid,due,balance,overpaid,status};
 }
 function paymentTypeLabel(value){return ({deposit:'Deposit',additional:'Bayaran tambahan',balance:'Bayaran baki / penuh'})[value]||'Bayaran';}
@@ -668,7 +669,7 @@ function openPaymentModal(key,mode='record'){
  $('paymentBookingInfo').textContent=group.rows[0].name+' · '+group.rows.map(r=>r.room).join(', ')+' · '+fmt(group.rows[0].in)+' – '+fmt(group.rows[0].out);
  $('paymentDueAmount').textContent=group.hasMissing?'Belum lengkap':money(summary.due);
  $('paymentPaidAmount').textContent=money(summary.paid);
- $('paymentBalanceAmount').textContent=summary.balance===null?'—':money(summary.balance);
+ $('paymentBalanceAmount').textContent=summary.balance===null?'—':summary.overpaid>0.005?'Lebihan '+money(summary.overpaid):money(summary.balance);
  $('paymentModalTitle').textContent=mode==='history'?'Sejarah Bayaran':'Rekod Bayaran';
  $('paymentModalMessage').textContent='';$('paymentModalMessage').className='message';
  $('paymentFormWrap').classList.toggle('hidden',mode!=='record');
@@ -757,8 +758,8 @@ function renderBookings(){
  $('bookingRows').innerHTML=rows.length?rows.map(({group:g,payment:p})=>{
   const x=g.rows[0];
   const roomText=g.rows.map(r=>safe(r.type)+'<br><b>'+safe(r.room)+'</b>').join('<hr style="border:0;border-top:1px solid var(--line);margin:5px 0">');
-  const statusLabel=p.status==='paid'?'SELESAI BAYAR':p.status==='partial'?'SEBAHAGIAN':p.status==='unpaid'?'BELUM BAYAR':'HARGA BELUM LENGKAP';
-  const statusClass=p.status==='paid'?'paid':p.status==='partial'?'partial':p.status==='unpaid'?'unpaid':'incomplete';
+  const statusLabel=p.status==='paid'?'SELESAI BAYAR':p.status==='partial'?'SEBAHAGIAN':p.status==='unpaid'?'BELUM BAYAR':p.status==='overpaid'?'LEBIHAN BAYAR':'HARGA BELUM LENGKAP';
+  const statusClass=p.status==='paid'?'paid':p.status==='partial'?'partial':p.status==='unpaid'?'unpaid':p.status==='overpaid'?'overpaid':'incomplete';
   const salesText=(g.hasMissing?'<b>Harga belum lengkap</b>':'<b>Jumlah: '+money(g.net)+'</b><br><small>Asal: '+money(g.gross)+'</small>'+(g.discount>0?'<br><small>Diskaun: −'+money(g.discount)+'</small>':''))+
    '<hr style="border:0;border-top:1px solid var(--line);margin:5px 0"><small>Dibayar: '+money(p.paid)+'</small><br><small>Baki: '+(p.balance===null?'—':money(p.balance))+'</small><br><span class="payment-status '+statusClass+'">'+statusLabel+'</span><br><small>'+fmt(x.saleDate)+'</small>';
   const paymentButton=!g.hasMissing&&p.balance>0.005?'<button class="btn gold" type="button" onclick="openPaymentModal(\''+safe(g.key)+'\',\'record\')">Rekod Bayaran</button>':'';
@@ -1106,6 +1107,8 @@ function renderImportBatches(){
 window.undoImportBatch=async id=>{
  const batch=importBatches.find(x=>x.id===id);
  if(!batch||batch.status!=='completed'||!batch.importedCount)return;
+ const importedKeys=new Set(bookings.filter(x=>x.importBatchId===id).map(x=>x.bookingGroupId||x.id));
+ if(bookingPayments.some(p=>importedKeys.has(p.bookingKey))){message('importBatchMessage','Undo disekat kerana batch ini mempunyai sejarah bayaran. Rekod transaksi perlu dikekalkan.','error');return;}
  const proceed=confirm('UNDO IMPORT: '+batch.name+'\n\nSemua rekod booking dalam kumpulan ini akan dipadam ('+batch.importedCount+' rekod asal). Rekod booking lain tidak akan disentuh. Rekod yang telah diedit selepas import tetapi masih dalam batch ini juga akan dipadam. Teruskan?');
  if(!proceed)return;
  try{
