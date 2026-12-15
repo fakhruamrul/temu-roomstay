@@ -167,6 +167,24 @@ input,select{max-width:100%}
  html{scroll-behavior:auto}
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* COLLAPSIBLE ROOM CLOSURE MANAGEMENT */
+.closure-management{margin:14px 0 18px}
+.closure-toggle{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:54px;padding:12px 15px;border:1px solid var(--line);border-radius:10px;background:#fbfaf6;color:var(--green);font:inherit;font-weight:800;text-align:left;cursor:pointer}
+.closure-toggle-main{display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-width:0}
+.closure-summary-badge{display:inline-flex;align-items:center;border-radius:20px;background:#f5ebd4;color:#75551b;padding:5px 9px;font-size:10px;font-weight:800;letter-spacing:.25px}
+.closure-toggle-icon{display:grid;place-items:center;width:28px;height:28px;flex:0 0 28px;border-radius:50%;background:#edf1ed;color:var(--green);font-size:20px;line-height:1}
+.closure-management .room-blocking-card{margin:10px 0 18px}
+.closure-list-heading{margin-top:20px}
+.closure-list-toggle{display:inline-flex;align-items:center;gap:9px;white-space:nowrap;font-size:11px}
+.closure-list-toggle span:last-child{font-size:16px;line-height:1}
+@media(max-width:560px){
+ .closure-toggle{align-items:flex-start;padding:11px 12px}
+ .closure-toggle-main{align-items:flex-start;flex-direction:column;gap:6px}
+ .closure-summary-badge{font-size:9px}
+ .closure-list-heading{align-items:flex-start}
+ .closure-list-toggle{width:100%;justify-content:center}
+}
 </style>
 </head>
 <body>
@@ -356,20 +374,29 @@ input,select{max-width:100%}
     <div><h2 style="margin:0">Jadual Bilik Bulanan</h2><div class="note">Nama guest dipaparkan mengikut bilik dan tempoh penginapan (check-in termasuk, checkout tidak termasuk).</div></div>
     <div class="actions" style="margin:0;align-items:center"><button class="btn light" id="schedulePrevMonth">‹ Bulan lepas</button><span class="month-label" id="scheduleMonthLabel"></span><button class="btn light" id="scheduleNextMonth">Bulan depan ›</button></div>
    </div>
-   <div class="room-blocking-card">
-    <div class="toolbar"><div><h2 style="margin:0">Pengurusan Tutup Bilik</h2><div class="note">Tutup bilik untuk maintenance, kelengkapan tidak mencukupi atau kegunaan dalaman.</div></div><span class="block-tag">ROOM BLOCKING</span></div>
-    <div id="closureMessage" class="message"></div>
-    <div class="grid-form">
-     <div><label for="closureRoom">BILIK</label><select id="closureRoom"><option value="">Pilih bilik</option><option>BILIK 1</option><option>BILIK 2</option><option>BILIK 3</option><option>BILIK 4</option><option>BILIK 5</option><option>BILIK 6</option><option>BILIK 7</option><option>BILIK 8</option></select></div>
-     <div><label for="closureStart">TARIKH MULA TUTUP</label><input id="closureStart" type="date"></div>
-     <div><label for="closureEnd">TARIKH AKHIR TUTUP</label><input id="closureEnd" type="date"></div>
-     <div><label for="closureReason">SEBAB PENUTUPAN</label><select id="closureReason"><option value="Maintenance">Maintenance</option><option value="Kelengkapan tidak mencukupi">Kelengkapan tidak mencukupi</option><option value="Pembersihan / Deep Cleaning">Pembersihan / Deep Cleaning</option><option value="Kerosakan bilik">Kerosakan bilik</option><option value="Kegunaan dalaman">Kegunaan dalaman</option><option value="Lain-lain">Lain-lain</option></select></div>
-     <div style="grid-column:1/-1"><label for="closureNotes">CATATAN TAMBAHAN</label><input id="closureNotes" placeholder="Contoh: Aircond rosak, menunggu alat ganti"></div>
+   <div class="closure-management">
+    <button class="closure-toggle" id="toggleClosureManagement" type="button" aria-expanded="false" aria-controls="closureManagementContent">
+     <span class="closure-toggle-main"><span>Pengurusan Tutup Bilik</span><span class="closure-summary-badge" id="closureSummaryBadge">Mengira penutupan…</span></span>
+     <span class="closure-toggle-icon" id="closureManagementIcon" aria-hidden="true">+</span>
+    </button>
+    <div id="closureManagementContent" class="room-blocking-card hidden">
+     <div class="toolbar"><div><h2 style="margin:0">Pengurusan Tutup Bilik</h2><div class="note">Tutup bilik untuk maintenance, kelengkapan tidak mencukupi atau kegunaan dalaman.</div></div><span class="block-tag">ROOM BLOCKING</span></div>
+     <div id="closureMessage" class="message"></div>
+     <div class="grid-form">
+      <div><label for="closureRoom">BILIK</label><select id="closureRoom"><option value="">Pilih bilik</option><option>BILIK 1</option><option>BILIK 2</option><option>BILIK 3</option><option>BILIK 4</option><option>BILIK 5</option><option>BILIK 6</option><option>BILIK 7</option><option>BILIK 8</option></select></div>
+      <div><label for="closureStart">TARIKH MULA TUTUP</label><input id="closureStart" type="date"></div>
+      <div><label for="closureEnd">TARIKH AKHIR TUTUP</label><input id="closureEnd" type="date"></div>
+      <div><label for="closureReason">SEBAB PENUTUPAN</label><select id="closureReason"><option value="Maintenance">Maintenance</option><option value="Kelengkapan tidak mencukupi">Kelengkapan tidak mencukupi</option><option value="Pembersihan / Deep Cleaning">Pembersihan / Deep Cleaning</option><option value="Kerosakan bilik">Kerosakan bilik</option><option value="Kegunaan dalaman">Kegunaan dalaman</option><option value="Lain-lain">Lain-lain</option></select></div>
+      <div style="grid-column:1/-1"><label for="closureNotes">CATATAN TAMBAHAN</label><input id="closureNotes" placeholder="Contoh: Aircond rosak, menunggu alat ganti"></div>
+     </div>
+     <div class="actions"><button class="btn" id="saveClosureBtn">Simpan Penutupan</button><button class="btn light" id="resetClosureBtn" type="button">Kosongkan</button></div>
+     <div class="note">Tarikh mula dan akhir kedua-duanya dikira sebagai hari tutup. Sistem akan menolak penutupan jika terdapat tempahan pada bilik dan tarikh berkenaan.</div>
+     <div class="toolbar closure-list-heading">
+      <div><h2 style="font-size:16px;margin:0">Senarai Penutupan Bilik</h2><div class="note">Rekod terdahulu, semasa dan akan datang.</div></div>
+      <button class="btn light closure-list-toggle" id="toggleClosureList" type="button" aria-expanded="false" aria-controls="closureListContent"><span>LIHAT SENARAI</span><span id="closureListCount">0 REKOD</span><span id="closureListIcon" aria-hidden="true">+</span></button>
+     </div>
+     <div id="closureListContent" class="table-wrap hidden"><table class="data"><thead><tr><th>Bilik</th><th>Tempoh</th><th>Sebab</th><th>Catatan</th><th>Status</th><th>Tindakan</th></tr></thead><tbody id="closureRows"></tbody></table></div>
     </div>
-    <div class="actions"><button class="btn" id="saveClosureBtn">Simpan Penutupan</button><button class="btn light" id="resetClosureBtn" type="button">Kosongkan</button></div>
-    <div class="note">Tarikh mula dan akhir kedua-duanya dikira sebagai hari tutup. Sistem akan menolak penutupan jika terdapat tempahan pada bilik dan tarikh berkenaan.</div>
-    <div class="toolbar" style="margin-top:20px"><h2 style="font-size:16px;margin:0">Senarai Penutupan Bilik</h2></div>
-    <div class="table-wrap"><table class="data"><thead><tr><th>Bilik</th><th>Tempoh</th><th>Sebab</th><th>Catatan</th><th>Status</th><th>Tindakan</th></tr></thead><tbody id="closureRows"></tbody></table></div>
    </div>
    <div class="room-type-legend" style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:0 0 12px;font-size:12px;font-weight:bold"><span style="display:inline-flex;align-items:center;gap:6px"><i style="width:13px;height:13px;border-radius:3px;background:#173f32;display:inline-block"></i> KING BEDROOM</span><span style="display:inline-flex;align-items:center;gap:6px"><i style="width:13px;height:13px;border-radius:3px;background:#c5a45b;display:inline-block"></i> SUPER SINGLE BEDROOM</span><span style="color:#922f2a">TUTUP = Bilik tidak tersedia</span></div><div class="room-schedule-wrap"><table class="room-schedule"><thead><tr><th>TARIKH</th><th>HARI</th><th class="room-kind-king">BILIK 1<span class="room-kind-label">KING BEDROOM</span></th><th class="room-kind-king">BILIK 2<span class="room-kind-label">KING BEDROOM</span></th><th class="room-kind-king">BILIK 3<span class="room-kind-label">KING BEDROOM</span></th><th class="room-kind-king">BILIK 4<span class="room-kind-label">KING BEDROOM</span></th><th class="room-kind-single">BILIK 5<span class="room-kind-label">SUPER SINGLE</span></th><th class="room-kind-single">BILIK 6<span class="room-kind-label">SUPER SINGLE</span></th><th class="room-kind-single">BILIK 7<span class="room-kind-label">SUPER SINGLE</span></th><th class="room-kind-king">BILIK 8<span class="room-kind-label">KING BEDROOM</span></th></tr></thead><tbody id="roomScheduleRows"></tbody></table></div>
    <div class="note">Jadual ini disegerakkan terus dengan rekod tempahan. Warna petak mengikut jenis bilik; label TUTUP berwarna merah untuk bilik yang tidak tersedia.</div>
@@ -668,16 +695,25 @@ function validateClosure(p){
 function closurePayload(){
  return {room_number:$('closureRoom').value,start_date:$('closureStart').value,end_date:$('closureEnd').value,reason:$('closureReason').value,notes:$('closureNotes').value.trim()||null};
 }
+function renderClosureSummary(){
+ const today=malaysiaTodayISO();
+ const active=closures.filter(c=>c.start<=today&&today<=c.end).length;
+ const upcoming=closures.filter(c=>c.start>today).length;
+ $('closureSummaryBadge').textContent=active||upcoming?active+' AKTIF · '+upcoming+' AKAN DATANG':'TIADA PENUTUPAN AKTIF';
+ $('closureListCount').textContent=closures.length+' REKOD';
+}
 function renderClosures(){
- const today=iso(new Date());
+ const today=malaysiaTodayISO();
  const sorted=[...closures].sort((a,b)=>b.start.localeCompare(a.start));
  $('closureRows').innerHTML=sorted.length?sorted.map(c=>{
   const status=today<c.start?'<span class="closure-status">Akan Datang</span>':today<=c.end?'<span class="closure-status active">Ditutup</span>':'<span class="closure-status ended">Tamat</span>';
   return '<tr><td><b>'+safe(c.room)+'</b></td><td>'+fmt(c.start)+' – '+fmt(c.end)+'</td><td>'+safe(c.reason)+'</td><td>'+safe(c.notes||'—')+'</td><td>'+status+'</td><td><button class="btn light" onclick="editClosure(\''+safe(c.id)+'\')">Edit</button> <button class="btn danger" onclick="reopenRoom(\''+safe(c.id)+'\')">Buka Semula</button></td></tr>';
  }).join(''):'<tr><td colspan="6" class="empty">Belum ada bilik yang ditutup.</td></tr>';
+ renderClosureSummary();
 }
 window.editClosure=id=>{
  const c=closures.find(x=>x.id===id);if(!c)return;
+ openClosureManagement();
  closureEditingId=id;
  $('closureRoom').value=c.room;$('closureStart').value=c.start;$('closureEnd').value=c.end;
  $('closureReason').value=c.reason;$('closureNotes').value=c.notes;
@@ -707,6 +743,26 @@ $('saveClosureBtn').onclick=async()=>{
  finally{$('saveClosureBtn').disabled=false;}
 };
 $('resetClosureBtn').onclick=()=>{resetClosureForm();$('closureMessage').className='message';};
+function openClosureManagement(){
+ $('closureManagementContent').classList.remove('hidden');
+ $('toggleClosureManagement').setAttribute('aria-expanded','true');
+ $('closureManagementIcon').textContent='−';
+}
+$('toggleClosureManagement').onclick=()=>{
+ const button=$('toggleClosureManagement');
+ const open=button.getAttribute('aria-expanded')==='true';
+ button.setAttribute('aria-expanded',String(!open));
+ $('closureManagementContent').classList.toggle('hidden',open);
+ $('closureManagementIcon').textContent=open?'+':'−';
+};
+$('toggleClosureList').onclick=()=>{
+ const button=$('toggleClosureList');
+ const open=button.getAttribute('aria-expanded')==='true';
+ button.setAttribute('aria-expanded',String(!open));
+ $('closureListContent').classList.toggle('hidden',open);
+ $('closureListIcon').textContent=open?'+':'−';
+ button.querySelector('span').textContent=open?'LIHAT SENARAI':'SEMBUNYIKAN SENARAI';
+};
 $('schedulePrevMonth').onclick=()=>{scheduleDate.setMonth(scheduleDate.getMonth()-1);renderRoomSchedule();};
 $('scheduleNextMonth').onclick=()=>{scheduleDate.setMonth(scheduleDate.getMonth()+1);renderRoomSchedule();};
 function renderHistory(){
