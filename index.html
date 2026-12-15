@@ -251,8 +251,17 @@ input,select{max-width:100%}
 <section id="loginView" class="login-wrap">
  <div class="panel"><h2>Admin Login</h2><p class="note">Log masuk menggunakan akaun Admin TEMU ROOMSTAY.</p>
  <div id="loginMessage" class="message"></div>
- <form id="loginForm"><div style="margin-bottom:12px"><label for="email">EMAIL ADMIN</label><input id="email" type="email" autocomplete="username" required placeholder="admin@email.com"></div><div><label for="password">KATA LALUAN</label><input id="password" type="password" autocomplete="current-password" required placeholder="Kata laluan"></div><div class="actions"><button class="btn" id="loginBtn" type="submit">Log Masuk</button></div></form>
+ <form id="loginForm"><div style="margin-bottom:12px"><label for="email">EMAIL ADMIN</label><input id="email" type="email" autocomplete="username" required placeholder="admin@email.com"></div><div><label for="password">KATA LALUAN</label><input id="password" type="password" autocomplete="current-password" required placeholder="Kata laluan"></div><div class="actions"><button class="btn" id="loginBtn" type="submit">Log Masuk</button><button class="btn light" id="forgotPasswordBtn" type="button">Lupa Kata Laluan?</button></div></form>
  <p class="note">Akses pendaftaran awam tidak disediakan. Akaun Admin perlu diwujudkan melalui Supabase Dashboard.</p></div>
+</section>
+<section id="recoveryView" class="login-wrap hidden">
+ <div class="panel"><h2>Tetapkan Kata Laluan Baharu</h2><p class="note">Masukkan kata laluan baharu untuk akaun TEMU ROOMSTAY anda.</p>
+ <div id="recoveryMessage" class="message"></div>
+ <form id="recoveryForm">
+  <div style="margin-bottom:12px"><label for="newPassword">KATA LALUAN BAHARU</label><input id="newPassword" type="password" autocomplete="new-password" minlength="8" required placeholder="Minimum 8 aksara"></div>
+  <div><label for="confirmPassword">SAHKAN KATA LALUAN</label><input id="confirmPassword" type="password" autocomplete="new-password" minlength="8" required placeholder="Masukkan sekali lagi"></div>
+  <div class="actions"><button class="btn" id="savePasswordBtn" type="submit">Simpan Kata Laluan</button><button class="btn light" id="cancelRecoveryBtn" type="button">Batal</button></div>
+ </form></div>
 </section>
 <section id="appView" class="hidden">
  <div id="appMessage" class="message"></div>
@@ -486,9 +495,10 @@ let bookings=[], closures=[], importBatches=[], editingId=null, closureEditingId
 
 function message(id,text,type){const el=$(id);el.textContent=text;el.className='message show '+(type||'ok');}
 function clearMessage(id){const el=$(id);el.textContent='';el.className='message';}
-function showLogin(){ currentUserRole='staff';$('loginView').classList.remove('hidden');$('appView').classList.add('hidden');$('userLine').classList.add('hidden'); }
+function showLogin(){ currentUserRole='staff';$('loginView').classList.remove('hidden');$('recoveryView').classList.add('hidden');$('appView').classList.add('hidden');$('userLine').classList.add('hidden'); }
+function showPasswordRecovery(){ $('loginView').classList.add('hidden');$('appView').classList.add('hidden');$('recoveryView').classList.remove('hidden');$('userLine').classList.add('hidden');clearMessage('recoveryMessage');}
 function showApp(){
- $('loginView').classList.add('hidden');$('appView').classList.remove('hidden');$('userLine').classList.remove('hidden');
+ $('loginView').classList.add('hidden');$('recoveryView').classList.add('hidden');$('appView').classList.remove('hidden');$('userLine').classList.remove('hidden');
  $('userEmail').textContent=(currentUser?.email||'Admin')+(currentUserRole==='owner'?' · OWNER':' · STAFF');
  const owner=currentUserRole==='owner';
  document.querySelectorAll('[data-owner-only="true"]').forEach(el=>el.classList.toggle('hidden',!owner));
@@ -557,8 +567,11 @@ $('discountAmount').addEventListener('input',updateBookingTotalPreview);
 $('saleDate').addEventListener('input',()=>{$('saleDate').dataset.manual='true';});
 
 $('loginForm').addEventListener('submit',async e=>{e.preventDefault();clearMessage('loginMessage');const btn=$('loginBtn');btn.disabled=true;btn.textContent='Sedang log masuk…';try{const {data,error}=await supabase.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error)throw error;currentUser=data.user;await ensureAdmin(currentUser);showApp();await loadBookings();}catch(err){await supabase.auth.signOut();currentUser=null;showLogin();message('loginMessage',friendlyError(err),'error');}finally{btn.disabled=false;btn.textContent='Log Masuk';}});
+$('forgotPasswordBtn').addEventListener('click',async()=>{const email=$('email').value.trim();if(!email){message('loginMessage','Masukkan alamat email dahulu, kemudian tekan Lupa Kata Laluan.','error');$('email').focus();return;}const btn=$('forgotPasswordBtn');btn.disabled=true;btn.textContent='Menghantar…';try{const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:'https://temu-roomstay.vercel.app'});if(error)throw error;message('loginMessage','Jika email ini berdaftar, pautan tetapan semula kata laluan akan dihantar. Semak Inbox dan Spam.','ok');}catch(err){message('loginMessage',friendlyError(err),'error');}finally{btn.disabled=false;btn.textContent='Lupa Kata Laluan?';}});
+$('recoveryForm').addEventListener('submit',async e=>{e.preventDefault();clearMessage('recoveryMessage');const password=$('newPassword').value,confirm=$('confirmPassword').value;if(password.length<8){message('recoveryMessage','Kata laluan mesti sekurang-kurangnya 8 aksara.','error');return;}if(password!==confirm){message('recoveryMessage','Kedua-dua kata laluan tidak sama.','error');return;}const btn=$('savePasswordBtn');btn.disabled=true;btn.textContent='Menyimpan…';try{const {data,error}=await supabase.auth.updateUser({password});if(error)throw error;currentUser=data.user;await ensureAdmin(currentUser);showApp();await loadBookings();message('appMessage','Kata laluan berjaya ditetapkan. Anda sudah log masuk.','ok');}catch(err){message('recoveryMessage',friendlyError(err),'error');}finally{btn.disabled=false;btn.textContent='Simpan Kata Laluan';}});
+$('cancelRecoveryBtn').addEventListener('click',async()=>{await supabase.auth.signOut();currentUser=null;showLogin();});
 $('logoutBtn').onclick=async()=>{await supabase.auth.signOut();currentUser=null;currentUserRole='staff';bookings=[];showLogin();resetForm();};
-supabase.auth.onAuthStateChange((event)=>{if(event==='SIGNED_OUT'){currentUser=null;bookings=[];showLogin();}});
+supabase.auth.onAuthStateChange((event)=>{if(event==='SIGNED_OUT'){currentUser=null;bookings=[];showLogin();}else if(event==='PASSWORD_RECOVERY'){showPasswordRecovery();}});
 (async()=>{const {data}=await supabase.auth.getSession();if(data.session?.user){currentUser=data.session.user;try{await ensureAdmin(currentUser);showApp();await loadBookings();}catch(err){message('loginMessage',friendlyError(err),'error');await supabase.auth.signOut();}}else showLogin();})();
 
 $('addRoomBtn').onclick=()=>{if(!editingId)addRoomRow();};
