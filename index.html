@@ -185,6 +185,25 @@ input,select{max-width:100%}
  .closure-list-heading{align-items:flex-start}
  .closure-list-toggle{width:100%;justify-content:center}
 }
+ 
+/* TODAY VIEW — CHECK-IN & CHECK-OUT */
+.today-overview-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 22px}
+.today-overview-card{min-width:0;padding:16px;border:1px solid var(--line);border-radius:11px;background:#faf9f5}
+.today-overview-card.checkin{border-top:3px solid var(--green)}
+.today-overview-card.checkout{border-top:3px solid var(--gold)}
+.today-overview-title{font-size:11px;font-weight:800;letter-spacing:.55px;color:var(--muted)}
+.today-overview-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+.today-overview-metrics>div{display:flex;flex-direction:column;gap:2px}
+.today-overview-metrics strong{font-size:27px;line-height:1.2;color:var(--green);font-variant-numeric:tabular-nums}
+.today-overview-metrics span{font-size:10px;font-weight:800;letter-spacing:.5px;color:var(--muted)}
+.today-overview-foot{margin-top:10px;padding-top:8px;border-top:1px solid var(--line);font-size:10px;color:var(--muted)}
+.today-checkout-heading{margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}
+.today-arrival-tag.checkout{background:#f5ebd4;color:#75551b}
+@media(max-width:560px){
+ .today-overview-grid{grid-template-columns:1fr;gap:9px}
+ .today-overview-card{padding:13px}
+ .today-overview-metrics strong{font-size:24px}
+}
 </style>
 </head>
 <body>
@@ -206,15 +225,24 @@ input,select{max-width:100%}
      <div><h2 style="margin:0">Status Hari Ini</h2><div class="note" id="todayStatusDate">Senarai guest yang dijadualkan check-in hari ini.</div></div>
      <button class="btn light" id="todayRefreshBtn" type="button">MUAT SEMULA</button>
     </div>
-    <div class="stats today-summary">
-     <div class="stat"><span>GUEST CHECK-IN HARI INI</span><strong id="todayGuestCount">0</strong></div>
-     <div class="stat"><span>JUMLAH BILIK CHECK-IN</span><strong id="todayRoomCount">0</strong></div>
-     <div class="stat"><span>PECAHAN JENIS BILIK</span><strong id="todayRoomMix">0 / 0</strong><small class="today-stat-foot">King Bedroom / Super Single</small></div>
+    <div class="today-overview-grid">
+     <div class="today-overview-card checkin">
+      <div class="today-overview-title">GUEST CHECK-IN HARI INI</div>
+      <div class="today-overview-metrics"><div><strong id="todayGuestCount">0</strong><span>GUEST</span></div><div><strong id="todayRoomCount">0</strong><span>BILIK</span></div></div>
+      <div class="today-overview-foot" id="todayRoomMix">King Bedroom: 0 · Super Single: 0</div>
+     </div>
+     <div class="today-overview-card checkout">
+      <div class="today-overview-title">GUEST CHECK-OUT HARI INI</div>
+      <div class="today-overview-metrics"><div><strong id="todayCheckoutGuestCount">0</strong><span>GUEST</span></div><div><strong id="todayCheckoutRoomCount">0</strong><span>BILIK</span></div></div>
+      <div class="today-overview-foot" id="todayCheckoutRoomMix">King Bedroom: 0 · Super Single: 0</div>
+     </div>
     </div>
-    <div class="toolbar today-list-heading"><div><h2 style="margin:0">Senarai Guest</h2><div class="note">Setiap guest dipaparkan sekali, bersama semua bilik di bawah Guest ID yang sama.</div></div></div>
+    <div class="toolbar today-list-heading"><div><h2 style="margin:0">Senarai Guest Check-In</h2><div class="note">Guest yang dijadualkan masuk hari ini, bersama semua bilik di bawah Guest ID yang sama.</div></div></div>
     <div id="todayArrivals" class="today-arrivals-grid"><div class="empty">Memuatkan rekod check-in…</div></div>
+    <div class="toolbar today-list-heading today-checkout-heading"><div><h2 style="margin:0">Senarai Guest Check-Out</h2><div class="note">Guest yang dijadualkan keluar hari ini, bersama tarikh check-in dan maklumat bilik.</div></div></div>
+    <div id="todayDepartures" class="today-arrivals-grid"><div class="empty">Memuatkan rekod check-out…</div></div>
     <div id="todayStatusMessage" class="message"></div>
-    <div class="note today-status-note">Paparan ini berdasarkan tarikh check-in dalam rekod tempahan. Ia bukan pengesahan bahawa guest telah tiba atau selesai check-in secara fizikal.</div>
+    <div class="note today-status-note">Paparan check-in dan check-out berdasarkan tarikh dalam rekod tempahan (waktu Malaysia). Ia bukan pengesahan bahawa guest telah tiba atau keluar secara fizikal.</div>
    </div>
   </section>
  <section id="availabilityPanel" class="hidden">
@@ -868,28 +896,40 @@ function renderTodayStatus(){
  const dateLabel=new Intl.DateTimeFormat('ms-MY',{day:'2-digit',month:'long',year:'numeric',timeZone:'UTC'}).format(date);
  $('todayStatusDate').textContent=weekday+' · '+dateLabel;
  const arrivals=bookings.filter(x=>x.in===today);
- const guests=new Map();
- arrivals.forEach(x=>{
-  const guestId=String(x.guestId||'').trim().toUpperCase();
-  const guestName=String(x.name||'').trim();
-  const key=guestId?'id:'+guestId:'name:'+guestName.toUpperCase();
-  if(!guests.has(key))guests.set(key,{guestId, name:guestName, rooms:[]});
-  const guest=guests.get(key);
-  if(!guest.name&&guestName)guest.name=guestName;
-  guest.rooms.push(x);
- });
- const guestList=[...guests.values()].sort((a,b)=>a.name.localeCompare(b.name,'ms'));
- const roomCount=arrivals.length;
- const kingCount=arrivals.filter(x=>x.type==='King Bedroom').length;
- const singleCount=arrivals.filter(x=>x.type==='Super Single Bedroom').length;
- $('todayGuestCount').textContent=guestList.length;
- $('todayRoomCount').textContent=roomCount;
- $('todayRoomMix').textContent=kingCount+' / '+singleCount;
- $('todayArrivals').innerHTML=guestList.length?guestList.map(guest=>{
-  const rooms=[...guest.rooms].sort((a,b)=>String(a.room||'').localeCompare(String(b.room||'')));
-  const roomHtml=rooms.map(room=>'<div class="today-room-line"><div><span class="today-room-name">'+safe(room.room||'—')+'</span><span class="today-room-type">'+safe(room.type||'—')+'</span></div><span class="today-room-checkout">Check-out<br><b>'+fmt(room.out)+'</b></span></div>').join('');
-  return '<article class="today-guest-card"><div class="today-guest-head"><div class="today-guest-name">'+safe(guest.name||'—')+'</div><div class="today-guest-id">'+safe(guest.guestId||'TIADA ID')+'</div></div><div class="today-room-list">'+roomHtml+'</div><span class="today-arrival-tag">'+rooms.length+' BILIK · CHECK-IN HARI INI</span></article>';
- }).join(''):'<div class="empty" style="grid-column:1/-1">Tiada tempahan dengan tarikh check-in hari ini.</div>';
+ const departures=bookings.filter(x=>x.out===today);
+ const groupByGuest=rows=>{
+  const groups=new Map();
+  rows.forEach(x=>{
+   const guestId=String(x.guestId||'').trim().toUpperCase();
+   const guestName=String(x.name||'').trim();
+   const key=guestId?'id:'+guestId:'name:'+guestName.toUpperCase();
+   if(!groups.has(key))groups.set(key,{guestId,name:guestName,rooms:[]});
+   const guest=groups.get(key);
+   if(!guest.name&&guestName)guest.name=guestName;
+   guest.rooms.push(x);
+  });
+  return [...groups.values()].sort((a,b)=>a.name.localeCompare(b.name,'ms'));
+ };
+ const arrivalGuests=groupByGuest(arrivals);
+ const departureGuests=groupByGuest(departures);
+ const updateSummary=(guestList,rows,guestId,roomId,mixId)=>{
+  $(guestId).textContent=guestList.length;
+  $(roomId).textContent=rows.length;
+  const king=rows.filter(x=>x.type==='King Bedroom').length;
+  const single=rows.filter(x=>x.type==='Super Single Bedroom').length;
+  $(mixId).textContent='King Bedroom: '+king+' · Super Single: '+single;
+ };
+ updateSummary(arrivalGuests,arrivals,'todayGuestCount','todayRoomCount','todayRoomMix');
+ updateSummary(departureGuests,departures,'todayCheckoutGuestCount','todayCheckoutRoomCount','todayCheckoutRoomMix');
+ const renderGuestCards=(guestList,emptyText,dateField,dateLabelText,tagClass,tagText)=>{
+  return guestList.length?guestList.map(guest=>{
+   const rooms=[...guest.rooms].sort((a,b)=>String(a.room||'').localeCompare(String(b.room||'')));
+   const roomHtml=rooms.map(room=>'<div class="today-room-line"><div><span class="today-room-name">'+safe(room.room||'—')+'</span><span class="today-room-type">'+safe(room.type||'—')+'</span></div><span class="today-room-checkout">'+dateLabelText+'<br><b>'+fmt(room[dateField])+'</b></span></div>').join('');
+   return '<article class="today-guest-card"><div class="today-guest-head"><div class="today-guest-name">'+safe(guest.name||'—')+'</div><div class="today-guest-id">'+safe(guest.guestId||'TIADA ID')+'</div></div><div class="today-room-list">'+roomHtml+'</div><span class="today-arrival-tag '+tagClass+'">'+rooms.length+' BILIK · '+tagText+'</span></article>';
+  }).join(''):'<div class="empty" style="grid-column:1/-1">'+emptyText+'</div>';
+ };
+ $('todayArrivals').innerHTML=renderGuestCards(arrivalGuests,'Tiada tempahan dengan tarikh check-in hari ini.','out','Check-out','arrival','CHECK-IN HARI INI');
+ $('todayDepartures').innerHTML=renderGuestCards(departureGuests,'Tiada tempahan dengan tarikh check-out hari ini.','in','Check-in','checkout','CHECK-OUT HARI INI');
 }
 function renderAvailability(){
  if(!availabilityRange)return;
