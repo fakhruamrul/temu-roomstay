@@ -244,7 +244,7 @@ input,select{max-width:100%}
 </section>
 <section id="appView" class="hidden">
  <div id="appMessage" class="message"></div>
- <div class="tabs"><button class="tab active" data-tab="todayStatusPanel">Status Hari Ini</button><button class="tab" data-tab="availabilityPanel">Semak Kekosongan</button><button class="tab" data-tab="bookingPanel">Tempahan &amp; Kalendar</button><button class="tab" data-tab="roomSchedulePanel">Jadual Bilik</button><button class="tab" data-tab="historyPanel">Guest History</button><button class="tab" data-tab="dashboardPanel">Dashboard Bulanan</button><button class="tab" data-tab="annualDashboardPanel">Dashboard Tahunan</button><button class="tab" data-tab="importHistoryPanel">Import &amp; Undo</button></div>
+ <div class="tabs"><button class="tab active" data-tab="todayStatusPanel">Status Hari Ini</button><button class="tab" data-tab="availabilityPanel">Semak Kekosongan</button><button class="tab" data-tab="bookingPanel">Tempahan &amp; Kalendar</button><button class="tab" data-tab="roomSchedulePanel">Jadual Bilik</button><button class="tab" data-tab="historyPanel">Guest History</button><button class="tab hidden" data-owner-only="true" data-tab="dashboardPanel">Dashboard Bulanan</button><button class="tab hidden" data-owner-only="true" data-tab="annualDashboardPanel">Dashboard Tahunan</button><button class="tab" data-tab="importHistoryPanel">Import &amp; Undo</button></div>
 
   <section id="todayStatusPanel">
    <div class="panel">
@@ -470,12 +470,20 @@ const pad = n => String(n).padStart(2,'0');
 const iso = d => d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const fmt = s => { if(!s)return '—'; const d=new Date(s+'T00:00:00'); return d.toLocaleDateString('en-GB',{day:'2-digit',month:'2-digit',year:'2-digit'}); };
 const safe = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let bookings=[], closures=[], importBatches=[], editingId=null, closureEditingId=null, currentUser=null, viewDate=new Date(), scheduleDate=new Date(), availabilityRange=null; viewDate.setDate(1); scheduleDate.setDate(1);
+let bookings=[], closures=[], importBatches=[], editingId=null, closureEditingId=null, currentUser=null, currentUserRole='staff', viewDate=new Date(), scheduleDate=new Date(), availabilityRange=null; viewDate.setDate(1); scheduleDate.setDate(1);
 
 function message(id,text,type){const el=$(id);el.textContent=text;el.className='message show '+(type||'ok');}
 function clearMessage(id){const el=$(id);el.textContent='';el.className='message';}
-function showLogin(){ $('loginView').classList.remove('hidden');$('appView').classList.add('hidden');$('userLine').classList.add('hidden'); }
-function showApp(){ $('loginView').classList.add('hidden');$('appView').classList.remove('hidden');$('userLine').classList.remove('hidden');$('userEmail').textContent=currentUser?.email||'Admin'; }
+function showLogin(){ currentUserRole='staff';$('loginView').classList.remove('hidden');$('appView').classList.add('hidden');$('userLine').classList.add('hidden'); }
+function showApp(){
+ $('loginView').classList.add('hidden');$('appView').classList.remove('hidden');$('userLine').classList.remove('hidden');
+ $('userEmail').textContent=(currentUser?.email||'Admin')+(currentUserRole==='owner'?' · OWNER':' · STAFF');
+ const owner=currentUserRole==='owner';
+ document.querySelectorAll('[data-owner-only="true"]').forEach(el=>el.classList.toggle('hidden',!owner));
+ const panels=['todayStatusPanel','availabilityPanel','bookingPanel','roomSchedulePanel','historyPanel','dashboardPanel','annualDashboardPanel','importHistoryPanel'];
+ panels.forEach(id=>$(id).classList.toggle('hidden',id!=='todayStatusPanel'));
+ document.querySelectorAll('.tab').forEach(tab=>tab.classList.toggle('active',tab.dataset.tab==='todayStatusPanel'));
+}
 const ROOM_NUMBERS=Array.from({length:8},(_,i)=>'BILIK '+(i+1));
 function addRoomRow(type='King Bedroom',room='',saleAmount=null){
  const row=document.createElement('div');row.className='room-entry';
@@ -498,7 +506,13 @@ function getRoomEntries(){return [...$('roomEntries').querySelectorAll('.room-en
 function resetForm(){editingId=null;['guestId','name','in','out','notes','saleDate'].forEach(x=>$(x).value='');$('discountAmount').value='0.00';$('saleDate').dataset.manual='false';setRoomEntries([{type:'King Bedroom',room:'',saleAmount:null}]);$('saveBtn').textContent='Simpan Tempahan';$('formTitle').textContent='Rekod Tempahan';updateRoomControls();updateGuestRecognition();updateBookingTotalPreview();}
 function payloadFromForm(){return {guest_id:$('guestId').value.trim().toUpperCase()||null,guest_name:$('name').value.trim(),check_in:$('in').value,check_out:$('out').value,sale_date:$('saleDate').value,notes:$('notes').value.trim()||null};}
 function validate(p,rooms,discount){if(!p.guest_name||!p.check_in||!p.check_out){throw new Error('Lengkapkan nama guest, check-in dan check-out. Guest ID tidak wajib diisi.');}if(p.check_out<=p.check_in)throw new Error('Check-out mesti selepas check-in.');if(!p.sale_date)throw new Error('Masukkan tarikh jualan.');if(!rooms.length||rooms.some(r=>!r.room_number))throw new Error('Pilih jenis dan nombor untuk setiap bilik.');if(rooms.some(r=>r.sale_amount===''||!Number.isFinite(Number(r.sale_amount))||Number(r.sale_amount)<0))throw new Error('Masukkan nilai jualan yang sah bagi setiap bilik.');if(!Number.isFinite(discount)||discount<0)throw new Error('Masukkan jumlah diskaun yang sah.');const gross=rooms.reduce((sum,r)=>sum+Number(r.sale_amount),0);if(discount>gross)throw new Error('Diskaun tidak boleh melebihi jumlah jualan asal.');const selected=rooms.map(r=>r.room_number);if(new Set(selected).size!==selected.length)throw new Error('Nombor bilik yang sama dipilih lebih daripada sekali.');}
-async function ensureAdmin(user){const {data,error}=await supabase.from('admin_users').select('user_id').eq('user_id',user.id).maybeSingle();if(error)throw error;if(!data)throw new Error('Akaun ini belum diberikan akses Admin. Hubungi pemilik sistem.');}
+async function ensureAdmin(user){
+ const {data,error}=await supabase.from('admin_users').select('user_id,access_role').eq('user_id',user.id).maybeSingle();
+ if(error)throw error;
+ if(!data)throw new Error('Akaun ini belum diberikan akses TEMU ROOMSTAY. Hubungi pemilik sistem.');
+ if(!['owner','staff'].includes(data.access_role))throw new Error('Peranan akaun tidak sah. Hubungi pemilik sistem.');
+ currentUserRole=data.access_role;
+}
 async function loadBookings(){
  const [bookingResult,closureResult,batchResult]=await Promise.all([
   supabase.from('bookings').select('*').order('check_in',{ascending:true}),
@@ -531,7 +545,7 @@ $('discountAmount').addEventListener('input',updateBookingTotalPreview);
 $('saleDate').addEventListener('input',()=>{$('saleDate').dataset.manual='true';});
 
 $('loginForm').addEventListener('submit',async e=>{e.preventDefault();clearMessage('loginMessage');const btn=$('loginBtn');btn.disabled=true;btn.textContent='Sedang log masuk…';try{const {data,error}=await supabase.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error)throw error;currentUser=data.user;await ensureAdmin(currentUser);showApp();await loadBookings();}catch(err){await supabase.auth.signOut();currentUser=null;showLogin();message('loginMessage',friendlyError(err),'error');}finally{btn.disabled=false;btn.textContent='Log Masuk';}});
-$('logoutBtn').onclick=async()=>{await supabase.auth.signOut();currentUser=null;bookings=[];showLogin();resetForm();};
+$('logoutBtn').onclick=async()=>{await supabase.auth.signOut();currentUser=null;currentUserRole='staff';bookings=[];showLogin();resetForm();};
 supabase.auth.onAuthStateChange((event)=>{if(event==='SIGNED_OUT'){currentUser=null;bookings=[];showLogin();}});
 (async()=>{const {data}=await supabase.auth.getSession();if(data.session?.user){currentUser=data.session.user;try{await ensureAdmin(currentUser);showApp();await loadBookings();}catch(err){message('loginMessage',friendlyError(err),'error');await supabase.auth.signOut();}}else showLogin();})();
 
@@ -607,6 +621,7 @@ $('name').addEventListener('input',updateGuestRecognition);
 $('in').addEventListener('change',updateGuestRecognition);
 
 function renderDashboard(){
+ if(currentUserRole!=='owner')return;
  const value=$('dashboardMonth').value||iso(dashboardDate).slice(0,7);
  const [year,month]=value.split('-').map(Number);
  if(!year||!month)return;
@@ -659,6 +674,7 @@ function annualMonthMetrics(year,monthIndex){
  return {month:monthNamesMs[monthIndex],start,end,rows,guest,sales,totalSales,kingSales,singleSales,king,single,rooms:king+single,bookingRows:rows.length};
 }
 function renderAnnualDashboard(){
+ if(currentUserRole!=='owner')return;
  const year=Number($('annualYear').value)||new Date().getFullYear();
  $('annualYear').value=year;
  const yearStart=year+'-01-01',yearEnd=(year+1)+'-01-01';
@@ -1024,7 +1040,7 @@ function searchAvailability(){
  button.disabled=true;button.textContent='SEDANG MENYEMAK…';
  loadBookings().then(()=>{clearMessage('availabilityMessage');renderAvailability();}).catch(err=>message('availabilityMessage',friendlyError(err),'error')).finally(()=>{button.disabled=false;button.textContent='SEMAK KEKOSONGAN';});
 }
-function renderAll(){renderTodayStatus();renderBookings();renderCalendar();renderHistory();renderClosures();renderRoomSchedule();renderDashboard();renderAnnualDashboard();renderImportBatches();updateGuestRecognition();renderAvailability();}
+function renderAll(){renderTodayStatus();renderBookings();renderCalendar();renderHistory();renderClosures();renderRoomSchedule();if(currentUserRole==='owner'){renderDashboard();renderAnnualDashboard();}renderImportBatches();updateGuestRecognition();renderAvailability();}
 async function refreshTodayStatus(){
  const button=$('todayRefreshBtn');
  button.disabled=true;button.textContent='SEDANG MEMUAT…';
@@ -1033,7 +1049,17 @@ async function refreshTodayStatus(){
  finally{button.disabled=false;button.textContent='MUAT SEMULA';}
 }
 $('todayRefreshBtn').onclick=refreshTodayStatus;
-document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));t.classList.add('active');['todayStatusPanel','availabilityPanel','bookingPanel','roomSchedulePanel','historyPanel','dashboardPanel','annualDashboardPanel','importHistoryPanel'].forEach(id=>$(id).classList.toggle('hidden',t.dataset.tab!==id));if(t.dataset.tab==='todayStatusPanel')refreshTodayStatus();if(t.dataset.tab==='availabilityPanel')renderAvailability();if(t.dataset.tab==='roomSchedulePanel')renderRoomSchedule();if(t.dataset.tab==='dashboardPanel')renderDashboard();if(t.dataset.tab==='annualDashboardPanel')renderAnnualDashboard();if(t.dataset.tab==='importHistoryPanel')renderImportBatches();});
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
+ if((t.dataset.tab==='dashboardPanel'||t.dataset.tab==='annualDashboardPanel')&&currentUserRole!=='owner')return;
+ document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));t.classList.add('active');
+ ['todayStatusPanel','availabilityPanel','bookingPanel','roomSchedulePanel','historyPanel','dashboardPanel','annualDashboardPanel','importHistoryPanel'].forEach(id=>$(id).classList.toggle('hidden',t.dataset.tab!==id));
+ if(t.dataset.tab==='todayStatusPanel')refreshTodayStatus();
+ if(t.dataset.tab==='availabilityPanel')renderAvailability();
+ if(t.dataset.tab==='roomSchedulePanel')renderRoomSchedule();
+ if(t.dataset.tab==='dashboardPanel')renderDashboard();
+ if(t.dataset.tab==='annualDashboardPanel')renderAnnualDashboard();
+ if(t.dataset.tab==='importHistoryPanel')renderImportBatches();
+});
 $('exportBtn').onclick=()=>{const rows=bookings.map(x=>({guestId:x.guestId,name:x.name,in:x.in,out:x.out,type:x.type,room:x.room,notes:x.notes,saleAmount:x.saleAmount,saleDate:x.saleDate,bookingGroupId:x.bookingGroupId,discountAmount:x.discountAmount}));const blob=new Blob([JSON.stringify(rows,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='temu-roomstay-booking-backup.json';a.click();URL.revokeObjectURL(url);};
 $('importFile').onchange=async e=>{
  const file=e.target.files?.[0];if(!file)return;
