@@ -881,7 +881,7 @@ function roomPerformancePeriod(){
   return {mode,start:year+'-01-01',end:(year+1)+'-01-01',label:'TAHUN '+year};
  }
  const value=$('roomPerfMonth').value;
- if(!/^\\d{4}-\\d{2}$/.test(value))return null;
+ if(!/^\d{4}-\d{2}$/.test(value))return null;
  const [year,month]=value.split('-').map(Number);
  if(month<1||month>12)return null;
  return {mode,start:year+'-'+pad(month)+'-01',end:iso(new Date(year,month,1)),label:new Date(year,month-1,1).toLocaleDateString('ms-MY',{month:'long',year:'numeric'}).toUpperCase()};
