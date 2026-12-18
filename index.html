@@ -244,6 +244,70 @@ input,select{max-width:100%}
  #toggleBookingCalendar{flex:1 1 100%;width:100%}
 }
 
+/* COLLAPSIBLE LEFT SIDEBAR NAVIGATION */
+.app-layout{display:grid;grid-template-columns:252px minmax(0,1fr);gap:20px;align-items:start;min-width:0}
+.app-sidebar{position:sticky;top:16px;display:flex;flex-direction:column;gap:10px;min-width:0;max-height:calc(100vh - 32px);overflow-y:auto;overflow-x:hidden;padding:16px 12px 12px;background:#173f32;border:1px solid #245844;border-radius:16px;color:#fff;box-shadow:0 6px 20px #173f321c;scrollbar-width:thin}
+.sidebar-top{display:flex;align-items:center;gap:10px;min-height:52px;padding:2px 3px 12px;border-bottom:1px solid #ffffff26}
+.sidebar-brandmark{width:40px;height:40px;flex:0 0 40px;display:grid;place-items:center;border-radius:11px;background:#f6f1e7;color:#173f32;font-size:14px;font-weight:900;letter-spacing:.5px;border:1px solid #c5a45b}
+.sidebar-brandcopy{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.sidebar-brandcopy strong{font-size:11px;letter-spacing:.7px;white-space:nowrap}
+.sidebar-brandcopy small{font-size:9px;letter-spacing:1.15px;color:#d8c99e}
+.sidebar-icon-btn{width:32px;height:32px;flex:0 0 32px;display:grid;place-items:center;border:1px solid #ffffff35;border-radius:8px;background:#ffffff0c;color:#fff;cursor:pointer;font-size:22px;line-height:1}
+.sidebar-icon-btn:hover{background:#ffffff1b}
+.sidebar-close-btn{display:none}
+.sidebar-section-label{padding:11px 9px 2px;color:#d8c99e;font-size:9px;font-weight:800;letter-spacing:1.2px;white-space:nowrap}
+.sidebar-report-label{padding-top:16px}
+.sidebar-nav{display:flex;flex-direction:column;gap:4px}
+.side-nav-link{width:100%;min-height:44px;display:flex;align-items:center;gap:12px;padding:9px 11px;border:1px solid transparent;border-radius:9px;background:transparent;color:#f6f1e7;text-align:left;font:600 12px/1.3 Arial,sans-serif;cursor:pointer;transition:background .16s,border-color .16s,color .16s}
+.side-nav-link:hover{background:#ffffff12;border-color:#ffffff18}
+.side-nav-link.active{background:#c5a45b;border-color:#d4b975;color:#173f32;box-shadow:0 3px 9px #00000017}
+.nav-icon{width:22px;flex:0 0 22px;text-align:center;font-size:21px;line-height:1;color:#e8dcb9}
+.side-nav-link.active .nav-icon{color:#173f32}
+.nav-label{display:block;min-width:0;white-space:normal}
+.sidebar-footer{display:flex;align-items:center;gap:8px;margin-top:auto;padding:14px 8px 3px;border-top:1px solid #ffffff26;color:#d8c99e;font-size:8px;font-weight:700;letter-spacing:.65px}
+.sidebar-footer-dot{width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#c5a45b;box-shadow:0 0 0 3px #c5a45b22}
+.app-workspace{min-width:0;width:100%}
+.app-workspace>section{min-width:0}
+.mobile-nav-bar{display:none}
+.sidebar-backdrop{display:none}
+.app-layout.sidebar-collapsed{grid-template-columns:78px minmax(0,1fr)}
+.sidebar-collapsed .app-sidebar{padding-left:10px;padding-right:10px}
+.sidebar-collapsed .sidebar-top{justify-content:center;flex-wrap:wrap}
+.sidebar-collapsed .sidebar-brandcopy,.sidebar-collapsed .sidebar-section-label,.sidebar-collapsed .nav-label,.sidebar-collapsed .sidebar-footer-text{display:none}
+.sidebar-collapsed .sidebar-top{gap:7px}
+.sidebar-collapsed .sidebar-brandmark{width:42px;height:42px;flex-basis:42px}
+.sidebar-collapsed .sidebar-collapse-btn{width:100%;height:28px;flex-basis:100%;font-size:20px}
+.sidebar-collapsed .sidebar-collapse-btn span{transform:rotate(180deg)}
+.sidebar-collapsed .side-nav-link{justify-content:center;min-height:46px;padding:9px 5px}
+.sidebar-collapsed .nav-icon{width:auto;flex:0 0 auto;font-size:22px}
+.sidebar-collapsed .sidebar-footer{justify-content:center;padding-left:0;padding-right:0}
+@media(max-width:900px){
+ .app-layout{grid-template-columns:220px minmax(0,1fr);gap:14px}
+ .app-layout.sidebar-collapsed{grid-template-columns:72px minmax(0,1fr)}
+ .app-sidebar{padding:13px 9px}
+ .side-nav-link{gap:9px;padding-left:9px;padding-right:8px;font-size:11px}
+}
+@media(max-width:760px){
+ main{padding:14px 12px 30px}
+ .app-layout,.app-layout.sidebar-collapsed{display:block;min-height:0}
+ .app-sidebar,.sidebar-collapsed .app-sidebar{position:fixed;z-index:1001;top:0;bottom:0;left:0;width:min(292px,86vw);height:100dvh;max-height:100dvh;overflow-y:auto;overflow-x:hidden;padding:17px 13px 14px;border-radius:0 16px 16px 0;transform:translateX(-105%);transition:transform .22s ease;box-shadow:8px 0 30px #0b211b40}
+ .app-layout.mobile-sidebar-open .app-sidebar{transform:translateX(0)}
+ .sidebar-collapsed .sidebar-top{justify-content:flex-start;flex-wrap:nowrap;gap:10px}
+ .sidebar-collapsed .sidebar-brandcopy{display:flex}
+ .sidebar-collapsed .sidebar-section-label,.sidebar-collapsed .nav-label{display:block}
+ .sidebar-collapsed .sidebar-footer-text{display:inline}
+ .sidebar-collapsed .sidebar-collapse-btn{display:none}
+ .sidebar-collapsed .side-nav-link{justify-content:flex-start;padding:9px 11px}
+ .sidebar-collapsed .nav-icon{width:22px;flex:0 0 22px}
+ .sidebar-close-btn{display:grid}
+ .sidebar-collapse-btn{display:none}
+ .sidebar-backdrop{position:fixed;z-index:1000;inset:0;display:block;width:100%;height:100%;padding:0;border:0;border-radius:0;background:#0b211b99;opacity:0;pointer-events:none;transition:opacity .22s ease}
+ .app-layout.mobile-sidebar-open .sidebar-backdrop{opacity:1;pointer-events:auto}
+ .mobile-nav-bar{display:flex;align-items:center;gap:11px;min-height:48px;margin:0 0 14px;padding:4px 2px}
+ .mobile-menu-btn{width:40px;height:40px;flex:0 0 40px;display:grid;place-items:center;border:1px solid #d9dfd8;border-radius:10px;background:#fff;color:#173f32;font-size:19px;cursor:pointer;box-shadow:0 2px 7px #173f3210}
+ .mobile-nav-bar strong{font-size:12px;letter-spacing:.65px;color:#173f32}
+ .app-layout.mobile-sidebar-open{overflow:visible}
+}
 </style>
 </head>
 <body>
@@ -265,8 +329,37 @@ input,select{max-width:100%}
  </form></div>
 </section>
 <section id="appView" class="hidden">
- <div id="appMessage" class="message"></div>
- <div class="tabs"><button class="tab active" data-tab="todayStatusPanel">Status Hari Ini</button><button class="tab" data-tab="availabilityPanel">Semak Kekosongan</button><button class="tab" data-tab="bookingPanel">Tempahan &amp; Kalendar</button><button class="tab" data-tab="roomSchedulePanel">Jadual Bilik</button><button class="tab" data-tab="historyPanel">Guest History</button><button class="tab hidden" data-owner-only="true" data-tab="dashboardPanel">Dashboard Bulanan</button><button class="tab hidden" data-owner-only="true" data-tab="annualDashboardPanel">Dashboard Tahunan</button><button class="tab" data-tab="importHistoryPanel">Import &amp; Undo</button></div>
+ <div class="app-layout" id="appShell">
+  <aside class="app-sidebar" id="appSidebar" aria-label="Navigasi TEMU ROOMSTAY">
+   <div class="sidebar-top">
+    <div class="sidebar-brandmark" aria-hidden="true">TR</div>
+    <div class="sidebar-brandcopy"><strong>TEMU ROOMSTAY</strong><small>ADMIN PORTAL</small></div>
+    <button class="sidebar-icon-btn sidebar-collapse-btn" id="sidebarCollapseBtn" type="button" aria-label="Kecilkan menu" aria-expanded="true" title="Kecilkan menu"><span aria-hidden="true">‹</span></button>
+    <button class="sidebar-icon-btn sidebar-close-btn" id="sidebarCloseBtn" type="button" aria-label="Tutup menu" title="Tutup menu"><span aria-hidden="true">×</span></button>
+   </div>
+   <div class="sidebar-section-label">MENU UTAMA</div>
+   <nav class="sidebar-nav" aria-label="Menu utama">
+    <button type="button" class="tab side-nav-link active" data-tab="todayStatusPanel" data-label="Status Hari Ini" title="Status Hari Ini"><span class="nav-icon" aria-hidden="true">⌂</span><span class="nav-label">Status Hari Ini</span></button>
+    <button type="button" class="tab side-nav-link" data-tab="availabilityPanel" data-label="Semak Kekosongan" title="Semak Kekosongan"><span class="nav-icon" aria-hidden="true">⌕</span><span class="nav-label">Semak Kekosongan</span></button>
+    <button type="button" class="tab side-nav-link" data-tab="bookingPanel" data-label="Tempahan &amp; Kalendar" title="Tempahan &amp; Kalendar"><span class="nav-icon" aria-hidden="true">▦</span><span class="nav-label">Tempahan &amp; Kalendar</span></button>
+    <button type="button" class="tab side-nav-link" data-tab="roomSchedulePanel" data-label="Jadual Bilik" title="Jadual Bilik"><span class="nav-icon" aria-hidden="true">▤</span><span class="nav-label">Jadual Bilik</span></button>
+    <button type="button" class="tab side-nav-link" data-tab="historyPanel" data-label="Guest History" title="Guest History"><span class="nav-icon" aria-hidden="true">♙</span><span class="nav-label">Guest History</span></button>
+   </nav>
+   <div class="sidebar-section-label sidebar-report-label">LAPORAN &amp; PENGURUSAN</div>
+   <nav class="sidebar-nav" aria-label="Laporan dan pengurusan">
+    <button type="button" class="tab side-nav-link hidden" data-owner-only="true" data-tab="dashboardPanel" data-label="Dashboard Bulanan" title="Dashboard Bulanan"><span class="nav-icon" aria-hidden="true">▥</span><span class="nav-label">Dashboard Bulanan</span></button>
+    <button type="button" class="tab side-nav-link hidden" data-owner-only="true" data-tab="annualDashboardPanel" data-label="Dashboard Tahunan" title="Dashboard Tahunan"><span class="nav-icon" aria-hidden="true">▧</span><span class="nav-label">Dashboard Tahunan</span></button>
+    <button type="button" class="tab side-nav-link" data-tab="importHistoryPanel" data-label="Import &amp; Undo" title="Import &amp; Undo"><span class="nav-icon" aria-hidden="true">⇧</span><span class="nav-label">Import &amp; Undo</span></button>
+   </nav>
+   <div class="sidebar-footer"><span class="sidebar-footer-dot"></span><span class="sidebar-footer-text">TEMU ROOMSTAY · SISTEM TEMPAHAN</span></div>
+  </aside>
+  <button class="sidebar-backdrop" id="sidebarBackdrop" type="button" aria-label="Tutup menu"></button>
+  <div class="app-workspace">
+   <div class="mobile-nav-bar">
+    <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Buka menu"><span aria-hidden="true">☰</span></button>
+    <strong id="mobileCurrentPage">STATUS HARI INI</strong>
+   </div>
+   <div id="appMessage" class="message"></div>
 
   <section id="todayStatusPanel">
    <div class="panel">
@@ -481,6 +574,8 @@ input,select{max-width:100%}
    <div class="note">Jadual ini disegerakkan terus dengan rekod tempahan. Warna petak mengikut jenis bilik; label TUTUP berwarna merah untuk bilik yang tidak tersedia.</div>
   </div>
  </section>
+ </div>
+ </div>
 </section>
 </main>
 <script type="module">
@@ -508,6 +603,7 @@ function showApp(){
  const panels=['todayStatusPanel','availabilityPanel','bookingPanel','roomSchedulePanel','historyPanel','dashboardPanel','annualDashboardPanel','importHistoryPanel'];
  panels.forEach(id=>$(id).classList.toggle('hidden',id!=='todayStatusPanel'));
  document.querySelectorAll('.tab').forEach(tab=>tab.classList.toggle('active',tab.dataset.tab==='todayStatusPanel'));
+ updateMobileNavigationTitle();
 }
 const ROOM_NUMBERS=Array.from({length:8},(_,i)=>'BILIK '+(i+1));
 function addRoomRow(type='King Bedroom',room='',saleAmount=null){
@@ -1117,10 +1213,26 @@ async function refreshTodayStatus(){
  finally{button.disabled=false;button.textContent='MUAT SEMULA';}
 }
 $('todayRefreshBtn').onclick=refreshTodayStatus;
+function updateMobileNavigationTitle(){
+ const active=document.querySelector('.side-nav-link.active');
+ $('mobileCurrentPage').textContent=String(active?.dataset.label||'TEMU ROOMSTAY').toUpperCase();
+}
+function closeMobileSidebar(){ $('appShell').classList.remove('mobile-sidebar-open'); }
+$('sidebarCollapseBtn').onclick=()=>{
+ const collapsed=$('appShell').classList.toggle('sidebar-collapsed');
+ $('sidebarCollapseBtn').setAttribute('aria-expanded',String(!collapsed));
+ $('sidebarCollapseBtn').setAttribute('aria-label',collapsed?'Besarkan menu':'Kecilkan menu');
+ $('sidebarCollapseBtn').title=collapsed?'Besarkan menu':'Kecilkan menu';
+};
+$('mobileMenuBtn').onclick=()=>{$('appShell').classList.add('mobile-sidebar-open');};
+$('sidebarCloseBtn').onclick=closeMobileSidebar;
+$('sidebarBackdrop').onclick=closeMobileSidebar;
 document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
  if((t.dataset.tab==='dashboardPanel'||t.dataset.tab==='annualDashboardPanel')&&currentUserRole!=='owner')return;
  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));t.classList.add('active');
  ['todayStatusPanel','availabilityPanel','bookingPanel','roomSchedulePanel','historyPanel','dashboardPanel','annualDashboardPanel','importHistoryPanel'].forEach(id=>$(id).classList.toggle('hidden',t.dataset.tab!==id));
+ updateMobileNavigationTitle();
+ closeMobileSidebar();
  if(t.dataset.tab==='todayStatusPanel')refreshTodayStatus();
  if(t.dataset.tab==='availabilityPanel')renderAvailability();
  if(t.dataset.tab==='roomSchedulePanel')renderRoomSchedule();
