@@ -308,6 +308,28 @@ input,select{max-width:100%}
  .mobile-nav-bar strong{font-size:12px;letter-spacing:.65px;color:#173f32}
  .app-layout.mobile-sidebar-open{overflow:visible}
 }
+/* MAINTENANCE RECORDS */
+.maintenance-toolbar{align-items:flex-start}
+.maintenance-stats{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:14px}
+.maintenance-filters{display:grid;grid-template-columns:minmax(190px,1fr) minmax(150px,190px) minmax(150px,210px);gap:10px}
+.maintenance-filters input,.maintenance-filters select{max-width:none;width:100%}
+.maintenance-table{min-width:900px}
+.maintenance-status{display:inline-block;padding:5px 9px;border-radius:20px;font-size:10px;font-weight:800;white-space:nowrap}
+.maintenance-status.reported{background:#fae9e7;color:#842f2a}
+.maintenance-status.progress{background:#f5ebd4;color:#75551b}
+.maintenance-status.done{background:#e8f1eb;color:#194b35}
+.maintenance-status.cancelled{background:#edf1ed;color:#52635a}
+.maintenance-photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+.maintenance-photo-card{min-width:0;padding:14px;background:#faf9f5;border:1px solid var(--line);border-radius:11px}
+.maintenance-photo-card input{background:#fff}
+.maintenance-photo-preview{display:flex;align-items:center;justify-content:center;min-height:150px;margin-top:10px;padding:8px;border:1px dashed #c9c7bc;border-radius:9px;background:#fff;color:var(--muted);font-size:12px;text-align:center;overflow:hidden}
+.maintenance-photo-preview img{display:block;max-width:100%;max-height:260px;width:auto;height:auto;object-fit:contain;border-radius:6px}
+.maintenance-notes-field{margin-top:18px}
+.maintenance-notes-field textarea{width:100%;min-height:120px;padding:11px;border:1px solid #d8d8cf;border-radius:8px;font:inherit;resize:vertical}
+.maintenance-form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.maintenance-action-group{display:flex;gap:6px;flex-wrap:wrap}
+.maintenance-action-group .btn{padding:7px 10px;font-size:11px}
+@media(max-width:760px){.maintenance-filters{grid-template-columns:1fr}.maintenance-photo-grid{grid-template-columns:1fr}.maintenance-form-grid{grid-template-columns:1fr}.maintenance-stats{grid-template-columns:repeat(3,minmax(0,1fr))}.maintenance-stats .stat{padding:10px}.maintenance-stats .stat strong{font-size:21px}}
 </style>
 </head>
 <body>
@@ -344,6 +366,7 @@ input,select{max-width:100%}
     <button type="button" class="tab side-nav-link" data-tab="bookingPanel" data-label="Tempahan &amp; Kalendar" title="Tempahan &amp; Kalendar"><span class="nav-icon" aria-hidden="true">▦</span><span class="nav-label">Tempahan &amp; Kalendar</span></button>
     <button type="button" class="tab side-nav-link" data-tab="roomSchedulePanel" data-label="Jadual Bilik" title="Jadual Bilik"><span class="nav-icon" aria-hidden="true">▤</span><span class="nav-label">Jadual Bilik</span></button>
     <button type="button" class="tab side-nav-link" data-tab="historyPanel" data-label="Guest History" title="Guest History"><span class="nav-icon" aria-hidden="true">♙</span><span class="nav-label">Guest History</span></button>
+    <button type="button" class="tab side-nav-link" data-tab="maintenancePanel" data-label="Rekod Penyelenggaraan" title="Rekod Penyelenggaraan"><span class="nav-icon" aria-hidden="true">⚒</span><span class="nav-label">Rekod Penyelenggaraan</span></button>
    </nav>
    <div class="sidebar-section-label sidebar-report-label">LAPORAN &amp; PENGURUSAN</div>
    <nav class="sidebar-nav" aria-label="Laporan dan pengurusan">
@@ -441,6 +464,48 @@ input,select{max-width:100%}
   <div class="toolbar"><p class="note" style="margin:0">Cari Guest ID atau nama untuk melihat rekod lepas dan tempahan akan datang.</p><div class="actions" style="margin:0;align-items:center"><select id="historyStatusFilter" aria-label="Tapis status Guest History" style="max-width:230px"><option value="all">Semua Rekod</option><option value="upcoming">Akan Datang</option><option value="current">Check-in Hari Ini / Lepas</option></select><input id="historySearch" placeholder="Cari Guest ID / nama..." autocomplete="off"></div></div>
   <div class="table-wrap"><table class="data"><thead><tr><th>Guest ID</th><th>Nama Guest</th><th>Status Tarikh</th><th>Tarikh Check-in</th><th>Tarikh Check-out</th><th>Jumlah Malam</th><th>Jenis Bilik</th><th>No. Bilik</th></tr></thead><tbody id="historyRows"></tbody></table></div><div class="note">Status dipaparkan berdasarkan tarikh tempahan sahaja, bukan pengesahan bahawa guest telah tiba secara fizikal.</div>
  </div></section>
+ <section id="maintenancePanel" class="hidden">
+  <div id="maintenanceListView" class="panel">
+   <div class="toolbar maintenance-toolbar"><div><h2 style="margin:0">Rekod Penyelenggaraan</h2><div class="note">Rekod kerosakan, gambar sebelum dan selepas pembaikan, serta status kerja.</div></div><button class="btn" id="newMaintenanceBtn" type="button">+ Rekod Baharu</button></div>
+   <div id="maintenanceMessage" class="message"></div>
+   <div class="stats maintenance-stats">
+    <div class="stat"><span>BELUM SELESAI</span><strong id="maintenanceOpenCount">0</strong></div>
+    <div class="stat"><span>SEDANG DIBAIKI</span><strong id="maintenanceProgressCount">0</strong></div>
+    <div class="stat"><span>SELESAI</span><strong id="maintenanceDoneCount">0</strong></div>
+   </div>
+   <div class="toolbar maintenance-filters">
+    <input id="maintenanceSearch" type="search" placeholder="Cari lokasi, kerosakan atau catatan..." autocomplete="off" aria-label="Cari rekod penyelenggaraan">
+    <select id="maintenanceStatusFilter" aria-label="Tapis status penyelenggaraan"><option value="all">Semua Status</option><option>Dilaporkan</option><option>Sedang Dibaiki</option><option>Selesai</option><option>Dibatalkan</option></select>
+    <select id="maintenanceLocationFilter" aria-label="Tapis lokasi"><option value="all">Semua Lokasi</option>
+     <optgroup label="Bilik"><option>BILIK 1</option><option>BILIK 2</option><option>BILIK 3</option><option>BILIK 4</option><option>BILIK 5</option><option>BILIK 6</option><option>BILIK 7</option><option>BILIK 8</option></optgroup>
+     <optgroup label="Kawasan"><option>Ruang Tamu</option><option>Ruang Depan</option><option>Walkway</option><option>Dapur</option><option>Stor</option><option>Kawasan Luar</option></optgroup>
+    </select>
+   </div>
+   <div class="table-wrap"><table class="data maintenance-table"><thead><tr><th>Tarikh</th><th>Lokasi</th><th>Kerosakan</th><th>Kategori</th><th>Gambar</th><th>Status</th><th>Tindakan</th></tr></thead><tbody id="maintenanceRows"><tr><td colspan="7" class="empty">Memuatkan rekod penyelenggaraan...</td></tr></tbody></table></div>
+   <div class="note">Gambar disimpan secara peribadi. Hanya akaun Owner dan Staff yang dibenarkan boleh melihat rekod dan gambar.</div>
+  </div>
+  <div id="maintenanceFormView" class="panel hidden">
+   <div class="toolbar"><div><h2 style="margin:0" id="maintenanceFormTitle">Laporan Penyelenggaraan Baharu</h2><div class="note">Lengkapkan butiran kerosakan dan muat naik gambar jika ada.</div></div><button class="btn light" id="maintenanceBackBtn" type="button">← Kembali</button></div>
+   <div id="maintenanceFormMessage" class="message"></div>
+   <form id="maintenanceForm">
+    <div class="grid-form maintenance-form-grid">
+     <div><label for="maintenanceLocation">NOMBOR BILIK / LOKASI</label><select id="maintenanceLocation" required><option value="">Pilih lokasi</option>
+      <optgroup label="Bilik"><option>BILIK 1</option><option>BILIK 2</option><option>BILIK 3</option><option>BILIK 4</option><option>BILIK 5</option><option>BILIK 6</option><option>BILIK 7</option><option>BILIK 8</option></optgroup>
+      <optgroup label="Kawasan"><option>Ruang Tamu</option><option>Ruang Depan</option><option>Walkway</option><option>Dapur</option><option>Stor</option><option>Kawasan Luar</option></optgroup></select></div>
+     <div><label for="maintenanceCategory">KATEGORI KEROSAKAN</label><select id="maintenanceCategory" required><option value="">Pilih kategori</option><option>Aircond</option><option>Elektrik</option><option>Plumbing</option><option>Perabot</option><option>Peralatan</option><option>Lain-lain</option></select></div>
+     <div><label for="maintenanceTitle">TAJUK KEROSAKAN</label><input id="maintenanceTitle" maxlength="160" required placeholder="Contoh: Aircond tidak sejuk"></div>
+     <div><label for="maintenanceDate">TARIKH LAPORAN</label><input id="maintenanceDate" type="date" required></div>
+     <div><label for="maintenanceStatus">STATUS PENYELENGGARAAN</label><select id="maintenanceStatus" required><option>Dilaporkan</option><option>Sedang Dibaiki</option><option>Selesai</option><option>Dibatalkan</option></select></div>
+    </div>
+    <div class="maintenance-photo-grid">
+     <div class="maintenance-photo-card"><label for="maintenanceBeforeImage">GAMBAR KEROSAKAN</label><input id="maintenanceBeforeImage" type="file" accept="image/*"><div class="note">Gambar keadaan sebelum pembaikan. Maksimum 8 MB.</div><div id="maintenanceBeforePreview" class="maintenance-photo-preview"><span>Belum ada gambar kerosakan</span></div></div>
+     <div class="maintenance-photo-card"><label for="maintenanceAfterImage">GAMBAR SELEPAS PEMBAIKAN</label><input id="maintenanceAfterImage" type="file" accept="image/*"><div class="note">Boleh ditambah selepas pembaikan selesai. Maksimum 8 MB.</div><div id="maintenanceAfterPreview" class="maintenance-photo-preview"><span>Belum ada gambar selepas pembaikan</span></div></div>
+    </div>
+    <div class="maintenance-notes-field"><label for="maintenanceNotes">CATATAN</label><textarea id="maintenanceNotes" rows="5" placeholder="Tulis butiran kerosakan, punca masalah, tindakan pembaikan atau maklumat tambahan..."></textarea></div>
+    <div class="actions"><button class="btn" id="maintenanceSaveBtn" type="submit">Simpan Rekod</button><button class="btn light" id="maintenanceCancelBtn" type="button">Batal</button></div>
+   </form>
+  </div>
+ </section>
  <section id="importHistoryPanel" class="hidden"><div class="panel"><h2>Sejarah Import &amp; Undo</h2>
   <div class="stats"><div class="stat"><span>JUMLAH KUMPULAN IMPORT</span><strong id="importBatchCount">0</strong></div><div class="stat"><span>KUMPULAN AKTIF</span><strong id="activeImportCount">0</strong></div><div class="stat"><span>FUNGSI UNDO</span><strong>ON</strong></div></div>
   <div id="importBatchMessage" class="message"></div>
@@ -589,7 +654,7 @@ const pad = n => String(n).padStart(2,'0');
 const iso = d => d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const fmt = s => { if(!s)return '—'; const d=new Date(s+'T00:00:00'); return d.toLocaleDateString('en-GB',{day:'2-digit',month:'2-digit',year:'2-digit'}); };
 const safe = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let bookings=[], closures=[], importBatches=[], editingId=null, closureEditingId=null, currentUser=null, currentUserRole='staff', viewDate=new Date(), scheduleDate=new Date(), availabilityRange=null; viewDate.setDate(1); scheduleDate.setDate(1);
+let bookings=[], closures=[], importBatches=[], maintenanceRecords=[], editingId=null, closureEditingId=null, editingMaintenanceId=null, currentUser=null, currentUserRole='staff', viewDate=new Date(), scheduleDate=new Date(), availabilityRange=null; viewDate.setDate(1); scheduleDate.setDate(1);
 
 function message(id,text,type){const el=$(id);el.textContent=text;el.className='message show '+(type||'ok');}
 function clearMessage(id){const el=$(id);el.textContent='';el.className='message';}
@@ -600,10 +665,11 @@ function showApp(){
  $('userEmail').textContent=(currentUser?.email||'Admin')+(currentUserRole==='owner'?' · OWNER':' · STAFF');
  const owner=currentUserRole==='owner';
  document.querySelectorAll('[data-owner-only="true"]').forEach(el=>el.classList.toggle('hidden',!owner));
- const panels=['todayStatusPanel','availabilityPanel','bookingPanel','roomSchedulePanel','historyPanel','dashboardPanel','annualDashboardPanel','importHistoryPanel'];
+ const panels=['todayStatusPanel','availabilityPanel','bookingPanel','roomSchedulePanel','historyPanel','maintenancePanel','dashboardPanel','annualDashboardPanel','importHistoryPanel'];
  panels.forEach(id=>$(id).classList.toggle('hidden',id!=='todayStatusPanel'));
  document.querySelectorAll('.tab').forEach(tab=>tab.classList.toggle('active',tab.dataset.tab==='todayStatusPanel'));
  updateMobileNavigationTitle();
+ loadMaintenanceRecords().catch(err=>message('maintenanceMessage',friendlyError(err),'error'));
 }
 const ROOM_NUMBERS=Array.from({length:8},(_,i)=>'BILIK '+(i+1));
 function addRoomRow(type='King Bedroom',room='',saleAmount=null){
@@ -1043,6 +1109,127 @@ function renderHistory(){
 }
 $('historySearch').addEventListener('input',renderHistory);
 $('historyStatusFilter').addEventListener('change',renderHistory);
+
+const MAINTENANCE_LOCATIONS=['BILIK 1','BILIK 2','BILIK 3','BILIK 4','BILIK 5','BILIK 6','BILIK 7','BILIK 8','Ruang Tamu','Ruang Depan','Walkway','Dapur','Stor','Kawasan Luar'];
+const MAINTENANCE_STATUSES=['Dilaporkan','Sedang Dibaiki','Selesai','Dibatalkan'];
+let maintenancePreviewObjectUrls={before:null,after:null};
+function maintenanceStatusClass(status){return status==='Selesai'?'done':status==='Sedang Dibaiki'?'progress':status==='Dibatalkan'?'cancelled':'reported';}
+function maintenanceDateLabel(value){return value?new Date(value+'T00:00:00').toLocaleDateString('ms-MY',{day:'2-digit',month:'2-digit',year:'numeric'}):'—';}
+async function loadMaintenanceRecords(){
+ const {data,error}=await supabase.from('maintenance_records').select('*').order('reported_date',{ascending:false}).order('created_at',{ascending:false});
+ if(error)throw error;
+ maintenanceRecords=data||[];renderMaintenanceRecords();
+}
+function renderMaintenanceRecords(){
+ if(!$('maintenanceRows'))return;
+ $('maintenanceOpenCount').textContent=maintenanceRecords.filter(x=>!['Selesai','Dibatalkan'].includes(x.status)).length;
+ $('maintenanceProgressCount').textContent=maintenanceRecords.filter(x=>x.status==='Sedang Dibaiki').length;
+ $('maintenanceDoneCount').textContent=maintenanceRecords.filter(x=>x.status==='Selesai').length;
+ const q=String($('maintenanceSearch').value||'').trim().toLocaleLowerCase('ms');
+ const status=$('maintenanceStatusFilter').value,location=$('maintenanceLocationFilter').value;
+ const rows=maintenanceRecords.filter(x=>{
+  const text=[x.location,x.title,x.category,x.notes,x.created_by_email].join(' ').toLocaleLowerCase('ms');
+  return (!q||text.includes(q))&&(status==='all'||x.status===status)&&(location==='all'||x.location===location);
+ });
+ $('maintenanceRows').innerHTML=rows.length?rows.map(x=>{
+  const count=(x.before_image_path?1:0)+(x.after_image_path?1:0);
+  return '<tr><td>'+maintenanceDateLabel(x.reported_date)+'</td><td><b>'+safe(x.location)+'</b></td><td><b>'+safe(x.title)+'</b><br><small>'+safe(x.notes||'Tiada catatan')+'</small></td><td>'+safe(x.category)+'</td><td>'+count+' / 2</td><td><span class="maintenance-status '+maintenanceStatusClass(x.status)+'">'+safe(x.status)+'</span></td><td><div class="maintenance-action-group"><button class="btn light" type="button" data-maintenance-edit="'+safe(x.id)+'">Lihat / Edit</button><button class="btn danger" type="button" data-maintenance-delete="'+safe(x.id)+'">Padam</button></div></td></tr>';
+ }).join(''):'<tr><td colspan="7" class="empty">'+(q||status!=='all'||location!=='all'?'Tiada rekod sepadan dengan tapisan.':'Belum ada rekod penyelenggaraan.')+'</td></tr>';
+ $('maintenanceRows').querySelectorAll('[data-maintenance-edit]').forEach(b=>b.addEventListener('click',()=>openMaintenanceForm(b.dataset.maintenanceEdit)));
+ $('maintenanceRows').querySelectorAll('[data-maintenance-delete]').forEach(b=>b.addEventListener('click',()=>deleteMaintenanceRecord(b.dataset.maintenanceDelete)));
+}
+function maintenanceShowList(){$('maintenanceFormView').classList.add('hidden');$('maintenanceListView').classList.remove('hidden');clearMessage('maintenanceFormMessage');}
+function maintenanceResetForm(){
+ editingMaintenanceId=null;$('maintenanceForm').reset();$('maintenanceDate').value=malaysiaTodayISO();$('maintenanceStatus').value='Dilaporkan';
+ $('maintenanceFormTitle').textContent='Laporan Penyelenggaraan Baharu';$('maintenanceSaveBtn').textContent='Simpan Rekod';
+ ['before','after'].forEach(k=>{
+  $(k==='before'?'maintenanceBeforePreview':'maintenanceAfterPreview').innerHTML='<span>'+(k==='before'?'Belum ada gambar kerosakan':'Belum ada gambar selepas pembaikan')+'</span>';
+  if(maintenancePreviewObjectUrls[k])URL.revokeObjectURL(maintenancePreviewObjectUrls[k]);
+  maintenancePreviewObjectUrls[k]=null;
+ });
+}
+async function maintenanceSetStoredPreview(kind,path){
+ const target=$(kind==='before'?'maintenanceBeforePreview':'maintenanceAfterPreview');
+ if(!path){target.innerHTML='<span>'+(kind==='before'?'Belum ada gambar kerosakan':'Belum ada gambar selepas pembaikan')+'</span>';return;}
+ const {data,error}=await supabase.storage.from('maintenance-photos').createSignedUrl(path,3600);
+ if(error)throw error;
+ target.innerHTML='<img src="'+safe(data.signedUrl)+'" alt="'+(kind==='before'?'Gambar kerosakan':'Gambar selepas pembaikan')+'">';
+}
+async function openMaintenanceForm(id=null){
+ maintenanceResetForm();clearMessage('maintenanceFormMessage');
+ if(id){
+  const row=maintenanceRecords.find(x=>x.id===id);if(!row)return;
+  editingMaintenanceId=id;$('maintenanceFormTitle').textContent='Edit Rekod Penyelenggaraan';$('maintenanceSaveBtn').textContent='Simpan Perubahan';
+  $('maintenanceLocation').value=row.location;$('maintenanceCategory').value=row.category;$('maintenanceTitle').value=row.title;
+  $('maintenanceDate').value=row.reported_date;$('maintenanceStatus').value=row.status;$('maintenanceNotes').value=row.notes||'';
+  try{await maintenanceSetStoredPreview('before',row.before_image_path);await maintenanceSetStoredPreview('after',row.after_image_path);}
+  catch(err){message('maintenanceFormMessage','Tidak dapat memaparkan gambar: '+friendlyError(err),'error');}
+ }
+ $('maintenanceListView').classList.add('hidden');$('maintenanceFormView').classList.remove('hidden');$('maintenanceFormView').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function maintenancePreviewSelected(kind,file){
+ const target=$(kind==='before'?'maintenanceBeforePreview':'maintenanceAfterPreview');
+ if(maintenancePreviewObjectUrls[kind])URL.revokeObjectURL(maintenancePreviewObjectUrls[kind]);
+ maintenancePreviewObjectUrls[kind]=null;
+ if(!file){target.innerHTML='<span>'+(kind==='before'?'Belum ada gambar kerosakan':'Belum ada gambar selepas pembaikan')+'</span>';return;}
+ const url=URL.createObjectURL(file);maintenancePreviewObjectUrls[kind]=url;target.innerHTML='<img src="'+url+'" alt="Pratonton gambar">';
+}
+function maintenanceFileExtension(file){
+ return ({'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/heic':'heic','image/heif':'heif'})[file.type]||'';
+}
+async function maintenanceUploadImage(recordId,kind,file){
+ const ext=maintenanceFileExtension(file);
+ if(!ext)throw new Error('Format gambar tidak disokong. Gunakan JPG, PNG, WEBP atau HEIC.');
+ if(file.size>8*1024*1024)throw new Error('Saiz gambar melebihi 8 MB.');
+ const path=recordId+'/'+kind+'-'+crypto.randomUUID()+'.'+ext;
+ const {error}=await supabase.storage.from('maintenance-photos').upload(path,file,{cacheControl:'3600',upsert:false,contentType:file.type});
+ if(error)throw error;return path;
+}
+async function cleanupMaintenanceUploads(paths){const p=paths.filter(Boolean);if(p.length)await supabase.storage.from('maintenance-photos').remove(p);}
+$('maintenanceBeforeImage').addEventListener('change',e=>maintenancePreviewSelected('before',e.target.files?.[0]||null));
+$('maintenanceAfterImage').addEventListener('change',e=>maintenancePreviewSelected('after',e.target.files?.[0]||null));
+$('maintenanceSearch').addEventListener('input',renderMaintenanceRecords);
+$('maintenanceStatusFilter').addEventListener('change',renderMaintenanceRecords);
+$('maintenanceLocationFilter').addEventListener('change',renderMaintenanceRecords);
+$('newMaintenanceBtn').onclick=()=>openMaintenanceForm();
+$('maintenanceBackBtn').onclick=maintenanceShowList;$('maintenanceCancelBtn').onclick=maintenanceShowList;
+$('maintenanceForm').addEventListener('submit',async e=>{
+ e.preventDefault();const save=$('maintenanceSaveBtn');if(save.disabled)return;
+ const payload={location:$('maintenanceLocation').value,category:$('maintenanceCategory').value,title:$('maintenanceTitle').value.trim(),reported_date:$('maintenanceDate').value,status:$('maintenanceStatus').value,notes:$('maintenanceNotes').value.trim()||null,created_by_email:currentUser?.email||null};
+ if(!MAINTENANCE_LOCATIONS.includes(payload.location)||!payload.category||!payload.title||!payload.reported_date||!MAINTENANCE_STATUSES.includes(payload.status)){message('maintenanceFormMessage','Sila lengkapkan lokasi, kategori, tajuk, tarikh dan status.','error');return;}
+ const beforeFile=$('maintenanceBeforeImage').files?.[0]||null,afterFile=$('maintenanceAfterImage').files?.[0]||null;
+ for(const file of [beforeFile,afterFile])if(file&&(!maintenanceFileExtension(file)||file.size>8*1024*1024)){message('maintenanceFormMessage',!maintenanceFileExtension(file)?'Format gambar tidak disokong. Gunakan JPG, PNG, WEBP atau HEIC.':'Saiz setiap gambar tidak boleh melebihi 8 MB.','error');return;}
+ save.disabled=true;save.textContent='SEDANG MENYIMPAN…';
+ let rowId=editingMaintenanceId;const isNew=!rowId;let uploaded=[];
+ try{
+  if(isNew){const {data,error}=await supabase.from('maintenance_records').insert(payload).select('*').single();if(error)throw error;rowId=data.id;}
+  const old=maintenanceRecords.find(x=>x.id===rowId)||{};
+  const beforePath=beforeFile?await maintenanceUploadImage(rowId,'before',beforeFile):old.before_image_path||null;
+  if(beforeFile&&beforePath!==old.before_image_path)uploaded.push(beforePath);
+  const afterPath=afterFile?await maintenanceUploadImage(rowId,'after',afterFile):old.after_image_path||null;
+  if(afterFile&&afterPath!==old.after_image_path)uploaded.push(afterPath);
+  const {error:updateError}=await supabase.from('maintenance_records').update({...payload,before_image_path:beforePath,after_image_path:afterPath}).eq('id',rowId);
+  if(updateError)throw updateError;
+  const oldPaths=[];if(old.before_image_path&&beforePath!==old.before_image_path)oldPaths.push(old.before_image_path);if(old.after_image_path&&afterPath!==old.after_image_path)oldPaths.push(old.after_image_path);
+  if(oldPaths.length)await cleanupMaintenanceUploads(oldPaths).catch(()=>{});
+  maintenanceResetForm();maintenanceShowList();await loadMaintenanceRecords();message('maintenanceMessage',isNew?'Rekod penyelenggaraan berjaya disimpan.':'Rekod penyelenggaraan berjaya dikemas kini.','ok');
+ }catch(err){
+  if(uploaded.length)await cleanupMaintenanceUploads(uploaded).catch(()=>{});
+  if(isNew&&rowId)await supabase.from('maintenance_records').delete().eq('id',rowId);
+  message('maintenanceFormMessage',friendlyError(err),'error');
+ }finally{save.disabled=false;save.textContent=editingMaintenanceId?'Simpan Perubahan':'Simpan Rekod';}
+});
+async function deleteMaintenanceRecord(id){
+ const row=maintenanceRecords.find(x=>x.id===id);if(!row)return;
+ if(!confirm('Padam rekod penyelenggaraan '+row.location+' — '+row.title+'? Gambar berkaitan juga akan dipadam.'))return;
+ try{
+  const paths=[row.before_image_path,row.after_image_path].filter(Boolean);
+  if(paths.length){const {error:storageError}=await supabase.storage.from('maintenance-photos').remove(paths);if(storageError)throw storageError;}
+  const {error}=await supabase.from('maintenance_records').delete().eq('id',id);if(error)throw error;
+  await loadMaintenanceRecords();message('maintenanceMessage','Rekod penyelenggaraan berjaya dipadam.','ok');
+ }catch(err){message('maintenanceMessage',friendlyError(err),'error');}
+}
+
 function renderImportBatches(){
  const rows=[...importBatches].sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)));
  $('importBatchCount').textContent=rows.length;
@@ -1230,7 +1417,7 @@ $('sidebarBackdrop').onclick=closeMobileSidebar;
 document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
  if((t.dataset.tab==='dashboardPanel'||t.dataset.tab==='annualDashboardPanel')&&currentUserRole!=='owner')return;
  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));t.classList.add('active');
- ['todayStatusPanel','availabilityPanel','bookingPanel','roomSchedulePanel','historyPanel','dashboardPanel','annualDashboardPanel','importHistoryPanel'].forEach(id=>$(id).classList.toggle('hidden',t.dataset.tab!==id));
+ ['todayStatusPanel','availabilityPanel','bookingPanel','roomSchedulePanel','historyPanel','maintenancePanel','dashboardPanel','annualDashboardPanel','importHistoryPanel'].forEach(id=>$(id).classList.toggle('hidden',t.dataset.tab!==id));
  updateMobileNavigationTitle();
  closeMobileSidebar();
  if(t.dataset.tab==='todayStatusPanel')refreshTodayStatus();
@@ -1240,6 +1427,7 @@ document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
  if(t.dataset.tab==='annualDashboardPanel')renderAnnualDashboard();
  
  if(t.dataset.tab==='importHistoryPanel')renderImportBatches();
+ if(t.dataset.tab==='maintenancePanel')loadMaintenanceRecords().catch(err=>message('maintenanceMessage',friendlyError(err),'error'));
 });
 $('exportBtn').onclick=()=>{const rows=bookings.map(x=>({guestId:x.guestId,name:x.name,in:x.in,out:x.out,type:x.type,room:x.room,notes:x.notes,saleAmount:x.saleAmount,saleDate:x.saleDate,bookingGroupId:x.bookingGroupId,discountAmount:x.discountAmount}));const blob=new Blob([JSON.stringify(rows,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='temu-roomstay-booking-backup.json';a.click();URL.revokeObjectURL(url);};
 $('importFile').onchange=async e=>{
