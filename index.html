@@ -589,7 +589,7 @@ const pad = n => String(n).padStart(2,'0');
 const iso = d => d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const fmt = s => { if(!s)return '—'; const d=new Date(s+'T00:00:00'); return d.toLocaleDateString('en-GB',{day:'2-digit',month:'2-digit',year:'2-digit'}); };
 const safe = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- currentUser=null, currentUserRole='staff', viewDate=new Date(), scheduleDate=new Date(), availabilityRange=null; viewDate.setDate(1); scheduleDate.setDate(1);
+let bookings=[], closures=[], importBatches=[], editingId=null, closureEditingId=null, currentUser=null, currentUserRole='staff', viewDate=new Date(), scheduleDate=new Date(), availabilityRange=null; viewDate.setDate(1); scheduleDate.setDate(1);
 
 function message(id,text,type){const el=$(id);el.textContent=text;el.className='message show '+(type||'ok');}
 function clearMessage(id){const el=$(id);el.textContent='';el.className='message';}
