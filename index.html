@@ -601,7 +601,7 @@ function showApp(){
  const owner=currentUserRole==='owner';
  document.querySelectorAll('[data-owner-only="true"]').forEach(el=>el.classList.toggle('hidden',!owner));
  
- panels.forEach(id=>$(id).classList.toggle('hidden',id!=='todayStatusPanel'));
+ document.querySelectorAll('.tab').forEach(tab=>{const panel=$(tab.dataset.tab);if(panel)panel.classList.toggle('hidden',tab.dataset.tab!=='todayStatusPanel');});
  document.querySelectorAll('.tab').forEach(tab=>tab.classList.toggle('active',tab.dataset.tab==='todayStatusPanel'));
  updateMobileNavigationTitle();
  }
@@ -1231,7 +1231,7 @@ $('sidebarBackdrop').onclick=closeMobileSidebar;
 document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
  if((t.dataset.tab==='dashboardPanel'||t.dataset.tab==='annualDashboardPanel')&&currentUserRole!=='owner')return;
  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));t.classList.add('active');
- (id=>$(id).classList.toggle('hidden',t.dataset.tab!==id));
+ document.querySelectorAll('.tab').forEach(tab=>{const panel=$(tab.dataset.tab);if(panel)panel.classList.toggle('hidden',tab!==t);});
  updateMobileNavigationTitle();
  closeMobileSidebar();
  if(t.dataset.tab==='todayStatusPanel')refreshTodayStatus();
