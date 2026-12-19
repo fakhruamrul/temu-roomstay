@@ -1195,14 +1195,14 @@ $('newMaintenanceBtn').onclick=()=>openMaintenanceForm();
 $('maintenanceBackBtn').onclick=maintenanceShowList;$('maintenanceCancelBtn').onclick=maintenanceShowList;
 $('maintenanceForm').addEventListener('submit',async e=>{
  e.preventDefault();const save=$('maintenanceSaveBtn');if(save.disabled)return;
- const payload={location:$('maintenanceLocation').value,category:$('maintenanceCategory').value,title:$('maintenanceTitle').value.trim(),reported_date:$('maintenanceDate').value,status:$('maintenanceStatus').value,notes:$('maintenanceNotes').value.trim()||null,created_by_email:currentUser?.email||null};
+ const payload={location:$('maintenanceLocation').value,category:$('maintenanceCategory').value,title:$('maintenanceTitle').value.trim(),reported_date:$('maintenanceDate').value,status:$('maintenanceStatus').value,notes:$('maintenanceNotes').value.trim()||null};
  if(!MAINTENANCE_LOCATIONS.includes(payload.location)||!payload.category||!payload.title||!payload.reported_date||!MAINTENANCE_STATUSES.includes(payload.status)){message('maintenanceFormMessage','Sila lengkapkan lokasi, kategori, tajuk, tarikh dan status.','error');return;}
  const beforeFile=$('maintenanceBeforeImage').files?.[0]||null,afterFile=$('maintenanceAfterImage').files?.[0]||null;
  for(const file of [beforeFile,afterFile])if(file&&(!maintenanceFileExtension(file)||file.size>8*1024*1024)){message('maintenanceFormMessage',!maintenanceFileExtension(file)?'Format gambar tidak disokong. Gunakan JPG, PNG, WEBP atau HEIC.':'Saiz setiap gambar tidak boleh melebihi 8 MB.','error');return;}
  save.disabled=true;save.textContent='SEDANG MENYIMPAN…';
  let rowId=editingMaintenanceId;const isNew=!rowId;let uploaded=[];
  try{
-  if(isNew){const {data,error}=await supabase.from('maintenance_records').insert(payload).select('*').single();if(error)throw error;rowId=data.id;}
+  if(isNew){const {data,error}=await supabase.from('maintenance_records').insert({...payload,created_by_email:currentUser?.email||null}).select('*').single();if(error)throw error;rowId=data.id;}
   const old=maintenanceRecords.find(x=>x.id===rowId)||{};
   const beforePath=beforeFile?await maintenanceUploadImage(rowId,'before',beforeFile):old.before_image_path||null;
   if(beforeFile&&beforePath!==old.before_image_path)uploaded.push(beforePath);
